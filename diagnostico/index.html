@@ -189,7 +189,6 @@ body::after {
     radial-gradient(ellipse 40% 30% at 30% 30%, rgba(255,255,255,0.02) 0%, transparent 70%),
     radial-gradient(ellipse 35% 35% at 70% 60%, rgba(255,255,255,0.015) 0%, transparent 70%),
     radial-gradient(ellipse 45% 25% at 50% 80%, rgba(255,255,255,0.01) 0%, transparent 70%);
-  animation: auroraMove 20s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -205,7 +204,6 @@ body::after {
   background:
     radial-gradient(ellipse 50% 40% at 40% 20%, rgba(255,255,255,0.02) 0%, transparent 60%),
     radial-gradient(ellipse 35% 35% at 70% 70%, rgba(255,255,255,0.015) 0%, transparent 60%);
-  animation: auroraMove2 25s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -3522,12 +3520,137 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
   .niv-logo { width:46px; height:46px; }
   .niv-logo img { width:23px; height:23px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BLOQUES, PESO Y RENDIMIENTO  —  ultima capa, gana sobre todo lo anterior
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. LA PORTADA SON BLOQUES ─── Antes todo venia en una sola columna y
+   dos ideas distintas quedaban a 14px una de otra. Cada bloque tiene ahora
+   su propio aire y una linea que lo separa del siguiente. El primero llega
+   hasta el boton: dominio, titular, promesa, claim y CTA. */
+.pb-blq { width:100%; display:flex; flex-direction:column; align-items:center;
+  padding-block:clamp(40px,8.5vw,72px); }
+.pb-blq:first-child { padding-top:clamp(8px,2.6vw,22px); }
+/* align-items:center deja a cada hijo en su ancho de contenido: la huincha de
+   nichos, que es una cinta de 2900px, se salia de la pantalla y arrastraba el
+   ancho del documento. Su overflow:hidden no servia de nada porque la que
+   medía de mas era ella misma, no su contenido. */
+.pb-blq > * { max-width:100%; }
+.pb-blq > .niv-huincha { width:100%; }
+.pb-blq:last-child  { padding-bottom:clamp(28px,6vw,52px); }
+.pb-blq + .pb-blq { border-top:1px solid var(--b1); }
+
+/* ─── 2. EL CORTE CLARO DE MISION 0 ─── el carrusel de dolores sobre blanco,
+   a sangre completa. Parte la portada en dos y hace que el dolor pese. */
+.pb-claro, .pb-claro + .pb-blq { border-top:none !important; }
+.pb-claro {
+  background:#F3F1EC; color:#0b0c10;
+  width:100vw; max-width:100vw; margin-inline:calc(50% - 50vw);
+  padding-inline:clamp(18px,5vw,40px);
+}
+.pb-claro .niv-tit { color:#0b0c10; }
+.pb-claro .niv-tit em { color:var(--red); }
+.pb-claro .niv-carr .niv-dolor {
+  background:#fff !important; border:1px solid rgba(0,0,0,.075) !important;
+  color:#33343b; box-shadow:0 14px 34px -26px rgba(0,0,0,.65); }
+.pb-claro .niv-carr .niv-dolor strong,
+.pb-claro .niv-carr .niv-dolor em { color:#0b0c10 !important; }
+.pb-claro .niv-carr-fl { background:#fff; border-color:rgba(0,0,0,.1); color:#55575f; }
+.pb-claro .niv-carr-fl:hover { background:#0b0c10; border-color:#0b0c10; color:#fff; }
+.pb-claro .niv-carr-pts button { background:rgba(0,0,0,.17); }
+.pb-claro .niv-carr-pts button.on { background:var(--red); }
+.pb-claro .niv-remate { color:rgba(11,12,16,.40); margin-top:clamp(30px,6vw,46px); }
+.pb-claro .niv-remate strong { color:#0b0c10; }
+
+/* ─── 3. UNA SOLA ESCALA DE TITULOS ─── habia tres pesos (900, 700, 500) y
+   tres tamanios distintos conviviendo en la misma pantalla. Queda el h1 y un
+   unico titulo de seccion; el cierre en rojo es lo que los distingue. */
+.niv-h1 { font-weight:800 !important; font-size:clamp(33px,7.6vw,50px) !important;
+  line-height:1.02 !important; letter-spacing:-.035em !important; }
+.niv-tit, .niv-remate {
+  font-family:var(--f-display) !important; font-weight:700 !important;
+  font-size:clamp(23px,4.9vw,34px) !important; line-height:1.08 !important;
+  letter-spacing:-.032em !important; max-width:21ch; margin-inline:auto;
+  text-align:center; text-wrap:balance; }
+@media (min-width:760px) { .niv-tit, .niv-remate { max-width:25ch; } }
+
+/* ─── 4. EL BOTON PALPITA, NO BRILLA ─── tenia un degradado conico girando
+   en bucle (un barrido blanco) mas una animacion de box-shadow. Lo primero
+   se veia como un destello raro y lo segundo repinta el boton entero en cada
+   frame. Queda un aro rojo que respira: es transform + opacity, lo hace la
+   GPU y no cuesta nada. */
+.niv-start-btn { position:relative; overflow:visible !important;
+  animation:none !important; }
+.niv-start-btn::before {
+  content:''; position:absolute; inset:-3px; top:-3px; left:-3px;
+  width:auto !important; height:auto !important;
+  background:none !important; border:2px solid rgba(229,50,45,.6);
+  border-radius:inherit; pointer-events:none;
+  animation:pbLatido 2.8s ease-in-out infinite; }
+@keyframes pbLatido {
+  0%,100% { transform:scale(.985); opacity:0; }
+  50%     { transform:scale(1.05);  opacity:.9; }
+}
+@media (prefers-reduced-motion:reduce) { .niv-start-btn::before { animation:none; opacity:.5; } }
+
+/* ─── 5. QUE NO PESE ─── el computador se trababa con la pagina abierta.
+   Habia tres capas a pantalla completa con su propia animacion infinita
+   (#splash::before, #splash::after y el aura de body) y unos cuarenta
+   elementos con backdrop-filter encima de todas ellas: cada pixel de scroll
+   obligaba a recalcular el desenfoque de los cuarenta. Las dos capas de
+   #splash pintaban a 0.015 de alfa, o sea nada. Queda el aura de body, que
+   es la unica que se ve, y cero desenfoque. */
+* { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+#splash::before, #splash::after { display:none !important; }
+
+/* ─── 6. LAS PANTALLAS DEL QUIZ, CENTRADAS Y QUIETAS ─── nada de deriva
+   lateral y nada de scroll de pagina: una pregunta, una pantalla. */
+body.modo-app .splash-inner {
+  justify-content:center !important; text-align:center;
+  touch-action:pan-y; overflow-x:hidden !important; }
+body.modo-app .pb-blq { padding-block:0; border-top:none; }
+body.modo-app #nivQuiz, body.modo-app #nivCapture { width:100%; }
+/* La pantalla quedaba con medio alto vacio arriba y abajo y las cajas de
+   respuesta enanas en el medio. Con vh las cajas crecen segun el telefono:
+   en uno alto se reparten el espacio en vez de dejarlo muerto. */
+body.modo-app #nivQuiz { display:flex; flex-direction:column; justify-content:center; }
+body.modo-app .niv-options { gap:clamp(8px,1.5vh,14px); width:100%; }
+body.modo-app .niv-opt { padding-block:clamp(14px,2.5vh,24px); font-size:clamp(14px,1.9vh,16px); }
+body.modo-app .niv-question { font-size:clamp(19px,2.9vh,25px); }
+body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
+
+/* ─── 7. LOS PRINTS, APILADOS HACIA ABAJO ─── estaban uno encima de otro
+   cayendo con el reloj. Ahora es una columna que se lee bajando, sin
+   animacion: el que quiere leerlos todos puede. */
+.niv-wins { position:static !important; height:auto !important; margin-bottom:26px; }
+.niv-wstack { position:static; height:auto; display:flex; flex-direction:column;
+  align-items:center; gap:14px; }
+.wa2 { position:static !important; transform:none !important; opacity:1 !important;
+  left:auto; top:auto; width:min(380px,100%); margin:0; }
+@media (min-width:760px) { .wa2 { width:min(430px,80%); } }
+
+/* ─── 8. CUPOS Y BONUS EN UNA SOLA LINEA ─── eran dos cajas diciendo casi lo
+   mismo, una arriba y otra abajo del boton. */
+.niv-cupos { text-transform:uppercase; letter-spacing:.13em; font-size:10px;
+  margin-top:12px; }
+
+/* ─── 9. LO LEGAL, A TODO EL ANCHO ─── */
+.pvt-disc { max-width:none !important; }
+.pvt-legal p { max-width:none !important; }
+.pvt-disc b { color:var(--text-muted); font-weight:600; }
+
+/* ─── 10. LOS CASOS RESPIRAN ─── */
+.niv-casos { margin-top:clamp(20px,4vw,30px); }
+.niv-cifras { margin-top:0 !important; }
+.niv-huincha { margin-top:clamp(16px,3.4vw,24px); }
+.niv-pilares { margin-top:clamp(16px,3.4vw,24px); }
 </style>
 </head>
 <body class="splash-active">
 <div class="floating-particles" id="particles"></div>
 <div class="niv-legal-anchor"></div>
-<div class="niv-sticky" id="nivSticky"><button onclick="startNivelador()">Comenzar mi diagn&oacute;stico</button></div>
+<div class="niv-sticky" id="nivSticky"><button onclick="startNivelador()">Comenzar diagn&oacute;stico</button></div>
 
 <!-- ══ SPLASH SCREEN ══ -->
 <div id="splash">
@@ -3540,6 +3663,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
 
     <!-- INTRO (pre-quiz) -->
     <div id="nivIntro">
+      <section class="pb-blq pb-hero">
       <div class="niv-dominio niv-home-reveal">
         <span class="niv-dom-url">privatebuild.io</span>
         <svg class="niv-dom-tick" viewBox="0 0 24 24" aria-label="Verificado" role="img">
@@ -3550,18 +3674,20 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
 
       <h1 class="niv-h1 niv-home-reveal niv-home-d2">Conoce qu&eacute;<br>te est&aacute; frenando<br><span class="niv-h1-em">para escalar tu negocio con IA</span></h1>
 
-      <p class="niv-h1-sub niv-home-reveal niv-home-d2">Responde 8 preguntas y mira tu <em>negocio</em> medido en 7 &aacute;reas. En un minuto sabes cu&aacute;l te est&aacute; frenando.</p>
+      <p class="niv-h1-sub niv-home-reveal niv-home-d2">8 preguntas, una por cada <em>&aacute;rea</em> de tu negocio. En un minuto sabes cu&aacute;l te est&aacute; frenando.</p>
 
       <div class="niv-claim niv-home-reveal niv-home-d2">Mis clientes hacen hasta un <b>&times;7</b> en su facturaci&oacute;n en solo 3 meses.</div>
 
       <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
-        <button class="niv-start-btn" onclick="startNivelador()">COMENZAR MI DIAGN&Oacute;STICO</button>
+        <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
         <div class="niv-sinfriccion">
-          <span>&#x25CF; Gratis</span><span>&#x25CF; Sin tarjeta</span><span>&#x25CF; 1 minuto</span>
+          <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
         </div>
       </div>
 
-      
+      </section>
+
+      <section class="pb-blq pb-claro">
       <div class="niv-carr niv-home-reveal niv-home-d3">
         <p class="niv-tit niv-sec-claro">Todos partimos <em>igual.</em></p>
         <button class="niv-carr-fl izq" type="button" aria-label="Anterior" onclick="carrMover(-1)">&larr;</button>
@@ -3579,18 +3705,26 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
       </div>
 
       <p class="niv-remate niv-home-reveal niv-home-d3">No te faltan ganas.<br><strong>Te falta claridad.</strong></p>
+      </section>
 
+      <section class="pb-blq">
       <div class="niv-cifras niv-home-reveal niv-home-d4">
         <div><b>$300k</b><span>vendidos con mi agencia de growth</span></div>
         <div><b>+1.5M USD</b><span>generados para mis clientes</span></div>
         <div><b>+100</b><span>negocios auditados</span></div>
       </div>
 
+      </section>
+
+      <section class="pb-blq">
       <p class="niv-tit niv-home-reveal niv-home-d4">Funciona en <em>cualquier nicho.</em></p>
       <div class="niv-huincha niv-home-reveal niv-home-d4">
         <div class="niv-huincha-track" id="nivHuincha"></div>
       </div>
 
+      </section>
+
+      <section class="pb-blq">
       <p class="niv-tit niv-home-reveal niv-home-d4">Para escalar con IA <em>necesitas cuatro cosas.</em></p>
       <div class="niv-pilares niv-home-reveal niv-home-d4">
         <div class="niv-pilar"><b>01</b><span>Claridad de tu negocio <strong>por &aacute;rea</strong>, y saber qu&eacute; priorizar.</span></div>
@@ -3600,6 +3734,9 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
       </div>
 
 
+      </section>
+
+      <section class="pb-blq">
       <p class="niv-tit niv-home-reveal niv-home-d4">Al igual que t&uacute;, otros founders y emprendedores buscaban claridad para vender <em>y apalancarse con IA.</em></p>
       <div class="niv-casos niv-home-reveal niv-home-d4">
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Ya vendía, pero necesitaba claridad para escalar con sistemas e IA.</p></article>
@@ -3619,6 +3756,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
         <button class="niv-start-btn" onclick="startNivelador()">QUIERO SABER QU&Eacute; ME EST&Aacute; FRENANDO</button>
         <p class="niv-microcopy">8 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
       </div>
+      </section>
     </div>
 
     <!-- QUIZ QUESTIONS -->
@@ -3683,7 +3821,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
         <section class="niv-blq" id="nivNota"></section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>01</b>Tu negocio en <em>8 áreas</em></p>
+          <p class="niv-blq-t"><b>01</b><span>Tu negocio en <em>8 áreas</em></span></p>
           <div class="niv-areas" id="nivAreasBox">
             <svg class="niv-rueda" id="nivRueda" viewBox="-96 -44 592 486" role="img"
                  aria-label="Las ocho areas de tu negocio, cada una en rojo, ambar o verde"></svg>
@@ -3696,7 +3834,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>02</b>Lo que te está <em>frenando</em></p>
+          <p class="niv-blq-t"><b>02</b><span>Lo que te está <em>frenando</em></span></p>
           <div class="niv-faltan" id="nivFaltan"></div>
         </section>
 
@@ -3705,12 +3843,11 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
             <strong>Ahora puedes recibir tu plan personalizado, los recursos y las
             herramientas para escalar apalancado de IA en <span class="pvt-rojo">solo
             3 meses</span>.</strong></p>
-          <p class="niv-oferta"><strong>3 bonus de regalo</strong> solo por lanzamiento.</p>
           <div class="niv-ctas" id="nivCtas"></div>
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>03</b>El backend que <em>lo sostiene</em></p>
+          <p class="niv-blq-t"><b>03</b><span>El backend que <em>lo sostiene</em></span></p>
           <p class="niv-backend-t">Para apalancarte con IA hoy necesitas
             <strong>claridad en cada área</strong> del negocio. No más herramientas:
             saber cuál mover primero.</p>
@@ -3718,7 +3855,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>04</b>Cómo escala <em>desde acá</em></p>
+          <p class="niv-blq-t"><b>04</b><span>Cómo escala <em>desde acá</em></span></p>
           <div class="niv-bal" id="nivBal">
             <div class="niv-bal-p" aria-hidden="true">
               <div class="niv-bal-0"></div>
@@ -3734,7 +3871,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>05</b>Otros igual que t&uacute; ya siguen <em>su plan personalizado</em></p>
+          <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; ya tienen <em>su plan personalizado</em></span></p>
           <div class="niv-wins" id="nivWins" style="--n:12"><div class="niv-wstack">
             <figure class="wa2" style="--k:0;--dx:-14px;--dy:-10px;--r:-3deg"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div><figcaption>Pablo · Buena Mesa</figcaption></figure>
             <figure class="wa2" style="--k:1;--dx:12px;--dy:6px;--r:2deg"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div><figcaption>Marjorie · Emma Clara</figcaption></figure>
@@ -3755,9 +3892,7 @@ em { font-style:normal; color:var(--red-hi); font-weight:600; }
           <p class="niv-cierre-t">Nunca habr&aacute; mejor momento para comenzar que hoy.
             <strong>Todo lo que necesitas para apalancarte con IA y vender m&aacute;s en
             <span class="pvt-rojo">solo 3 meses</span>.</strong></p>
-          <p class="niv-oferta"><strong>3 bonus de regalo</strong> solo por lanzamiento.</p>
           <div class="niv-ctas" id="nivCtas2"></div>
-          <p class="niv-ficha-firma">Private Build Consulting SpA · privatebuild.io</p>
         </footer>
 
       </article>
@@ -3942,7 +4077,7 @@ const M0 = '/diagnostico/img';  // absoluta: la pagina tambien se sirve en /
 // tiempo falsos — la forma es el argumento, no los números del eje.
 // Corre --rp de 0 a 1 cuando el grafico entra en pantalla. Cada barra tiene su
 // umbral --s, asi que entran una tras otra como en Mision 0.
-function nivAnimarBal() { nivAnimarProgreso('nivBal', 4000); nivAnimarProgreso('nivWins', 10000); }
+function nivAnimarBal() { nivAnimarProgreso('nivBal', 4000); }
 
 // Corre --rp de 0 a 1 cuando el bloque entra en pantalla.
 function nivAnimarProgreso(id, DUR) {
@@ -4941,7 +5076,8 @@ function dismissNivLevelup() {
   var LOGOS = ['claude.png','chatgpt.png','grok.png','higgsfield.png','elevenlabs.png',
     'instagram.png','tiktok.png','youtube.png','metricool.png','canva.png','manychat.png',
     'metaads.png','googleforms.png','whatsapp.png','fathom.png','notion.png','supabase.png',
-    'vercel.png','shopify.png','mercadopago.png'];
+    'vercel.png','shopify.png','mercadopago.png',
+    'gemini.png','gmail.png','googlesheets.png','figma.png'];
   var logosEl = document.getElementById('nivLogos');
   if (logosEl && !logosEl.children.length) {
     logosEl.innerHTML = LOGOS.map(function(f) {
@@ -4964,7 +5100,7 @@ function dismissNivLevelup() {
               : '');
   var html =
       '<a class="niv-cta niv-cta-call" href="' + pvtUrl('programa', msg) + '" target="_blank">Quiero saber más</a>' +
-      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos este mes</div>';
+      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
   ['nivCtas', 'nivCtas2'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.innerHTML = html;
@@ -5354,7 +5490,7 @@ function nivGoBack() {
 (function() {
   var container = document.getElementById('particles');
   if (!container) return;
-  for (var i = 0; i < 20; i++) {
+  for (var i = 0; i < 8; i++) {
     var p = document.createElement('div');
     p.className = 'particle';
     p.style.left = Math.random() * 100 + '%';
@@ -5416,7 +5552,7 @@ window.addEventListener('load', function() {
   <div class="pvt-foot-in">
     <div class="pvt-foot-top">
       <span class="niv-marca"><i></i>Private Build</span>
-      <span class="pvt-foot-dom">privatebuild.io</span>
+      <span class="pvt-foot-dom">@privatebuild.io</span>
     </div>
 
     <details class="pvt-legal">
@@ -5433,7 +5569,7 @@ window.addEventListener('load', function() {
       resultado t&iacute;pico ni garantizado. Lo que logres depende de tu oferta, tu mercado y
       tu ejecuci&oacute;n.</p>
       <p><b>Responsable.</b> Private Build Consulting SpA, consultora de negocios con sede en
-      Santiago de Chile. Contacto por Instagram en @privatebuild.os.</p>
+      Santiago de Chile. Contacto por Instagram en @privatebuild.io.</p>
       <p><b>Marcas.</b> Los nombres y logos de herramientas de terceros pertenecen a sus
       due&ntilde;os y se usan solo para indicar con qu&eacute; se trabaja.</p>
     </details>
@@ -5450,12 +5586,14 @@ window.addEventListener('load', function() {
       p&iacute;xel de Meta y la anal&iacute;tica del alojamiento, para saber qu&eacute; anuncios
       funcionan.</p>
       <p><b>Tus derechos.</b> Puedes pedir acceso, correcci&oacute;n o eliminaci&oacute;n de tus
-      datos cuando quieras, conforme a la Ley 19.628 de Chile, escribiendo a @privatebuild.os.</p>
+      datos cuando quieras, conforme a la Ley 19.628 de Chile, escribiendo a @privatebuild.io.</p>
     </details>
 
     <p class="pvt-disc">Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.
     Adem&aacute;s, este sitio no est&aacute; respaldado por Facebook de ninguna manera. Facebook
     e Instagram son marcas registradas de Meta Platforms, Inc.</p>
+    <p class="pvt-disc"><b>Private Build Consulting SpA</b> &middot; Santiago de Chile
+    &middot; Instagram @privatebuild.io</p>
     <p class="pvt-disc">&copy; 2026 Private Build Consulting SpA. Todos los derechos reservados.
     Prohibida la reproducci&oacute;n total o parcial de este sitio y sus contenidos sin
     autorizaci&oacute;n.</p>
