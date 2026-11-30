@@ -16,6 +16,10 @@ var PVT_POSTHOG_KEY  = '';                          // phc_…
 var PVT_POSTHOG_HOST = 'https://us.i.posthog.com';
 
 (function () {
+  // Las visitas propias no cuentan: /?pvt=interno marca el navegador (la
+  // bandera la pone el <script> de arriba en diagnostico/index.html).
+  if (window.PVT_INTERNO) return;
+
   // Vercel Web Analytics
   try {
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

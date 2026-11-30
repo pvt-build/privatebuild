@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* ─── NO CONTARME A MI ─── abrir /?pvt=interno una vez en este navegador lo
+   marca como interno: desde ahi no manda Pixel, ni Vercel, ni PostHog, ni
+   eventos del embudo, asi el conteo de visitas son personas de verdad.
+   /?pvt=fuera lo deshace. Corre antes que el Pixel a proposito: al dejar
+   window.fbq definido, el snippet de Meta se salta solo ("if(f.fbq)return").
+   Las pruebas del equipo tampoco ensucian el dato. */
+(function () {
+  var interno = false;
+  try {
+    var q = new URLSearchParams(location.search).get('pvt');
+    if (q === 'interno') localStorage.setItem('pvt_interno', '1');
+    if (q === 'fuera') localStorage.removeItem('pvt_interno');
+    interno = localStorage.getItem('pvt_interno') === '1';
+  } catch (e) {}
+  window.PVT_INTERNO = interno;
+  if (interno) { window.fbq = function () {}; window._fbq = window.fbq; }
+})();
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -729,7 +748,8 @@ body.result-mode {
   border:1px solid rgba(255,255,255,0.14);
   color:var(--text-primary);
   font-family:'Inter Tight',sans-serif;
-  font-size:14px;
+  /* 16px es el minimo: con menos, iOS hace zoom al enfocar. */
+  font-size:16px;
   font-weight:600;
   outline:none;
   transition:border-color 0.2s;
@@ -3625,7 +3645,7 @@ body.modo-app #nivQuiz, body.modo-app #nivCapture { width:100%; }
 /* La pantalla quedaba con medio alto vacio arriba y abajo y las cajas de
    respuesta enanas en el medio. Con vh las cajas crecen segun el telefono:
    en uno alto se reparten el espacio en vez de dejarlo muerto. */
-body.modo-app #nivQuiz { display:flex; flex-direction:column; justify-content:center; }
+body.modo-app #nivQuiz.active { display:flex; flex-direction:column; justify-content:center; }
 body.modo-app .niv-options { gap:clamp(8px,1.5vh,14px); width:100%; }
 body.modo-app .niv-opt { padding-block:clamp(14px,2.5vh,24px); font-size:clamp(14px,1.9vh,16px); }
 body.modo-app .niv-question { font-size:clamp(19px,2.9vh,25px); }
@@ -3656,6 +3676,77 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
 .niv-cifras { margin-top:0 !important; }
 .niv-huincha { margin-top:clamp(16px,3.4vw,24px); }
 .niv-pilares { margin-top:clamp(16px,3.4vw,24px); }
+
+/* ─── 10a. LA PREGUNTA NO ES UN FLEX ─── .niv-question es display:flex para
+   centrar verticalmente, y eso convierte cada <em> en un item aparte: los
+   espacios entre palabras desaparecen ("¿TunombreyWhatsApp?"). Vuelve a ser
+   un bloque y el centrado vertical lo hace el grid del contenedor. */
+.niv-question { display:block !important; }
+#nivQuiz .niv-question, #nivCapture .niv-question {
+  display:flex !important; align-items:center; justify-content:center; }
+#nivQuiz .niv-question > span, #nivCapture .niv-question > span { display:block; }
+
+/* ─── 10b. LOS DESPLEGABLES TAMBIEN A 16px ─── iOS hace zoom al enfocar un
+   <select> con letra bajo 16px igual que con un <input>, y con el documento
+   bloqueado en modo app la pantalla queda cortada sin vuelta atras. */
+.niv-ig-tipo, .niv-country-select, #nivCapture select, #nivCapture input {
+  font-size:16px !important; }
+
+/* ─── 11. LO QUE TE ESTA FRENANDO ─── cada area con su anillo de
+   optimizacion y su icono de marca: el mismo lenguaje de la rosca de arriba,
+   y el icono es lo que hace que el lead reconozca el area de una. La barrita
+   verde de antes no decia nada que el numero no dijera ya. */
+.niv-faltan-l { display:flex !important; flex-direction:column; gap:0 !important;
+  border:none !important; background:none !important; padding:0; margin:0;
+  list-style:none; counter-reset:f; }
+.niv-faltan-l li.nf-li { counter-increment:f; display:grid !important;
+  grid-template-columns:24px 54px minmax(0,1fr); gap:2px 13px;
+  align-items:start; padding:18px 0 !important; background:none !important;
+  border-bottom:1px solid rgba(255,255,255,.07); }
+.niv-faltan-l li.nf-li:last-child { border-bottom:none; }
+.niv-faltan-l li.nf-li::before { content:counter(f,decimal-leading-zero); grid-column:1; grid-row:1;
+  font-family:var(--f-dato); font-size:11px; font-weight:300; color:var(--red-hi);
+  line-height:22px; }
+
+.niv-faltan-l .nf-ring { grid-column:2; grid-row:1 / span 2; position:relative;
+  width:54px; height:54px; display:block; }
+.niv-faltan-l .nf-aro { position:absolute; inset:0; width:100%; height:100%;
+  transform:rotate(-90deg); overflow:visible; }
+.niv-faltan-l .nf-aro circle { fill:none; stroke-width:3; stroke-linecap:round; }
+.niv-faltan-l .nf-aro-t { stroke:rgba(255,255,255,.08); }
+.niv-faltan-l .nf-aro-p { transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1); }
+.niv-faltan-l li.nf-li.mal   .nf-aro-p { stroke:var(--red); }
+.niv-faltan-l li.nf-li.medio .nf-aro-p { stroke:#E3A33C; }
+.niv-faltan-l li.nf-li.bien  .nf-aro-p { stroke:var(--green); }
+/* Arrancan en cero y se llenan al entrar en vista: es una optimizacion que
+   sube, no un dato que ya estaba ahi. */
+.niv-faltan:not(.animado) .nf-aro-p { stroke-dashoffset:131.95 !important; }
+.niv-faltan-l .nf-ico { position:absolute; left:50%; top:50%; width:24px; height:24px;
+  transform:translate(-50%,-50%); fill:none; stroke:var(--text-secondary);
+  stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.niv-faltan-l .nf-ico .ac { fill:var(--red); stroke:var(--red); }
+.niv-faltan-l li.nf-li.bien .nf-ico { stroke:var(--text-muted); }
+
+.niv-faltan-l .nf-h { grid-column:3; grid-row:1; display:flex; align-items:baseline;
+  justify-content:space-between; gap:10px; margin:0; }
+.niv-faltan-l .nf-h b { font-family:var(--f-display); font-size:17px; font-weight:700;
+  letter-spacing:-.025em; color:var(--text-primary); }
+.niv-faltan-l .nf-h i { font-style:normal; font-family:var(--f-dato); font-size:17px;
+  font-weight:300; font-variant-numeric:tabular-nums; flex-shrink:0; }
+.niv-faltan-l .nf-h i em { font-style:normal; font-size:10px; color:var(--text-disabled);
+  margin-left:1px; }
+.niv-faltan-l li.nf-li.mal   .nf-h i { color:var(--red-hi); }
+.niv-faltan-l li.nf-li.medio .nf-h i { color:#E3A33C; }
+.niv-faltan-l li.nf-li.bien  .nf-h i { color:var(--green); }
+.niv-faltan-l .nf-d { grid-column:3; grid-row:2; margin:5px 0 0; font-size:14.5px;
+  line-height:1.5; color:var(--text-secondary); }
+@media (max-width:420px) {
+  .niv-faltan-l li.nf-li { grid-template-columns:20px 46px minmax(0,1fr); gap:2px 11px; }
+  .niv-faltan-l .nf-ring { width:46px; height:46px; }
+  .niv-faltan-l .nf-ico { width:21px; height:21px; }
+  .niv-faltan-l .nf-h b, .niv-faltan-l .nf-h i { font-size:16px; }
+  .niv-faltan-l .nf-d { font-size:14px; }
+}
 </style>
 </head>
 <body class="splash-active">
@@ -3785,7 +3876,7 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
       <form id="nivLeadForm" onsubmit="capSubmit(event)" autocomplete="on" novalidate>
 
         <div class="niv-cap-step active" data-cap="cuenta">
-          <div class="niv-question">Para mejorar tu diagn&oacute;stico, comp&aacute;rtenos la cuenta o la web de tu negocio</div>
+          <div class="niv-question"><span>Para mejorar tu diagn&oacute;stico, comp&aacute;rtenos la <em>cuenta o la web</em> de tu negocio</span></div>
           <p class="niv-cap-sub">As&iacute; lo miro antes de armarte el plan.</p>
           <div class="niv-ig-row">
             <select class="niv-ig-tipo" id="nivLeadTipo" onchange="capTipo()">
@@ -3801,7 +3892,7 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
         </div>
 
         <div class="niv-cap-step" data-cap="wa">
-          <div class="niv-question">&iquest;Tu nombre y WhatsApp?</div>
+          <div class="niv-question"><span>&iquest;Tu <em>nombre</em> y <em>WhatsApp</em>?</span></div>
           <p class="niv-cap-sub">Para sumarte a la comunidad y enviarte tu diagn&oacute;stico.</p>
           <input class="niv-lead-input" id="nivLeadName" type="text" placeholder="Tu nombre"
                  autocomplete="given-name" enterkeyhint="next">
@@ -4054,14 +4145,22 @@ const nivAreaOrden = ['foundations','oferta','avatar','contenido','captura','ven
 // La frase corta que se le dice cuando el area esta caida. Concreta y en su
 // idioma: no "tu captura es baja", sino que le pasa el lunes por la maniana.
 const nivAreaFalta = {
-  foundations: 'no tienes claros tus n\u00fameros ni tu modelo',
-  oferta:      'cada venta se arma de nuevo, no tienes un paquete',
-  avatar:      'no sabes con precisi\u00f3n a qui\u00e9n le hablas',
-  contenido:   'no tienes claridad ni ritmo de contenido',
-  captura:     'te falta un sistema para traer agendas nuevas',
-  ventas:      'no conduces la conversaci\u00f3n hasta el s\u00ed',
-  entrega:     'se te va el d\u00eda operando',
-  success:     'no hay recompra ni referidos, cada mes partes de cero'
+  foundations: 'No tienes claros tus n\u00fameros ni tu modelo, as\u00ed que decides por '
+    + 'intuici\u00f3n y no sabes qu\u00e9 te deja plata y qu\u00e9 te la quita.',
+  oferta:      'Cada venta se arma de nuevo: sin un paquete con alcance, plazo y precio '
+    + 'fijos, negocias desde cero y el margen se te va en el camino.',
+  avatar:      'No sabes con precisi\u00f3n a qui\u00e9n le hablas, entonces tu mensaje le '
+    + 'sirve a todos y no le pega a nadie, y el que llega no es el que compra.',
+  contenido:   'No tienes claridad ni ritmo de publicaci\u00f3n, as\u00ed que tu alcance '
+    + 'depende de la semana que tuviste y no se acumula en nada.',
+  captura:     'No tienes un sistema que convierta a quien te mira en una agenda, '
+    + 'entonces dependes de que te escriban primero.',
+  ventas:      'No conduces la conversaci\u00f3n hasta el s\u00ed: sin etapas ni seguimiento, '
+    + 'el interesado se enfr\u00eda y la venta queda en un "lo pienso".',
+  entrega:     'Se te va el d\u00eda operando: sin procesos ni delegaci\u00f3n el negocio '
+    + 'avanza solo las horas que t\u00fa le pones, y crecer significa trabajar m\u00e1s.',
+  success:     'No tienes un sistema que muestre tus casos de \u00e9xito y genere referidos, '
+    + 'renovaciones o upsells, as\u00ed que cada mes partes de cero.'
 };
 
 // Los iconos de marca, copiados de assets/sistemas.js de Mision 0 para que las
@@ -4964,6 +5063,8 @@ function pvtRuta() {
 // configurado no rompe nada: los eventos quedan en localStorage bajo
 // "pb_eventos" y se pueden revisar desde la consola.
 function pvtTrack(evento, props) {
+  // Mis propias visitas no cuentan: /?pvt=interno marca este navegador.
+  if (window.PVT_INTERNO) return;
   if (!window._pvtEventos) window._pvtEventos = [];
   var payload = {
     canal: pvtCanal(),
@@ -5074,11 +5175,25 @@ function dismissNivLevelup() {
   var faltanEl = document.getElementById('nivFaltan');
   if (faltanEl) {
     var h = '<p class="niv-faltan-tit">Te faltan</p><ol class="niv-faltan-l">';
+    var CF = 131.95; // 2 x PI x 21
     listar.forEach(function(k) {
-      h += '<li style="--pct:' + areas[k] + '%"><b>' + nivAreasDef[k].nombre + '</b>' +
-           '<i>' + areas[k] + '<em>%</em></i>' +
-           '<span>' + nivAreaFalta[k] + '</span>' +
-           '<u class="niv-faltan-barra"><i></i></u></li>';
+      var v = areas[k];
+      var est = nivEstado(v);
+      h += '<li class="nf-li ' + est + '">' +
+             '<span class="nf-ring" aria-hidden="true">' +
+               '<svg class="nf-aro" viewBox="0 0 48 48">' +
+                 '<circle class="nf-aro-t" cx="24" cy="24" r="21"></circle>' +
+                 '<circle class="nf-aro-p" cx="24" cy="24" r="21" ' +
+                   'style="stroke-dasharray:' + CF + ';stroke-dashoffset:' +
+                   (CF * (100 - v) / 100).toFixed(1) + '"></circle>' +
+               '</svg>' +
+               '<svg class="nf-ico" viewBox="0 0 48 48">' +
+                 PB_ICONOS[nivAreasDef[k].ico] + '</svg>' +
+             '</span>' +
+             '<p class="nf-h"><b>' + nivAreasDef[k].nombre + '</b>' +
+               '<i>' + v + '<em>%</em></i></p>' +
+             '<p class="nf-d">' + nivAreaFalta[k] + '</p>' +
+           '</li>';
     });
     h += '</ol>';
     if (rojo.length >= 3) {
