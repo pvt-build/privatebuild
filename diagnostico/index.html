@@ -3793,6 +3793,98 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
 .wa-tick-c { fill:none; stroke:#fff; stroke-width:2.4;
   stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:380px) { .wa2 figcaption { font-size:9.5px; gap:4px; } }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   EL HERO, MONTADO COMO EL DE MISION 0
+   Alla el hero es un "stage" de alto completo con el titular al centro y la
+   cinta de herramientas anclada abajo; aca medía media pantalla, asi que el
+   corte blanco del carrusel aparecia partiendo la primera vista en dos y la
+   portada se sentia cortada antes de empezar.
+   ══════════════════════════════════════════════════════════════════════════ */
+.pb-hero { min-height:100vh; min-height:100dvh; display:grid !important;
+  grid-template-rows:1fr auto; align-items:center; gap:0;
+  padding-block:clamp(16px,4vh,32px) 0 !important; position:relative; }
+.pb-hero-in { display:flex; flex-direction:column; align-items:center;
+  gap:clamp(13px,2.2vh,20px); width:100%; max-width:620px; margin:0 auto;
+  padding-block:clamp(12px,3vh,28px); }
+.pb-hero-in > * { margin:0 !important; }
+
+/* El chip de Mision 0: mono fina, en mayusculas, con el borde rojo. */
+.pb-chip { display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--f-dato); font-size:11px; font-weight:300; letter-spacing:.2em;
+  color:var(--text-secondary); padding:7px 12px; border-radius:9px;
+  border:1px solid rgba(229,50,45,.45); background:rgba(229,50,45,.1); }
+.pb-chip-i { width:13px; height:13px; fill:var(--red-hi); flex:none; }
+
+/* El titular pierde la caja roja: era un bloque opaco que competia con el
+   boton y se leia como un banner de aviso, no como la promesa. */
+.niv-h1-em { display:block !important; background:none !important;
+  border:none !important; padding:0 !important; border-radius:0 !important;
+  margin-top:.12em !important; color:var(--red) !important; }
+
+/* A 390px el titular llegaba pegado a los dos bordes. Un punto menos y
+   respira sin perder golpe. */
+.pb-hero .niv-h1 { font-size:clamp(30px,7.4vw,50px) !important; }
+
+/* La flecha que invita a bajar, como el hero-cta de Mision 0. Se apaga sola
+   apenas el lead empieza a scrollear. */
+.pb-baja { display:block; margin:0 auto; width:30px; height:30px; border:none;
+  background:none; color:var(--text-disabled); font-size:17px; cursor:pointer;
+  animation:pbBaja 2.4s ease-in-out infinite; transition:opacity .4s; }
+@keyframes pbBaja { 0%,100%{transform:translateY(0);opacity:.45} 50%{transform:translateY(6px);opacity:.9} }
+body.pb-scrolleado .pb-baja { opacity:0; pointer-events:none; }
+@media (prefers-reduced-motion:reduce) { .pb-baja { animation:none; } }
+
+.pb-proof { font-size:14px; line-height:1.5; color:var(--text-muted);
+  max-width:42ch; text-align:center; padding-top:clamp(10px,1.8vh,16px);
+  border-top:1px solid var(--b1); }
+.pb-proof b { color:var(--green); font-weight:700; }
+
+/* La cinta de herramientas cierra el hero. Pasa sola y dice, sin una palabra,
+   con que se trabaja. */
+.pb-cinta { width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden;
+  padding-block:14px 18px; align-self:end;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+.pb-cinta-t { display:flex; gap:10px; width:max-content;
+  animation:pbCinta 42s linear infinite; }
+@keyframes pbCinta { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@media (prefers-reduced-motion:reduce) { .pb-cinta-t { animation:none; } }
+.pb-cinta-l { width:40px; height:40px; border-radius:11px; flex:none;
+  border:1px solid var(--b1); background:var(--v1);
+  display:flex; align-items:center; justify-content:center; }
+.pb-cinta-l img { width:21px; height:21px; object-fit:contain; opacity:.8; }
+
+/* En una pantalla baja (un telefono apaisado, un navegador con barras) el
+   hero no se estira: se deja scrollear antes que recortar el boton. */
+@media (max-height:620px) { .pb-hero { min-height:0; } }
+
+/* El hero arrancaba 92px abajo (60 de #splash + 40 de .splash-inner, menos el
+   solape), asi que sus 100dvh terminaban bajo el pliegue y la cinta quedaba
+   fuera de pantalla. El aire de arriba lo pone ahora cada pantalla, no el
+   contenedor: el hero no lo quiere y el resultado si. */
+#splash { padding-top:0 !important; }
+.splash-inner { padding-top:0 !important;
+  min-height:100vh; min-height:100dvh; }
+.niv-result { padding-top:clamp(18px,4vh,34px) !important; }
+body.modo-app .splash-inner { min-height:0; }
+
+/* ─── QUIEN SOY ─── la unica parte en primera persona. */
+.pb-bio { font-size:15.5px; line-height:1.6; color:var(--text-secondary);
+  max-width:52ch; text-align:center; margin:0 auto; }
+.pb-bio strong { color:var(--text-primary); font-weight:600; }
+
+/* ─── CIERRE ─── */
+.pb-cierre-sub { font-size:16px; line-height:1.45; color:var(--text-secondary);
+  max-width:28ch; text-align:center; margin:14px auto 22px; }
+
+/* El bloque claro ya no es el segundo: el hero ocupa la pantalla entera y el
+   corte blanco aparece recien al bajar, que es lo que lo hace funcionar. */
+.pb-hero + .pb-claro { border-top:none !important; }
+
+/* La huincha de nichos acompania a los casos en vez de llevar titulo propio:
+   dice "cualquier rubro" sin gastar una pantalla en decirlo. */
+.pb-blq > .niv-huincha { margin-top:clamp(20px,4vw,30px); }
 </style>
 </head>
 <body class="splash-active">
@@ -3811,33 +3903,52 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
 
     <!-- INTRO (pre-quiz) -->
     <div id="nivIntro">
+
+      <!-- ══ HERO ══ montado como el de Mision 0: un stage que ocupa la
+           pantalla completa, con el titular al centro y la cinta de logos
+           anclada abajo. Antes la portada medía media pantalla y el corte
+           blanco del carrusel aparecia partiendo la primera vista en dos. -->
       <section class="pb-blq pb-hero">
-      <div class="niv-dominio niv-home-reveal">
+        <div class="pb-hero-in">
+          <div class="niv-dominio niv-home-reveal">
         <span class="niv-dom-url">privatebuild.io</span>
         <svg class="niv-dom-tick" viewBox="0 0 24 24" aria-label="Verificado" role="img">
           <path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/>
           <path class="niv-dom-check" d="m8.4 12.1 2.5 2.5 4.7-4.9"/>
         </svg>
       </div>
+          <span class="pb-chip"><svg class="pb-chip-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.7 5 2.8 7.9 8 9.6-5.2 1.7-7.3 4.6-8 9.6-.7-5-2.8-7.9-8-9.6C8.2 10.9 10.3 8 11 3z"/><path d="M19.5 1.5c.3 1.7.9 2.6 2.6 3.2-1.7.6-2.3 1.5-2.6 3.2-.3-1.7-.9-2.6-2.6-3.2 1.7-.6 2.3-1.5 2.6-3.2z"/></svg>DIAGN&Oacute;STICO GRATIS</span>
 
-      <h1 class="niv-h1 niv-home-reveal niv-home-d2">Conoce qu&eacute;<br>te est&aacute; frenando<br><span class="niv-h1-em">para escalar tu negocio con IA</span></h1>
+          <h1 class="niv-h1 niv-home-reveal niv-home-d2">Identifica en menos
+            de 1 minuto qu&eacute; frena tu negocio
+            <em class="niv-h1-em">para apalancarte con IA.</em></h1>
 
-      <p class="niv-h1-sub niv-home-reveal niv-home-d2">8 preguntas, una por cada <em>&aacute;rea</em> de tu negocio. En un minuto sabes cu&aacute;l te est&aacute; frenando.</p>
+          <p class="niv-h1-sub niv-home-reveal niv-home-d2">8 preguntas, una por
+            &aacute;rea. Resultado inmediato &middot; sin costo.</p>
 
-      <div class="niv-claim niv-home-reveal niv-home-d2">Mis clientes hacen hasta un <b>&times;7</b> en su facturaci&oacute;n en solo 3 meses.</div>
+          <p class="pb-proof niv-home-reveal niv-home-d2">El diagn&oacute;stico que
+            usaron mis clientes para hacer hasta un <b>&times;7</b> en sus negocios
+            en tan solo <b>3 meses</b> usando IA y sistemas.</p>
 
-      <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
-        <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
-        <div class="niv-sinfriccion">
-          <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
+          <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
+            <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
+            <div class="niv-sinfriccion">
+              <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
+            </div>
+          </div>
         </div>
-      </div>
 
+        <button class="pb-baja" type="button" aria-label="Ver m&aacute;s"
+          onclick="document.querySelector('.pb-claro').scrollIntoView({behavior:'smooth'})">&darr;</button>
+
+        <!-- La cinta de herramientas cierra el hero, igual que en Mision 0. -->
+        <div class="pb-cinta" id="pbCinta" aria-label="Herramientas"></div>
       </section>
 
+      <!-- ══ EL ESPEJO ══ el corte claro: el dolor dicho con sus palabras -->
       <section class="pb-blq pb-claro">
-      <div class="niv-carr niv-home-reveal niv-home-d3">
-        <p class="niv-tit niv-sec-claro">Todos partimos <em>igual.</em></p>
+        <div class="niv-carr niv-home-reveal niv-home-d2">
+        <p class="niv-tit niv-sec-claro">Todos partimos <em>igual…</em></p>
         <button class="niv-carr-fl izq" type="button" aria-label="Anterior" onclick="carrMover(-1)">&larr;</button>
         <div class="niv-carr-vp"><div class="niv-carr-track" id="nivCarrTrack">
           <div class="niv-dolor"><span>Entro a redes y <strong>me abrumo</strong> con tanta información.</span></div>
@@ -3851,42 +3962,15 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
         <button class="niv-carr-fl der" type="button" aria-label="Siguiente" onclick="carrMover(1)">&rarr;</button>
         <div class="niv-carr-pts" id="nivCarrPts"></div>
       </div>
-
-      <p class="niv-remate niv-home-reveal niv-home-d3">No te faltan ganas.<br><strong>Te falta claridad.</strong></p>
+        <p class="niv-remate niv-home-reveal niv-home-d3">No te faltan ganas,<br>
+          tampoco otro recurso,<br><strong>te falta claridad.</strong></p>
       </section>
 
+      <!-- ══ PRUEBA ══ -->
       <section class="pb-blq">
-      <div class="niv-cifras niv-home-reveal niv-home-d4">
-        <div><b>$300k</b><span>vendidos con mi agencia de growth</span></div>
-        <div><b>+1.5M USD</b><span>generados para mis clientes</span></div>
-        <div><b>+100</b><span>negocios auditados</span></div>
-      </div>
-
-      </section>
-
-      <section class="pb-blq">
-      <p class="niv-tit niv-home-reveal niv-home-d4">Funciona en <em>cualquier nicho.</em></p>
-      <div class="niv-huincha niv-home-reveal niv-home-d4">
-        <div class="niv-huincha-track" id="nivHuincha"></div>
-      </div>
-
-      </section>
-
-      <section class="pb-blq">
-      <p class="niv-tit niv-home-reveal niv-home-d4">Para escalar con IA <em>necesitas cuatro cosas.</em></p>
-      <div class="niv-pilares niv-home-reveal niv-home-d4">
-        <div class="niv-pilar"><b>01</b><span>Claridad de tu negocio <strong>por &aacute;rea</strong>, y saber qu&eacute; priorizar.</span></div>
-        <div class="niv-pilar"><b>02</b><span>Un solo lugar con las <strong>skills, tutoriales y recursos</strong> &mdash; sin el ruido de redes ni videos de una hora que no aplicas.</span></div>
-        <div class="niv-pilar"><b>03</b><span>Un <strong>plan paso a paso</strong>, semana a semana.</span></div>
-        <div class="niv-pilar"><b>04</b><span>El <strong>acompa&ntilde;amiento</strong> de alguien que ya pas&oacute; por ah&iacute;.</span></div>
-      </div>
-
-
-      </section>
-
-      <section class="pb-blq">
-      <p class="niv-tit niv-home-reveal niv-home-d4">Al igual que t&uacute;, otros founders y emprendedores buscaban claridad para vender <em>y apalancarse con IA.</em></p>
-      <div class="niv-casos niv-home-reveal niv-home-d4">
+        <p class="niv-tit niv-home-reveal niv-home-d2">Los casos de &eacute;xito
+          <em>de mis clientes.</em></p>
+        <div class="niv-casos niv-home-reveal niv-home-d3">
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Ya vendía, pero necesitaba claridad para escalar con sistemas e IA.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Tenía un buen servicio, pero no sabía usar anuncios para escalar.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/kathe.jpg" alt="" loading="lazy"></span><div><b>Kathe · GMDS Yachts</b><div class="niv-caso-t"><span>Yates</span><span>Agencia</span><span>🇺🇸 Miami</span></div></div></div><p class="niv-caso-q">Vendía a ticket bajo por no sostener las objeciones de su cliente.</p></article>
@@ -3900,10 +3984,53 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" loading="lazy"></span><div><b>Sandra · Ovistra</b><div class="niv-caso-t"><span>Viajes deportivos</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Vendía a pulso, con contenido improvisado, sin entender a su cliente.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><p class="niv-caso-q">No sabía quién era su cliente real y su venta era improvisada.</p></article>
       </div>
-      <div class="niv-home-reveal niv-home-d5 niv-hero-cta" style="margin-top:30px;">
-        <button class="niv-start-btn" onclick="startNivelador()">QUIERO SABER QU&Eacute; ME EST&Aacute; FRENANDO</button>
-        <p class="niv-microcopy">8 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
+        <div class="niv-huincha niv-home-reveal niv-home-d4">
+        <div class="niv-huincha-track" id="nivHuincha"></div>
       </div>
+      </section>
+
+      <!-- ══ LAS 4 LLAVES ══ -->
+      <section class="pb-blq">
+        <p class="niv-tit niv-home-reveal niv-home-d2">Para escalar necesitas
+          <em>4 llaves.</em></p>
+        <div class="niv-pilares niv-home-reveal niv-home-d3">
+          <div class="niv-pilar"><b>01</b><span>Entender tu negocio
+            <strong>por &aacute;rea</strong>, como un sistema.</span></div>
+          <div class="niv-pilar"><b>02</b><span>Un <strong>plan paso a paso</strong>,
+            semana a semana, para mejorar.</span></div>
+          <div class="niv-pilar"><b>03</b><span>Todos los <strong>recursos</strong> que
+            pides en redes, en un solo lugar.</span></div>
+          <div class="niv-pilar"><b>04</b><span>El <strong>acompa&ntilde;amiento</strong>
+            correcto de alguien que ya pas&oacute; por ah&iacute;.</span></div>
+        </div>
+      </section>
+
+      <!-- ══ QUIEN SOY ══ la unica parte en primera persona de la portada -->
+      <section class="pb-blq">
+        <p class="niv-tit niv-home-reveal niv-home-d2">&iquest;Qui&eacute;n <em>soy?</em></p>
+        <p class="pb-bio niv-home-reveal niv-home-d3"><strong>Patrick, founder de Private
+          Build Consulting.</strong> Y al igual que t&uacute;, a m&iacute; tambi&eacute;n
+          me costaba vender, tampoco sab&iacute;a qu&eacute; contenido hacer para llegar a
+          mis clientes, y mucho menos c&oacute;mo usar la IA para apalancarme de verdad y
+          no solo hacer m&aacute;s ruido.</p>
+        <div class="niv-cifras niv-home-reveal niv-home-d4">
+          <div><b>$300K USD</b><span>facturados con mi agencia</span></div>
+          <div><b>+$1.5M USD</b><span>agregados a mis clientes en 3 a&ntilde;os</span></div>
+          <div><b>$20K USD</b><span>con mi consultora en sus primeros 3 meses</span></div>
+        </div>
+      </section>
+
+      <!-- ══ CIERRE ══ -->
+      <section class="pb-blq pb-cierre-blq">
+        <p class="niv-tit niv-home-reveal niv-home-d2">Ellos estaban donde
+          est&aacute;s t&uacute;; hoy ya est&aacute;n cerrando clientes
+          <em>y apalanc&aacute;ndose de IA.</em></p>
+        <p class="pb-cierre-sub niv-home-reveal niv-home-d3">Identifica en menos de
+          1 minuto qu&eacute; frena tu negocio.</p>
+        <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
+          <button class="niv-start-btn" onclick="startNivelador()">COMENZAR</button>
+          <p class="niv-microcopy">8 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
+        </div>
       </section>
     </div>
 
@@ -4063,6 +4190,29 @@ const nivNichos = ['Ecommerce','App / SaaS','Agencia','Brokers','Coaching','Cons
   if (!t) return;
   var una = nivNichos.map(function(n){ return '<span>' + n + '</span>'; }).join('');
   t.innerHTML = una + una;
+})();
+
+// La cinta de herramientas que cierra el hero, como la de Mision 0: pasa sola
+// y dice, sin texto, con que se trabaja. Duplicada para que el bucle no corte.
+addEventListener('scroll', function marcarScroll() {
+  if (window.scrollY > 40) {
+    document.body.classList.add('pb-scrolleado');
+    removeEventListener('scroll', marcarScroll);
+  }
+}, { passive: true });
+
+(function renderPbCinta() {
+  var c = document.getElementById('pbCinta');
+  if (!c) return;
+  var fichas = ['claude.png','chatgpt.png','gemini.png','grok.png','higgsfield.png',
+    'elevenlabs.png','notion.png','manychat.png','metaads.png','instagram.png',
+    'tiktok.png','youtube.png','metricool.png','canva.png','figma.png','whatsapp.png',
+    'fathom.png','supabase.png','vercel.png','shopify.png'];
+  var una = fichas.map(function(f) {
+    return '<span class="pb-cinta-l"><img src="/diagnostico/img/logos/' + f + '" alt="" ' +
+           'loading="lazy" onerror="this.parentNode.remove()"></span>';
+  }).join('');
+  c.innerHTML = '<div class="pb-cinta-t">' + una + una + '</div>';
 })();
 const nivAreas = ['Foundations','Avatar','Oferta','Contenido','Captura','Entrega','Backend'];
 (function renderNivAreas() {
