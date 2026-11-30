@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- El charset va PRIMERO: si se pasa de los 1024 primeros bytes del
+     documento el navegador adivina la codificacion y las tildes salen rotas. -->
+<meta charset="UTF-8">
 <script>
 /* ─── NO CONTARME A MI ─── abrir /?pvt=interno una vez en este navegador lo
    marca como interno: desde ahi no manda Pixel, ni Vercel, ni PostHog, ni
@@ -32,7 +35,6 @@ fbq('track','PageView');
 <!-- /Meta Pixel -->
 <script>fbq('track','ViewContent',{content_name:'diagnostico'});</script>
 <script src="/medicion.js"></script>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Founder OS — Private Build</title>
 <meta name="description" content="8 preguntas, 60 segundos. Te devuelve qué áreas de tu negocio están frenando tu crecimiento y por qué. Gratis.">
@@ -3747,6 +3749,50 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
   .niv-faltan-l .nf-h b, .niv-faltan-l .nf-h i { font-size:16px; }
   .niv-faltan-l .nf-d { font-size:14px; }
 }
+
+/* ─── 12. EL DIAGNOSTICO OCUPA LA PANTALLA ─── la ficha vivia en una columna
+   de 440px con 18px de aire a cada lado dentro de otra columna con su propio
+   aire: en un telefono de 390 quedaba un dato de verdad metido en 320px. En
+   movil va a sangre completa; en escritorio sigue siendo una ficha. */
+.niv-result { max-width:none !important; padding:0 !important;
+  width:100vw; margin-inline:calc(50% - 50vw); }
+@media (min-width:760px) {
+  /* El ancho de escritorio ya lo fija #nivResult.active (1040px) mas arriba:
+     aca solo se deshace la sangre completa del movil. */
+  .niv-result { width:auto; margin-inline:auto; padding:0 24px !important; }
+}
+@media (max-width:759px) {
+  .niv-ficha { border-radius:0 !important; border-left:none !important;
+    border-right:none !important; }
+  .niv-blq, .niv-ficha-h, .niv-ficha-f {
+    padding-left:max(17px, env(safe-area-inset-left,0px)) !important;
+    padding-right:max(17px, env(safe-area-inset-right,0px)) !important; }
+}
+
+/* ─── 13. LA RUEDA SIN CAJA ─── la ficha ya es el marco; una caja gris
+   adentro de otra caja solo encoge el dibujo. */
+#nivAreasBox { background:none !important; border:none !important;
+  padding:0 !important; border-radius:0 !important; box-shadow:none !important; }
+.niv-rueda { max-width:none !important; }
+@media (max-width:759px) {
+  .niv-rueda { width:112% !important; margin-inline:-6% !important; }
+}
+
+/* ─── 14. LOS PRINTS, CON CUENTA VERIFICADA ─── el pie decia "Pablo · Buena
+   Mesa" y no se podia comprobar. Con el @ y el sello el que duda entra y
+   mira; la prueba deja de depender de que me crean. */
+.wa2 figcaption { display:inline-flex !important; align-items:center; gap:5px;
+  justify-self:end; font-family:var(--f-dato); font-size:10.5px; font-weight:400;
+  letter-spacing:.03em; color:#54656F; background:#fff; padding:5px 10px 5px 11px;
+  border-radius:999px; margin-top:3px; max-width:100%; }
+.wa2 figcaption b { color:#111B21; font-weight:600; order:1; }
+.wa2 figcaption i { font-style:normal; color:#8696A0; order:2; }
+.wa2 figcaption u { text-decoration:none; color:#075E54; font-weight:500; order:3; }
+.wa2 figcaption .wa-tick { width:12px; height:12px; flex:none; order:4; margin-left:-1px; }
+.wa-tick path:first-child { fill:#2D9BF0; }
+.wa-tick-c { fill:none; stroke:#fff; stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:380px) { .wa2 figcaption { font-size:9.5px; gap:4px; } }
 </style>
 </head>
 <body class="splash-active">
@@ -3975,17 +4021,17 @@ body.modo-app .niv-porque { font-size:clamp(13px,1.8vh,15px); }
         <section class="niv-blq">
           <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; ya tienen <em>su plan personalizado</em></span></p>
           <div class="niv-wins" id="nivWins" style="--n:12"><div class="niv-wstack">
-            <figure class="wa2" style="--k:0;--dx:-14px;--dy:-10px;--r:-3deg"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div><figcaption>Pablo · Buena Mesa</figcaption></figure>
-            <figure class="wa2" style="--k:1;--dx:12px;--dy:6px;--r:2deg"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div><figcaption>Marjorie · Emma Clara</figcaption></figure>
-            <figure class="wa2" style="--k:2;--dx:-8px;--dy:14px;--r:-2deg"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div><figcaption>Kathe · GMDS Yachts</figcaption></figure>
-            <figure class="wa2" style="--k:3;--dx:12px;--dy:-12px;--r:3deg"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div><figcaption>Vicente Pickering</figcaption></figure>
+            <figure class="wa2" style="--k:0;--dx:-14px;--dy:-10px;--r:-3deg"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
+            <figure class="wa2" style="--k:1;--dx:12px;--dy:6px;--r:2deg"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div><figcaption><b>Marjorie</b><i>Ecomm</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@emmaclara.cl</u></figcaption></figure>
+            <figure class="wa2" style="--k:2;--dx:-8px;--dy:14px;--r:-2deg"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div><figcaption><b>Kathe</b><i>Agencia</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@gmds.agency</u></figcaption></figure>
+            <figure class="wa2" style="--k:3;--dx:12px;--dy:-12px;--r:3deg"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div><figcaption><b>Vicente</b><i>Coach</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@vicentepickering</u></figcaption></figure>
             <figure class="wa2" style="--k:4;--dx:-12px;--dy:10px;--r:1deg"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div><figcaption>Juan Pablo · NAD</figcaption></figure>
             <figure class="wa2" style="--k:5;--dx:6px;--dy:-4px;--r:-2deg"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div><figcaption>Dra. Medicina Estética</figcaption></figure>
             <figure class="wa2" style="--k:6;--dx:-4px;--dy:16px;--r:2deg"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><figcaption>Laura · STM</figcaption></figure>
             <figure class="wa2" style="--k:7;--dx:14px;--dy:10px;--r:-3deg"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div><figcaption>Benja y Cris · AI Visual Creators</figcaption></figure>
             <figure class="wa2" style="--k:8;--dx:-10px;--dy:-14px;--r:1deg"><div class="wa-m"><span>Mañana tengo una reunión con un cliente potencial</span><small>✓✓</small></div><div class="wa-m"><span>Vamos ctm</span><small>✓✓</small></div></figure>
-            <figure class="wa2" style="--k:9;--dx:4px;--dy:8px;--r:-1deg"><div class="wa-m"><span>Ayer después del cerro fuimos a Barrio Italia y saqué otra Meet para mañana 🤩</span><small>✓✓</small></div><figcaption>Pablo · Buena Mesa</figcaption></figure>
-            <figure class="wa2" style="--k:10;--dx:-14px;--dy:2px;--r:3deg"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div></figure>
+            <figure class="wa2" style="--k:9;--dx:4px;--dy:8px;--r:-1deg"><div class="wa-m"><span>Ayer después del cerro fuimos a Barrio Italia y saqué otra Meet para mañana 🤩</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
+            <figure class="wa2" style="--k:10;--dx:-14px;--dy:2px;--r:3deg"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div><figcaption><b>Nacho</b><i>SaaS</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@raga.garage</u></figcaption></figure>
             <figure class="wa2" style="--k:11;--dx:8px;--dy:-10px;--r:-1deg"><div class="wa-m"><span>¡Vendí mis primeros 3 cursos de contenido! 😭</span><small>✓✓</small></div></figure>
           </div></div>
         </section>
@@ -5238,12 +5284,15 @@ function dismissNivLevelup() {
   var cuenta = window._nivLeadIg || '';
   // El chat tiene que abrir con todo lo que el quiz ya sabe: quien es, cual es
   // su negocio, que nota saco y que areas le fallan.
-  var msg = 'Soy ' + nombre + ', vengo del diagn\u00f3stico. Mi negocio es ' + cuenta +
-            ' y busco claridad para apalancarme con IA.' +
+  var msg = 'Soy ' + nombre + ', vengo del diagn\u00f3stico.\n' +
+            'Mi negocio es ' + cuenta +
             (window._nivNota != null
-              ? ' Mi nota fue ' + window._nivNota + '/100 y lo m\u00e1s bajo me sali\u00f3 ' +
+              ? ' y mi nivel de optimizaci\u00f3n fue ' + window._nivNota + '%' +
+                ', mi cuello de botella est\u00e1 en ' +
                 (window._nivBajas || '').toLowerCase() + '.'
-              : '');
+              : '.') + '\n' +
+            'Quiero m\u00e1s informaci\u00f3n sobre tu programa para vender m\u00e1s ' +
+            'apalancado con IA.';
   var html =
       '<a class="niv-cta niv-cta-call" href="' + pvtUrl('programa', msg) + '" target="_blank">Quiero saber más</a>' +
       '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
