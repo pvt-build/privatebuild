@@ -3885,6 +3885,90 @@ body.modo-app .splash-inner { min-height:0; }
 /* La huincha de nichos acompania a los casos en vez de llevar titulo propio:
    dice "cualquier rubro" sin gastar una pantalla en decirlo. */
 .pb-blq > .niv-huincha { margin-top:clamp(20px,4vw,30px); }
+
+/* ─── 15. QUIEN SOY, CON LA FOTO ─── el mismo retrato de Mision 0: aro que
+   gira, halo rojo detras y la chapa con el @ verificado colgando abajo. Sin
+   cara, el bloque en primera persona era solo un parrafo mas. */
+.pb-yo-g { display:grid; grid-template-columns:1fr; gap:clamp(20px,4vw,46px);
+  align-items:center; justify-items:center; width:100%; }
+.pb-yo-f { position:relative; aspect-ratio:1; width:100%; max-width:220px;
+  margin:0 auto clamp(22px,4vw,30px); isolation:isolate; }
+.pb-yo-f::after { content:''; position:absolute; inset:-16%; z-index:-1;
+  background:radial-gradient(closest-side, rgba(229,50,45,.34), transparent); }
+.pb-yo-f img { position:absolute; inset:4%; width:92%; height:92%;
+  object-fit:cover; border-radius:50%; }
+.pb-yo-ring { position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from 0deg, var(--red), transparent 30%,
+    rgba(255,255,255,.5) 50%, transparent 70%, var(--red));
+  -webkit-mask:radial-gradient(circle, transparent 68.5%, #000 69%);
+          mask:radial-gradient(circle, transparent 68.5%, #000 69%);
+  animation:pbGira 14s linear infinite; }
+@keyframes pbGira { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .pb-yo-ring { animation:none; } }
+.pb-handle { position:absolute; left:50%; bottom:-10%; transform:translateX(-50%);
+  display:grid; justify-items:center; gap:3px; padding:9px 15px; border-radius:13px;
+  background:rgba(11,12,16,.9); border:1px solid var(--b1); white-space:nowrap;
+  box-shadow:0 20px 40px -20px #000; z-index:2; }
+.pb-handle b { display:flex; align-items:center; font-family:var(--f-display);
+  font-size:14.5px; font-weight:700; letter-spacing:-.01em; color:var(--text-primary); }
+.pb-handle > span { font-family:var(--f-dato); font-size:9px; font-weight:300;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
+.pb-verif { width:15px; height:15px; fill:#3897F0; margin-left:5px; flex:none; }
+.pb-verif-k { fill:none; stroke:#fff; stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round; }
+.pb-yo-t { display:grid; gap:clamp(18px,3.4vw,24px); width:100%; }
+
+/* En pantalla ancha el retrato va al lado del texto, como en Mision 0. */
+@media (min-width:760px) {
+  .pb-yo-g { grid-template-columns:minmax(200px,.78fr) 1.22fr;
+    justify-items:stretch; text-align:left; }
+  .pb-yo-f { max-width:270px; }
+  .pb-yo .pb-bio { text-align:left; margin-inline:0; max-width:46ch; }
+}
+
+/* ─── 16. PROFUNDIDAD ─── un halo rojo por bloque, alternando de lado. Es un
+   gradiente radial pintado una vez, no un filtro ni una animacion: el fondo
+   deja de ser plano y no cuesta un frame. */
+.pb-blq::after { content:''; position:absolute; inset:0; z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(52% 46% at 18% 24%, rgba(229,50,45,.11), transparent 72%); }
+.pb-blq:nth-of-type(even)::after {
+  background:radial-gradient(52% 46% at 82% 74%, rgba(229,50,45,.085), transparent 72%); }
+.pb-hero::after {
+  background:radial-gradient(62% 46% at 50% 36%, rgba(229,50,45,.13), transparent 74%); }
+.pb-claro::after { display:none; }
+
+/* ─── 17. EL DATO, EN LA TIPOGRAFIA DE LA CASA ─── el porcentaje y el numero
+   del item estaban en la mono y, al lado del nombre del area, se leian de
+   otra familia. Van en Inter Tight, como el resto de los numeros grandes. */
+.niv-faltan-l li.nf-li::before { font-family:var(--f-display) !important;
+  font-size:13px !important; font-weight:600 !important; letter-spacing:-.02em;
+  color:var(--red-hi); }
+.niv-faltan-l .nf-h i { font-family:var(--f-display) !important;
+  font-size:19px !important; font-weight:700 !important; letter-spacing:-.03em; }
+.niv-faltan-l .nf-h i em { font-family:var(--f-display); font-size:11px;
+  font-weight:600; margin-left:1px; }
+
+/* ─── 17b. LA FICHA DE AVANCE ─── las ocho casillas medían 35px en total y
+   se perdían entre el "pregunta N de 8" y el titular. Ahora cruzan el ancho
+   y la que vas contestando queda en rojo. */
+.niv-progress { display:flex !important; width:100% !important; max-width:300px !important;
+  margin:0 auto clamp(18px,3vh,26px) !important; gap:5px !important; }
+.niv-progress-dot { flex:1 1 0 !important; min-width:0; height:5px !important;
+  border-radius:3px !important; background:rgba(255,255,255,.12) !important;
+  transition:background .3s; }
+.niv-progress-dot.done, .niv-progress-dot.current { background:var(--red) !important; }
+@media (min-width:760px) { .niv-progress { max-width:360px !important; } }
+
+/* ─── 18. AIRE ENTRE LAS COSAS ─── el titular pegado a su contenido y las
+   listas apretadas hacian que cada bloque se leyera como un parrafo largo. */
+.niv-tit { margin-bottom:clamp(15px,2.8vw,22px) !important; }
+.niv-pilares { gap:clamp(15px,2.8vw,22px) !important; }
+.niv-casos { gap:11px; }
+.pb-proof { margin-top:2px !important; }
+.pb-bio { margin:0 auto !important; }
+.niv-blq-t { margin-bottom:20px !important; }
+.niv-faltan { margin-top:0 !important; padding-top:0 !important; border-top:none !important; }
 </style>
 </head>
 <body class="splash-active">
@@ -3968,8 +4052,8 @@ body.modo-app .splash-inner { min-height:0; }
 
       <!-- ══ PRUEBA ══ -->
       <section class="pb-blq">
-        <p class="niv-tit niv-home-reveal niv-home-d2">Los casos de &eacute;xito
-          <em>de mis clientes.</em></p>
+        <p class="niv-tit niv-home-reveal niv-home-d2">Mis clientes tambi&eacute;n estaban
+          <em>donde est&aacute;s t&uacute;.</em></p>
         <div class="niv-casos niv-home-reveal niv-home-d3">
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Ya vendía, pero necesitaba claridad para escalar con sistemas e IA.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Tenía un buen servicio, pero no sabía usar anuncios para escalar.</p></article>
@@ -4006,29 +4090,38 @@ body.modo-app .splash-inner { min-height:0; }
       </section>
 
       <!-- ══ QUIEN SOY ══ la unica parte en primera persona de la portada -->
-      <section class="pb-blq">
+      <section class="pb-blq pb-yo">
         <p class="niv-tit niv-home-reveal niv-home-d2">&iquest;Qui&eacute;n <em>soy?</em></p>
-        <p class="pb-bio niv-home-reveal niv-home-d3"><strong>Patrick, founder de Private
-          Build Consulting.</strong> Y al igual que t&uacute;, a m&iacute; tambi&eacute;n
-          me costaba vender, tampoco sab&iacute;a qu&eacute; contenido hacer para llegar a
-          mis clientes, y mucho menos c&oacute;mo usar la IA para apalancarme de verdad y
-          no solo hacer m&aacute;s ruido.</p>
-        <div class="niv-cifras niv-home-reveal niv-home-d4">
-          <div><b>$300K USD</b><span>facturados con mi agencia</span></div>
-          <div><b>+$1.5M USD</b><span>agregados a mis clientes en 3 a&ntilde;os</span></div>
-          <div><b>$20K USD</b><span>con mi consultora en sus primeros 3 meses</span></div>
+        <div class="pb-yo-g">
+          <div class="pb-yo-f niv-home-reveal niv-home-d3">
+            <span class="pb-yo-ring" aria-hidden="true"></span>
+            <img src="/diagnostico/img/patricio.jpg" width="400" height="400"
+              alt="Patrick, founder de Private Build" loading="lazy">
+            <span class="pb-handle"><b>@pvtrickmind <svg class="pb-verif" viewBox="0 0 24 24" role="img" aria-label="Cuenta verificada"><path d="M12 1.5l2.6 1.9 3.2-.2 1 3 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3L2.5 16l.9-3.1L2.5 9.8l2.7-1.8 1-3 3.2.2z"/><path class="pb-verif-k" d="M8 12.2l2.6 2.6L16.2 9"/></svg></b>
+              <span>Founder de Private Build</span></span>
+          </div>
+          <div class="pb-yo-t">
+            <p class="pb-bio niv-home-reveal niv-home-d3"><strong>Patrick, founder de Private
+              Build Consulting.</strong> Y al igual que t&uacute;, a m&iacute; tambi&eacute;n
+              me costaba vender, tampoco sab&iacute;a qu&eacute; contenido hacer para llegar a
+              mis clientes, y mucho menos c&oacute;mo usar la IA para apalancarme de verdad y
+              no solo hacer m&aacute;s ruido.</p>
+            <div class="niv-cifras niv-home-reveal niv-home-d4">
+              <div><b>$300K USD</b><span>facturados con mi agencia</span></div>
+              <div><b>+$1.5M USD</b><span>agregados a mis clientes en 3 a&ntilde;os</span></div>
+              <div><b>$20K USD</b><span>con mi consultora en sus primeros 3 meses</span></div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ══ CIERRE ══ -->
       <section class="pb-blq pb-cierre-blq">
-        <p class="niv-tit niv-home-reveal niv-home-d2">Ellos estaban donde
-          est&aacute;s t&uacute;; hoy ya est&aacute;n cerrando clientes
-          <em>y apalanc&aacute;ndose de IA.</em></p>
-        <p class="pb-cierre-sub niv-home-reveal niv-home-d3">Identifica en menos de
-          1 minuto qu&eacute; frena tu negocio.</p>
+        <p class="niv-tit niv-home-reveal niv-home-d2">Identifica d&oacute;nde est&aacute;s
+          hoy y comienza a cerrar m&aacute;s clientes
+          <em>apalanc&aacute;ndote de IA.</em></p>
         <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
-          <button class="niv-start-btn" onclick="startNivelador()">COMENZAR</button>
+          <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
           <p class="niv-microcopy">8 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
         </div>
       </section>
@@ -4122,15 +4215,15 @@ body.modo-app .splash-inner { min-height:0; }
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>03</b><span>El backend que <em>lo sostiene</em></span></p>
-          <p class="niv-backend-t">Para apalancarte con IA hoy necesitas
-            <strong>claridad en cada área</strong> del negocio. No más herramientas:
-            saber cuál mover primero.</p>
+          <p class="niv-blq-t"><b>03</b><span>Uso de <em>herramientas y recursos</em></span></p>
+          <p class="niv-backend-t">Tendr&aacute;s acceso a <strong>+150 recursos y
+            herramientas</strong> para cada cuello de botella. Menos ruido, m&aacute;s
+            claridad para escalar y apalancarte.</p>
           <div class="niv-logos" id="nivLogos"></div>
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>04</b><span>Cómo escala <em>desde acá</em></span></p>
+          <p class="niv-blq-t"><b>04</b><span>&iquest;C&oacute;mo comenzar? <em>Ingresa al programa.</em></span></p>
           <div class="niv-bal" id="nivBal">
             <div class="niv-bal-p" aria-hidden="true">
               <div class="niv-bal-0"></div>
@@ -4146,20 +4239,20 @@ body.modo-app .splash-inner { min-height:0; }
         </section>
 
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; ya tienen <em>su plan personalizado</em></span></p>
+          <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; <em>no quisieron quedarse atr&aacute;s:</em></span></p>
           <div class="niv-wins" id="nivWins" style="--n:12"><div class="niv-wstack">
             <figure class="wa2" style="--k:0;--dx:-14px;--dy:-10px;--r:-3deg"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
             <figure class="wa2" style="--k:1;--dx:12px;--dy:6px;--r:2deg"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div><figcaption><b>Marjorie</b><i>Ecomm</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@emmaclara.cl</u></figcaption></figure>
             <figure class="wa2" style="--k:2;--dx:-8px;--dy:14px;--r:-2deg"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div><figcaption><b>Kathe</b><i>Agencia</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@gmds.agency</u></figcaption></figure>
             <figure class="wa2" style="--k:3;--dx:12px;--dy:-12px;--r:3deg"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div><figcaption><b>Vicente</b><i>Coach</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@vicentepickering</u></figcaption></figure>
-            <figure class="wa2" style="--k:4;--dx:-12px;--dy:10px;--r:1deg"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div><figcaption>Juan Pablo · NAD</figcaption></figure>
+            <figure class="wa2" style="--k:4;--dx:-12px;--dy:10px;--r:1deg"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div><figcaption><b>Juan Pablo</b><i>Ecomm</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@nadargentina</u></figcaption></figure>
             <figure class="wa2" style="--k:5;--dx:6px;--dy:-4px;--r:-2deg"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div><figcaption>Dra. Medicina Estética</figcaption></figure>
-            <figure class="wa2" style="--k:6;--dx:-4px;--dy:16px;--r:2deg"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><figcaption>Laura · STM</figcaption></figure>
-            <figure class="wa2" style="--k:7;--dx:14px;--dy:10px;--r:-3deg"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div><figcaption>Benja y Cris · AI Visual Creators</figcaption></figure>
-            <figure class="wa2" style="--k:8;--dx:-10px;--dy:-14px;--r:1deg"><div class="wa-m"><span>Mañana tengo una reunión con un cliente potencial</span><small>✓✓</small></div><div class="wa-m"><span>Vamos ctm</span><small>✓✓</small></div></figure>
+            <figure class="wa2" style="--k:6;--dx:-4px;--dy:16px;--r:2deg"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><figcaption><b>Laura</b><i>B2B</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@st-m.tech</u></figcaption></figure>
+            <figure class="wa2" style="--k:7;--dx:14px;--dy:10px;--r:-3deg"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div><figcaption><b>Benja y Cris</b><i>Video IA</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@aivisualcreators</u></figcaption></figure>
+            <figure class="wa2" style="--k:8;--dx:-10px;--dy:-14px;--r:1deg"><div class="wa-m"><span>Mañana tengo una reunión con un cliente potencial</span><small>✓✓</small></div><div class="wa-m"><span>Vamos ctm</span><small>✓✓</small></div><figcaption><b>Renato</b><i>Propiedades</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@sanmartin.propiedades</u></figcaption></figure>
             <figure class="wa2" style="--k:9;--dx:4px;--dy:8px;--r:-1deg"><div class="wa-m"><span>Ayer después del cerro fuimos a Barrio Italia y saqué otra Meet para mañana 🤩</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
             <figure class="wa2" style="--k:10;--dx:-14px;--dy:2px;--r:3deg"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div><figcaption><b>Nacho</b><i>SaaS</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@raga.garage</u></figcaption></figure>
-            <figure class="wa2" style="--k:11;--dx:8px;--dy:-10px;--r:-1deg"><div class="wa-m"><span>¡Vendí mis primeros 3 cursos de contenido! 😭</span><small>✓✓</small></div></figure>
+            <figure class="wa2" style="--k:11;--dx:8px;--dy:-10px;--r:-1deg"><div class="wa-m"><span>¡Vendí mis primeros 3 cursos de contenido! 😭</span><small>✓✓</small></div><figcaption><b>Isidora</b><i>Coach contenido</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@isidoravibess</u></figcaption></figure>
           </div></div>
         </section>
 
@@ -4234,7 +4327,7 @@ const nivAreas = ['Foundations','Avatar','Oferta','Contenido','Captura','Entrega
 const nivQuestions = [
   {
     key: 'ia', multi: true,
-    q: '\u00bfPara qu\u00e9 usas IA hoy?',
+    q: '\u00bfPara qu\u00e9 usas <em>IA</em> hoy?',
     por: 'Puedes marcar varias.',
     opts: [
       { text: 'Para aprender e investigar',               score: 1, areas: { success: 6 } },
@@ -4246,7 +4339,7 @@ const nivQuestions = [
   },
   {
     key: 'situacion',
-    q: '\u00bfQu\u00e9 situaci\u00f3n te identifica?',
+    q: '\u00bfQu\u00e9 <em>situaci\u00f3n</em> te identifica?',
     por: 'Define desde d\u00f3nde partimos.',
     opts: [
       { text: 'Empleado',                    score: 1, areas: { foundations: 8 } },
@@ -4257,7 +4350,7 @@ const nivQuestions = [
   },
   {
     key: 'ingreso',
-    q: '\u00bfCu\u00e1l es tu rango de ingresos mensual?',
+    q: '\u00bfCu\u00e1l es tu rango de <em>ingresos</em> mensual?',
     por: 'Con esto calculamos tu ruta. No para venderte nada.',
     opts: [
       { text: '$0 \u2013 $1,500 USD',      score: 1, areas: { foundations: 6,  oferta: 5 } },
@@ -4268,7 +4361,7 @@ const nivQuestions = [
   },
   {
     key: 'clientes',
-    q: '\u00bfCu\u00e1ntos clientes tienes hoy?',
+    q: '\u00bfCu\u00e1ntos <em>clientes</em> tienes hoy?',
     por: 'Dice si aguantas m\u00e1s volumen o ya est\u00e1s al tope.',
     opts: [
       { text: 'Ninguno',                  score: 1, areas: { entrega: 8 } },
@@ -4280,7 +4373,7 @@ const nivQuestions = [
   },
   {
     key: 'frecuencia',
-    q: '\u00bfCon qu\u00e9 frecuencia subes contenido?',
+    q: '\u00bfCon qu\u00e9 frecuencia subes <em>contenido</em>?',
     por: 'La constancia pesa m\u00e1s que la calidad del video suelto.',
     opts: [
       { text: 'No subo contenido',   score: 1, areas: { contenido: 5 } },
@@ -4291,7 +4384,7 @@ const nivQuestions = [
   },
   {
     key: 'adquisicion',
-    q: '\u00bfPor d\u00f3nde llegan m\u00e1s clientes hoy?',
+    q: '\u00bfPor d\u00f3nde <em>llegan m\u00e1s clientes</em> hoy?',
     por: 'Ac\u00e1 suele estar el cuello que no ves.',
     opts: [
       { text: 'Referidos',             score: 1, areas: { captura: 10, success: 16 } },
@@ -4303,7 +4396,7 @@ const nivQuestions = [
   },
   {
     key: 'precio',
-    q: '\u00bfC\u00f3mo cobras lo que vendes?',
+    q: '\u00bfC\u00f3mo <em>cobras</em> lo que vendes?',
     por: 'Lo que delata si tu oferta est\u00e1 empaquetada o se arma cada vez.',
     opts: [
       { text: 'Por hora o por sesi\u00f3n',       score: 1, areas: { oferta: 8,  ventas: 6 } },
@@ -4314,7 +4407,7 @@ const nivQuestions = [
   },
   {
     key: 'avatar',
-    q: '\u00bfQu\u00e9 tan claro tienes a qui\u00e9n le vendes?',
+    q: '\u00bfQu\u00e9 tan claro tienes <em>a qui\u00e9n le vendes</em>?',
     por: '\u00daltima. De ac\u00e1 sale todo lo dem\u00e1s.',
     opts: [
       { text: 'Le vendo a quien llegue',               score: 1, areas: { avatar: 10 } },
@@ -4698,7 +4791,7 @@ function renderNivQuestion() {
     dots += '<div class="niv-progress-dot ' + cls + '"></div>';
   }
   document.getElementById('nivProgress').innerHTML = dots;
-  document.getElementById('nivQuestion').textContent = q.q;
+  document.getElementById('nivQuestion').innerHTML = '<span>' + q.q + '</span>';
   var cuentaEl = document.getElementById('nivCuenta');
   if (cuentaEl) cuentaEl.textContent = 'Pregunta ' + (nivStep + 1) + ' de ' + nivQuestions.length;
   var porEl = document.getElementById('nivPorque');
