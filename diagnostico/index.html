@@ -3969,6 +3969,35 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-bio { margin:0 auto !important; }
 .niv-blq-t { margin-bottom:20px !important; }
 .niv-faltan { margin-top:0 !important; padding-top:0 !important; border-top:none !important; }
+
+/* ─── 19. LOS RUBROS EN EL HERO ─── antes eran una cinta de 53px que se movia
+   sola bajo los casos y pasaba desapercibida. Como rejilla quieta bajo la
+   linea de "sin costo", el lead ve su rubro en la primera pantalla, antes de
+   decidir si esto es para el. Y lo que no se mueve no se puede perder. */
+.pb-nichos { display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
+  max-width:350px; margin:2px auto 0; }
+.pb-nichos span { font-family:var(--f-dato); font-size:9.5px; font-weight:300;
+  letter-spacing:.08em; text-transform:uppercase; color:#b9bdcc;
+  border:1px solid rgba(229,50,45,.32); background:rgba(229,50,45,.08);
+  border-radius:999px; padding:5px 9px; white-space:nowrap; }
+@media (min-width:760px) {
+  .pb-nichos { max-width:540px; gap:7px; }
+  .pb-nichos span { font-size:10.5px; padding:6px 11px; }
+}
+
+/* ─── 20. LAS ETIQUETAS DE CADA CASO ─── en gris sobre gris no se leian:
+   rubro, modelo y pais son lo que hace que el lead se reconozca en la
+   tarjeta. Borde rojo y texto claro. */
+.niv-caso-t span { font-size:10.5px !important; font-weight:400 !important;
+  letter-spacing:.04em; color:#c6cad7 !important;
+  border:1px solid rgba(229,50,45,.4) !important;
+  background:rgba(229,50,45,.09) !important; }
+
+/* ─── 21. EL ARO SOLO GIRA CUANDO SE VE ─── un degradado conico enmascarado
+   girando en bucle repinta en cada frame, se vea o no. Fuera de pantalla se
+   para, que es donde esta casi siempre. */
+.pb-yo-ring { animation-play-state:paused; }
+.pb-yo.pb-en-vista .pb-yo-ring { animation-play-state:running; }
 </style>
 </head>
 <body class="splash-active">
@@ -4019,6 +4048,7 @@ body.modo-app .splash-inner { min-height:0; }
             <div class="niv-sinfriccion">
               <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
             </div>
+            <div class="pb-nichos" id="pbNichos" aria-label="Rubros con los que trabajo"></div>
           </div>
         </div>
 
@@ -4067,9 +4097,6 @@ body.modo-app .splash-inner { min-height:0; }
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" loading="lazy"></span><div><b>Vicente Pickering</b><div class="niv-caso-t"><span>Hyrox</span><span>Coaching</span></div></div></div><p class="niv-caso-q">No tenía una oferta clara, ni sabía quién podía comprar su programa.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" loading="lazy"></span><div><b>Sandra · Ovistra</b><div class="niv-caso-t"><span>Viajes deportivos</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Vendía a pulso, con contenido improvisado, sin entender a su cliente.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><p class="niv-caso-q">No sabía quién era su cliente real y su venta era improvisada.</p></article>
-      </div>
-        <div class="niv-huincha niv-home-reveal niv-home-d4">
-        <div class="niv-huincha-track" id="nivHuincha"></div>
       </div>
       </section>
 
@@ -4283,6 +4310,29 @@ const nivNichos = ['Ecommerce','App / SaaS','Agencia','Brokers','Coaching','Cons
   if (!t) return;
   var una = nivNichos.map(function(n){ return '<span>' + n + '</span>'; }).join('');
   t.innerHTML = una + una;
+})();
+
+// El aro del retrato solo gira mientras el bloque esta en pantalla.
+(function aroEnVista() {
+  var yo = document.querySelector('.pb-yo');
+  if (!yo || !('IntersectionObserver' in window)) {
+    if (yo) yo.classList.add('pb-en-vista');
+    return;
+  }
+  new IntersectionObserver(function(es) {
+    for (var i = 0; i < es.length; i++) {
+      es[i].target.classList.toggle('pb-en-vista', es[i].isIntersecting);
+    }
+  }, { rootMargin: '120px' }).observe(yo);
+})();
+
+// Los rubros, como rejilla quieta en el hero.
+(function renderPbNichos() {
+  var g = document.getElementById('pbNichos');
+  if (!g) return;
+  g.innerHTML = nivNichos.map(function(n) {
+    return '<span>' + n + '</span>';
+  }).join('');
 })();
 
 // La cinta de herramientas que cierra el hero, como la de Mision 0: pasa sola
