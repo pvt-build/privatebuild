@@ -3998,6 +3998,85 @@ body.modo-app .splash-inner { min-height:0; }
    para, que es donde esta casi siempre. */
 .pb-yo-ring { animation-play-state:paused; }
 .pb-yo.pb-en-vista .pb-yo-ring { animation-play-state:running; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA PORTADA EN PANTALLA ANCHA
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 22. EL CORTE VERTICAL ─── el halo de cada bloque vivia dentro de
+   .splash-inner (720px), asi que en un monitor dejaba dos filos verticales
+   durisimos a los lados del contenido y la pagina se veia partida en tres.
+   El halo pasa a ser del ancho de la ventana, como corresponde a un fondo. */
+.pb-blq::after { left:50%; right:auto; width:100vw; margin-left:-50vw;
+  top:0; bottom:0; }
+
+/* La cinta de herramientas tambien se salia de madre: .pb-blq > * tiene
+   max-width:100% para que la huincha no arrastrara el ancho del documento, y
+   de paso le cortaba a la cinta sus 100vw. Esta se exceptua a proposito. */
+.pb-blq > .pb-cinta { max-width:none; }
+
+/* ─── 23. AIRE EN MONITOR ─── toda la portada vivia en una columna de 720px
+   centrada en 1680: el contenido quedaba del ancho de un telefono con dos
+   desiertos a los lados. El texto sigue midiendo lo que se lee comodo; lo que
+   crece son las rejillas (casos, llaves, cifras) y el aire alrededor. */
+@media (min-width:1100px) {
+  .splash-inner { max-width:1040px; }
+  .pb-hero-in { max-width:700px; }
+  .pb-blq { padding-block:clamp(56px,6vw,96px); }
+}
+
+/* ─── 24. EL TITULAR, MENOS GRITADO ─── estaba en 800. En Inter Tight ese
+   peso a 50px es un grito; 700 con el tracking mas cerrado se lee igual de
+   firme y respira. */
+.niv-h1, .pb-hero .niv-h1 { font-weight:700 !important;
+  letter-spacing:-.042em !important; line-height:1.0 !important; }
+.pb-hero .niv-h1 { font-size:clamp(29px,7vw,46px) !important; }
+@media (min-width:1100px) { .pb-hero .niv-h1 { font-size:52px !important; } }
+.niv-h1-em { font-weight:700 !important; }
+.niv-tit, .niv-remate { font-weight:650 !important; letter-spacing:-.036em !important; }
+
+/* ─── 25. EL BOTON ─── un bloque de rojo plano se ve barato; un degradado de
+   arriba abajo con una luz de 1px en el borde superior se ve hecho. La sombra
+   deja de ser una mancha y pasa a ser una caida. */
+.niv-start-btn, .niv-cta-call, .niv-levelup-btn, .niv-opt-continuar,
+.niv-sticky button {
+  background:linear-gradient(180deg,#ef4136,#cb2118) !important;
+  border-radius:14px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),
+             0 18px 40px -16px rgba(229,50,45,.6) !important; }
+.niv-opt-continuar:disabled { background:rgba(229,50,45,.22) !important;
+  box-shadow:none !important; }
+.niv-start-btn:hover, .niv-cta-call:hover, .niv-levelup-btn:hover,
+.niv-opt-continuar:not(:disabled):hover, .niv-sticky button:hover {
+  background:linear-gradient(180deg,#f4564c,#d4291f) !important;
+  transform:translateY(-2px); }
+.niv-start-btn { transition:transform .2s cubic-bezier(.22,1,.36,1), background .2s; }
+
+/* ─── 26. LA PRUEBA SE TIENE QUE LEER ─── la linea del x7 era el texto con
+   menos contraste de toda la pantalla, y es la unica prueba que hay antes del
+   boton. Sube un escalon de gris; el dato en verde se queda. */
+.pb-proof { color:var(--text-secondary) !important; font-size:14.5px !important; }
+
+/* ─── 27. PESTANIAS @ / www. ─── el desplegable costaba cuatro gestos (tocar,
+   esperar la rueda de iOS, elegir, confirmar) para una decision de dos
+   opciones, en el paso donde mas se cae el lead. Ahora es un toque. */
+.niv-oculto { position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; }
+.niv-cap-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px;
+  width:100%; margin:0 auto 10px; }
+.niv-cap-tab { display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:13px 10px; border-radius:11px; cursor:pointer;
+  border:1px solid var(--b1); background:rgba(255,255,255,.035);
+  font-family:var(--f-texto); font-size:14px; font-weight:500;
+  color:var(--text-muted); transition:all .18s; }
+.niv-cap-tab b { font-family:var(--f-dato); font-size:15px; font-weight:400;
+  color:var(--text-secondary); transition:color .18s; }
+.niv-cap-tab:hover { border-color:var(--b2); color:var(--text-secondary); }
+.niv-cap-tab.on { border-color:rgba(229,50,45,.55); background:rgba(229,50,45,.1);
+  color:var(--text-primary); }
+.niv-cap-tab.on b { color:var(--red-hi); }
+.niv-cap-tab:focus-visible { outline:2px solid var(--red-hi); outline-offset:2px; }
+.niv-ig-row .niv-ig-at { font-size:16px; padding:0 4px 0 15px; color:var(--text-muted); }
 </style>
 </head>
 <body class="splash-active">
@@ -4171,11 +4250,18 @@ body.modo-app .splash-inner { min-height:0; }
         <div class="niv-cap-step active" data-cap="cuenta">
           <div class="niv-question"><span>Para mejorar tu diagn&oacute;stico, comp&aacute;rtenos la <em>cuenta o la web</em> de tu negocio</span></div>
           <p class="niv-cap-sub">As&iacute; lo miro antes de armarte el plan.</p>
+          <div class="niv-cap-tabs" role="tablist" aria-label="Tipo de cuenta">
+            <button type="button" class="niv-cap-tab on" id="nivTabAt" role="tab"
+                    aria-selected="true" aria-controls="nivLeadInstagram"
+                    onclick="capTipo('@')"><b>@</b>Instagram</button>
+            <button type="button" class="niv-cap-tab" id="nivTabWww" role="tab"
+                    aria-selected="false" aria-controls="nivLeadInstagram"
+                    onclick="capTipo('www.')"><b>www.</b>Sitio web</button>
+          </div>
+          <input type="hidden" id="nivLeadTipo" value="@">
           <div class="niv-ig-row">
-            <select class="niv-ig-tipo" id="nivLeadTipo" onchange="capTipo()">
-              <option value="@">@</option>
-              <option value="www.">www.</option>
-            </select>
+            <span class="niv-ig-at" id="nivIgPrefijo" aria-hidden="true">@</span>
+            <label for="nivLeadInstagram" class="niv-oculto">Tu cuenta o tu web</label>
             <input class="niv-lead-input niv-ig-input" id="nivLeadInstagram" type="text"
                    placeholder="tunegocio" autocomplete="off" autocapitalize="off"
                    spellcheck="false" enterkeyhint="next">
@@ -4187,13 +4273,16 @@ body.modo-app .splash-inner { min-height:0; }
         <div class="niv-cap-step" data-cap="wa">
           <div class="niv-question"><span>&iquest;Tu <em>nombre</em> y <em>WhatsApp</em>?</span></div>
           <p class="niv-cap-sub">Para sumarte a la comunidad y enviarte tu diagn&oacute;stico.</p>
-          <input class="niv-lead-input" id="nivLeadName" type="text" placeholder="Tu nombre"
-                 autocomplete="given-name" enterkeyhint="next">
+          <label for="nivLeadName" class="niv-oculto">Tu nombre</label>
+          <input class="niv-lead-input" id="nivLeadName" name="name" type="text"
+                 placeholder="Tu nombre" autocomplete="name" autocapitalize="words"
+                 enterkeyhint="next">
           <div class="niv-cap-error" id="nivErrNombre"></div>
           <div class="niv-phone-row">
             <select class="niv-country-select" id="nivLeadCountry" onchange="capPais(true)"></select>
-            <input class="niv-lead-input" id="nivLeadPhone" type="tel"
-                   autocomplete="tel" inputmode="numeric" enterkeyhint="go">
+            <label for="nivLeadPhone" class="niv-oculto">Tu WhatsApp</label>
+            <input class="niv-lead-input" id="nivLeadPhone" name="tel" type="tel"
+                   autocomplete="tel-national" inputmode="numeric" enterkeyhint="go">
           </div>
           <div class="niv-cap-error" id="nivErrWa"></div>
           <button class="niv-levelup-btn" type="submit">Ver mi diagn&oacute;stico &rarr;</button>
@@ -5004,11 +5093,22 @@ function capIr(cual) {
 
 
 
-function capTipo() {
+function capTipo(v) {
   var t = document.getElementById('nivLeadTipo');
   var i = document.getElementById('nivLeadInstagram');
   if (!t || !i) return;
-  i.placeholder = t.value === '@' ? 'tunegocio' : 'tunegocio.com';
+  if (v) t.value = v;
+  var esIg = t.value === '@';
+  var pre = document.getElementById('nivIgPrefijo');
+  if (pre) pre.textContent = esIg ? '@' : 'www.';
+  [['nivTabAt', esIg], ['nivTabWww', !esIg]].forEach(function(par) {
+    var b = document.getElementById(par[0]);
+    if (!b) return;
+    b.classList.toggle('on', par[1]);
+    b.setAttribute('aria-selected', par[1] ? 'true' : 'false');
+  });
+  i.placeholder = esIg ? 'tunegocio' : 'tunegocio.com';
+  i.inputMode = esIg ? 'text' : 'url';
   i.focus();
 }
 
