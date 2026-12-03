@@ -4970,6 +4970,11 @@ function sendToMake(payload) {
     localStorage.setItem('pb_funnel_log', JSON.stringify(log));
   } catch (e) {}
   if (!MAKE_WEBHOOK_URL || MAKE_WEBHOOK_URL.indexOf('PEGAR_TU_WEBHOOK_AQUI') !== -1) return;
+  // Mis propias pruebas no entran al CRM. El interruptor /?pvt=interno ya
+  // apagaba el Pixel y la analitica, pero el lead seguia cayendo en Notion:
+  // de los once diagnosticos completados hasta hoy, nueve eran mios. Para
+  // probar el pipeline de punta a punta, /?pvt=fuera y queda contando.
+  if (window.PVT_INTERNO) { console.log('[pvt] navegador interno: no se manda el lead'); return; }
   fetch(MAKE_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
