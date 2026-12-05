@@ -5,6 +5,31 @@
      documento el navegador adivina la codificacion y las tildes salen rotas. -->
 <meta charset="UTF-8">
 <script>
+/* Atribución del Vault: mismo contrato que recursos/_kit/medir.js.
+   mc se saca de la URL antes de cargar medidores: solo viaja con el registro. */
+(function () {
+  var u = new URL(location.href);
+  var src = (u.searchParams.get('src') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  var mc = u.searchParams.get('mc') || '';
+  window._pbAtrib = { src: /^[a-z0-9-]{1,30}$/.test(src) ? src : '', mc: /^\d{1,20}$/.test(mc) ? mc : '' };
+  if (u.searchParams.has('mc')) { u.searchParams.delete('mc'); history.replaceState(null, '', u); }
+  try {
+    if (window._pbAtrib.src || window._pbAtrib.mc) sessionStorage.setItem('pb_atrib', JSON.stringify(window._pbAtrib));
+    else window._pbAtrib = JSON.parse(sessionStorage.getItem('pb_atrib')) || window._pbAtrib;
+  } catch (e) {}
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P744RZTNHQ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-P744RZTNHQ');
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zern8sg6j8");
+if (window._pbAtrib.src) clarity('set', 'src', window._pbAtrib.src);
+</script>
+
+<script>
 /* ─── NO CONTARME A MI ─── abrir /?pvt=interno una vez en este navegador lo
    marca como interno: desde ahi no manda Pixel, ni Vercel, ni PostHog, ni
    eventos del embudo, asi el conteo de visitas son personas de verdad.
@@ -4521,6 +4546,7 @@ body.modo-app .splash-inner { min-height:0; }
 
 
 
+<script src="/diagnostico/banco.js"></script>
 <script>
 
 // ─── LAS 12 ÁREAS DE UN NEGOCIO CON INFRAESTRUCTURA ──
@@ -4648,99 +4674,6 @@ const nivAreas = ['Foundations','Avatar','Oferta','Contenido','Captura','Entrega
 // resultado le dice al lead dónde se le cae el negocio, y esa afirmación tiene
 // que poder defenderse cuando pregunte de dónde salió.
 // Siete áreas. "Sistemas" no es un área: es lo que no tiene y lo que se vende.
-const nivQuestions = [
-  {
-    key: 'ia', multi: true,
-    q: '\u00bfPara qu\u00e9 usas <em>IA</em> hoy?',
-    por: 'Puedes marcar varias.',
-    opts: [
-      { text: 'Para aprender e investigar',               score: 1, areas: { success: 6 } },
-      { text: 'Genero presentaciones y propuestas',       score: 2, areas: { oferta: 12, ventas: 10 } },
-      { text: 'Estoy editando y generando contenido',     score: 2, areas: { contenido: 18 } },
-      { text: 'Tengo sistemas para mi negocio/servicios', score: 3, areas: { entrega: 26, success: 16 } },
-      { text: 'Tengo agentes y automatizaciones',         score: 4, areas: { entrega: 34, success: 24, captura: 12 } }
-    ]
-  },
-  {
-    key: 'situacion',
-    q: '\u00bfQu\u00e9 <em>situaci\u00f3n</em> te identifica?',
-    por: 'Define desde d\u00f3nde partimos.',
-    opts: [
-      { text: 'Empleado',                    score: 1, areas: { foundations: 8 } },
-      { text: 'Freelance',                   score: 2, areas: { foundations: 24 } },
-      { text: 'Emprendimiento con clientes', score: 3, areas: { foundations: 40, success: 10 } },
-      { text: 'Empresa formalizada',         score: 4, areas: { foundations: 52, success: 18 } }
-    ]
-  },
-  {
-    key: 'ingreso',
-    q: '\u00bfCu\u00e1l es tu rango de <em>ingresos</em> mensual?',
-    por: 'Con esto calculamos tu ruta. No para venderte nada.',
-    opts: [
-      { text: '$0 \u2013 $1,500 USD',      score: 1, areas: { foundations: 6,  oferta: 5 } },
-      { text: '$1,500 \u2013 $3,000 USD',  score: 2, areas: { foundations: 18, oferta: 14, ventas: 10 } },
-      { text: '$3,000 \u2013 $10,000 USD', score: 3, areas: { foundations: 34, oferta: 24, ventas: 22 } },
-      { text: 'M\u00e1s de $10,000 USD',   score: 4, areas: { foundations: 44, oferta: 32, ventas: 32 } }
-    ]
-  },
-  {
-    key: 'clientes',
-    q: '\u00bfCu\u00e1ntos <em>clientes</em> tienes hoy?',
-    por: 'Dice si aguantas m\u00e1s volumen o ya est\u00e1s al tope.',
-    opts: [
-      { text: 'Ninguno',                  score: 1, areas: { entrega: 8 } },
-      { text: '1 a 3 mensuales',          score: 2, areas: { entrega: 26, success: 14, ventas: 10 } },
-      { text: '3 a 6 mensuales',          score: 3, areas: { entrega: 44, success: 26, ventas: 20 } },
-      { text: 'M\u00e1s de 6 mensuales',  score: 4, areas: { entrega: 60, success: 38, ventas: 28 } },
-      { text: 'M\u00e1s de 10 mensuales', score: 4, areas: { entrega: 74, success: 48, ventas: 34 } }
-    ]
-  },
-  {
-    key: 'frecuencia',
-    q: '\u00bfCon qu\u00e9 frecuencia subes <em>contenido</em>?',
-    por: 'La constancia pesa m\u00e1s que la calidad del video suelto.',
-    opts: [
-      { text: 'No subo contenido',   score: 1, areas: { contenido: 5 } },
-      { text: '1 video a la semana', score: 2, areas: { contenido: 32 } },
-      { text: '2 a 4 por semana',    score: 3, areas: { contenido: 56 } },
-      { text: '4 a 8 por semana',    score: 4, areas: { contenido: 72 } }
-    ]
-  },
-  {
-    key: 'adquisicion',
-    q: '\u00bfPor d\u00f3nde <em>llegan m\u00e1s clientes</em> hoy?',
-    por: 'Ac\u00e1 suele estar el cuello que no ves.',
-    opts: [
-      { text: 'Referidos',             score: 1, areas: { captura: 10, success: 16 } },
-      { text: 'Prospecci\u00f3n',      score: 2, areas: { captura: 30, ventas: 18 } },
-      { text: 'Contenido viral',       score: 2, areas: { captura: 26, contenido: 12 } },
-      { text: 'Contenido para vender', score: 3, areas: { captura: 52, contenido: 16, ventas: 14 } },
-      { text: 'Anuncios',              score: 4, areas: { captura: 72, ventas: 12 } }
-    ]
-  },
-  {
-    key: 'precio',
-    q: '\u00bfC\u00f3mo <em>cobras</em> lo que vendes?',
-    por: 'Lo que delata si tu oferta est\u00e1 empaquetada o se arma cada vez.',
-    opts: [
-      { text: 'Por hora o por sesi\u00f3n',       score: 1, areas: { oferta: 8,  ventas: 6 } },
-      { text: 'Por proyecto, cotizo cada uno',    score: 2, areas: { oferta: 26, ventas: 18 } },
-      { text: 'Tengo un paquete con precio fijo', score: 3, areas: { oferta: 46, ventas: 34 } },
-      { text: 'Tengo varios niveles de precio',   score: 4, areas: { oferta: 58, ventas: 48 } }
-    ]
-  },
-  {
-    key: 'avatar',
-    q: '\u00bfQu\u00e9 tan claro tienes <em>a qui\u00e9n le vendes</em>?',
-    por: '\u00daltima. De ac\u00e1 sale todo lo dem\u00e1s.',
-    opts: [
-      { text: 'Le vendo a quien llegue',               score: 1, areas: { avatar: 10 } },
-      { text: 'Tengo una idea, pero var\u00eda',       score: 2, areas: { avatar: 34 } },
-      { text: 'S\u00e9 mi nicho y lo puedo describir', score: 3, areas: { avatar: 62 } },
-      { text: 'Conozco muy bien al cliente',           score: 4, areas: { avatar: 88 } }
-    ]
-  }
-];
 
 const nivAreasDef = {
   foundations: { n: '01', nombre: 'Foundations', ico: 'foundations' },
@@ -4753,7 +4686,6 @@ const nivAreasDef = {
   success:     { n: '08', nombre: 'Success',     ico: 'success' }
 };
 
-const nivAreaOrden = ['foundations','oferta','avatar','contenido','captura','ventas','entrega','success'];
 
 // La frase corta que se le dice cuando el area esta caida. Concreta y en su
 // idioma: no "tu captura es baja", sino que le pasa el lunes por la maniana.
@@ -4905,15 +4837,6 @@ function nivPintarRueda(areas) {
   svg.innerHTML = h;
 }
 
-function nivCalcAreas() {
-  var tot = {};
-  nivAreaOrden.forEach(function(k) { tot[k] = 0; });
-  nivAreaPicks.forEach(function(ar) {
-    for (var k in ar) { if (tot[k] !== undefined) tot[k] += ar[k]; }
-  });
-  for (var k in tot) tot[k] = Math.max(0, Math.min(100, Math.round(tot[k])));
-  return tot;
-}
 
 // Resumen de la situacion, armado desde el area mas debil. Cuatro lineas
 // sueltas no son un diagnostico; esto las junta en una sola frase que el lead
@@ -4937,11 +4860,6 @@ const nivResumenPorArea = {
 
 // La nota del negocio: el promedio de las ocho areas. No es una metrica de
 // vanidad, es la unica forma de que el lead pueda decir en el chat "saque 36".
-function nivNota(areas) {
-  var t = 0;
-  for (var i = 0; i < nivAreaOrden.length; i++) t += areas[nivAreaOrden[i]];
-  return Math.round(t / nivAreaOrden.length);
-}
 
 function nivListaY(nombres) {
   if (nombres.length === 1) return nombres[0];
@@ -5002,10 +4920,6 @@ function nivResumen(areas, rojo, listar) {
   return frase + ' El resto de tu negocio ya est\u00e1 en pie: arreglado esto, lo dem\u00e1s empuja solo.';
 }
 
-function nivEnRojo(areas) {
-  return nivAreaOrden.filter(function(k) { return areas[k] < 40; })
-    .sort(function(a, b) { return areas[a] - areas[b]; });
-}
 
 
 // ─── TOOL STACK PER STAGE (categorized) ───────
@@ -5179,7 +5093,7 @@ function nivAnswerMulti() {
 }
 
 let nivAnswers = [];
-let nivAreaPicks = [];
+var nivAreaPicks = [];
 
 // Marca la opcion en rojo y recien despues avanza: 220ms es lo que tarda el
 // ojo en registrar el cambio, y menos que eso no se ve.
@@ -5213,11 +5127,7 @@ function nivAnswer(score, optIdx) {
 // ─── showNivResult: goes straight to level-up overlay ──
 function showNivResult() {
   const avg = nivScores.reduce(function(a, b) { return a + b; }, 0) / nivScores.length;
-  var stageKey;
-  if (avg <= 1.6) stageKey = 'skiller';
-  else if (avg <= 2.4) stageKey = 'operator';
-  else if (avg <= 3.2) stageKey = 'builder';
-  else stageKey = 'founder';
+  var stageKey = nivEtapaDe(avg);
 
   window._nivStageKey = stageKey;
 
@@ -5237,6 +5147,8 @@ const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/h5kbhfuiiup1rbe7p6kdpsc94jhk
 function sendToMake(payload) {
   payload.ts = new Date().toISOString();
   payload.source = 'nivelador-funnel';
+  if (window._pbAtrib.src) payload.src = window._pbAtrib.src;
+  if (window._pbAtrib.mc) payload.mc = window._pbAtrib.mc;
   // Respaldo local por si el webhook falla o no está configurado todavía
   try {
     var log = JSON.parse(localStorage.getItem('pb_funnel_log') || '[]');
@@ -5463,6 +5375,8 @@ function carrMover(d) {
 function pvtMetaLead() {
   if (window._pvtMetaLeadSent) return;
   window._pvtMetaLeadSent = true;
+  gtag('event', 'diagnostico_completado', { src: window._pbAtrib.src || 'sin-src' });
+  if (window.clarity) clarity('event', 'diagnostico_completado');
   try {
     if (typeof fbq !== 'function') return;
     var utm = {};
