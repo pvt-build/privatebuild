@@ -53,6 +53,38 @@
   ],
   "rewrites": [
     {
+      "source": "/recursos",
+      "destination": "https://privatebuild-os.vercel.app/recursos/"
+    },
+    {
+      "source": "/recursos/:path*",
+      "destination": "https://privatebuild-os.vercel.app/recursos/:path*"
+    },
+    {
+      "source": "/sistemas",
+      "destination": "https://privatebuild-os.vercel.app/sistemas/"
+    },
+    {
+      "source": "/sistemas/:path*",
+      "destination": "https://privatebuild-os.vercel.app/sistemas/:path*"
+    },
+    {
+      "source": "/clientes/:path*",
+      "destination": "https://privatebuild-os.vercel.app/clientes/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://privatebuild-os.vercel.app/api/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://privatebuild-os.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/partners/:path*",
+      "destination": "https://privatebuild-os.vercel.app/partners/:path*"
+    },
+    {
       "source": "/",
       "destination": "/diagnostico"
     },
