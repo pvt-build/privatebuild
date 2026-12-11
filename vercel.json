@@ -49,6 +49,11 @@
       "source": "/nivelador",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/misión-0",
+      "destination": "/mision-0",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -83,6 +88,14 @@
     {
       "source": "/partners/:path*",
       "destination": "https://privatebuild-os.vercel.app/partners/:path*"
+    },
+    {
+      "source": "/mision-0",
+      "destination": "https://privatebuild-os.vercel.app/mision-0/"
+    },
+    {
+      "source": "/mision-0/:path*",
+      "destination": "https://privatebuild-os.vercel.app/mision-0/:path*"
     },
     {
       "source": "/",
