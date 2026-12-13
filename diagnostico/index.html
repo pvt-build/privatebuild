@@ -5313,6 +5313,20 @@ function submitNivLead(event) {
     entrega: _ar.entrega, success: _ar.success,
     nota: nivNota(_ar),
     areas_en_rojo: nivEnRojo(_ar).map(function(k) { return nivAreasDef[k].nombre; }).join(', ') || 'ninguna',
+    cuello_de_botella: pvtCuello(_ar),
+    areas_en_rojo_n: nivEnRojo(_ar).length,
+    califica: pvtCalifica() ? 'Si' : 'No',
+    accion: pvtCalifica() ? 'Agendar llamada' : 'Nutrir / Mision 0',
+    situacion: pvtRespuestaDe('situacion'),
+    ingreso: pvtRespuestaDe('ingreso'),
+    clientes: pvtRespuestaDe('clientes'),
+    adquisicion: pvtRespuestaDe('adquisicion'),
+    precio: pvtRespuestaDe('precio'),
+    claridad_avatar: pvtRespuestaDe('avatar'),
+    frecuencia_contenido: pvtRespuestaDe('frecuencia'),
+    uso_ia: pvtRespuestaDe('ia'),
+    briefing: pvtBriefing(_ar, pvtCuello(_ar)),
+    respuestas_detalle: pvtRespuestasDetalle(),
     respuestas: nivAnswers.join(' | ')
   });
 
@@ -5627,6 +5641,70 @@ function nivScoreDe(key) {
   return 0;
 }
 
+// ─── EL LEAD, EN CASTELLANO ───────────────────────────────────────────────
+// Tres piezas que el CRM no tenia y son las que deciden que se le dice a
+// cada uno: la pregunta al lado de su respuesta, el cuello de botella, y una
+// linea de contexto que se lee antes de escribirle.
+
+function pvtTextoPregunta(i) {
+  var q = (nivQuestions[i] || {}).q || '';
+  return q.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// "¿Por donde llegan mas clientes hoy? → Referidos", una por linea.
+function pvtRespuestasDetalle() {
+  var out = [];
+  for (var i = 0; i < nivAnswers.length && i < nivQuestions.length; i++) {
+    out.push(pvtTextoPregunta(i) + ' \u2192 ' + nivAnswers[i]);
+  }
+  return out.join('\n');
+}
+
+// La respuesta de una pregunta por su key, para armar el resumen.
+function pvtRespuestaDe(key) {
+  for (var i = 0; i < nivQuestions.length; i++) {
+    if (nivQuestions[i].key === key) return nivAnswers[i] || '';
+  }
+  return '';
+}
+
+// Una sola linea: quien es, cuanto factura, de donde le llegan, como cobra,
+// que tan claro tiene a quien le vende, y que esta roto.
+function pvtBriefing(areas, cuello) {
+  var rojas = nivEnRojo(areas).map(function(k) { return nivAreasDef[k].nombre; });
+  return [
+    'Situacion: ' + (pvtRespuestaDe('situacion') || '?'),
+    'Factura: ' + (pvtRespuestaDe('ingreso') || '?'),
+    'Clientes: ' + (pvtRespuestaDe('clientes') || '?'),
+    'Le llegan por: ' + (pvtRespuestaDe('adquisicion') || '?'),
+    'Cobra: ' + (pvtRespuestaDe('precio') || '?'),
+    'Avatar: ' + (pvtRespuestaDe('avatar') || '?'),
+    'Contenido: ' + (pvtRespuestaDe('frecuencia') || '?'),
+    'Usa IA para: ' + (pvtRespuestaDe('ia') || '?'),
+    '',
+    'Nivel de optimizacion: ' + nivNota(areas) + '%',
+    'Cuello de botella: ' + (cuello || '?'),
+    'En rojo (' + rojas.length + '/8): ' + (rojas.join(', ') || 'ninguna')
+  ].join('\n');
+}
+
+// El cuello de botella se calculaba dentro de nivPintarNota, que corre al
+// pintar el resultado: once segundos DESPUES de que sale el webhook. Por eso
+// el campo llegaba vacio en los 19 leads. Aca se deriva de las mismas areas,
+// en el momento del envio.
+function pvtCuello(areas) {
+  var rojo = nivEnRojo(areas);
+  var orden = nivAreaOrden.slice().sort(function(a, b) { return areas[a] - areas[b]; });
+  var k = (rojo.length ? rojo : orden)[0];
+  return k ? nivAreasDef[k].nombre : '';
+}
+
+// Califica para llamada de venta desde $1.500/mes: bajo eso no hay caja para
+// el programa y la llamada quema al lead y el tiempo.
+function pvtCalifica() {
+  return nivScoreDe('ingreso') >= 2;
+}
+
 function pvtRuta() {
   // 1 = $0–1.5k · 2 = $1.5–3k · 3 = $3–10k · 4 = +$10k
   // Bajo $1.500 no hay caja para el programa: ofrecerlo quema el lead.
@@ -5664,6 +5742,24 @@ function pvtTrack(evento, props) {
   } catch (e) {}
 }
 
+// A donde manda el boton del resultado, y con que contexto.
+function pvtDestino(waMsg) {
+  var ruta = pvtRuta();
+  var base = PVT_RUTAS[ruta];
+  if (!base || base.indexOf('PEGAR-') !== -1) return buildWaUrl(waMsg);
+  // El que agenda llega con su ficha puesta: nombre para prellenar, y la
+  // nota, el cuello y la cuenta para que la llamada parta sabiendo.
+  var a = window._nivAreas || {};
+  var q = [
+    'name=' + encodeURIComponent(window._nivLeadName || ''),
+    'cuenta=' + encodeURIComponent(window._nivLeadIg || ''),
+    'nota=' + encodeURIComponent(String(window._nivNota == null ? '' : window._nivNota)),
+    'cuello=' + encodeURIComponent(window._nivBajas || ''),
+    'ruta=' + encodeURIComponent(ruta)
+  ].join('&');
+  return base + (base.indexOf('?') === -1 ? '?' : '&') + q;
+}
+
 function pvtUrl(key, waMsg) {
   var u = PVT_RUTAS[key];
   if (!u || u.indexOf('PEGAR-') !== -1) return buildWaUrl(waMsg);
@@ -5674,7 +5770,20 @@ function pvtUrl(key, waMsg) {
 function pvtCanal() {
   try {
     var q = new URLSearchParams(window.location.search);
-    return q.get('from') || q.get('utm_source') || 'directo';
+    var marcado = q.get('from') || q.get('utm_source') ||
+                  (window._pbAtrib && window._pbAtrib.src);
+    if (marcado) return marcado;
+    // Sin marca en la URL, el referrer es lo unico que queda. El navegador
+    // de Instagram lo manda como l.instagram.com.
+    var r = document.referrer || '';
+    if (/instagram\.com/i.test(r)) return 'instagram';
+    if (/facebook\.com|fb\.com/i.test(r)) return 'facebook';
+    if (/google\./i.test(r)) return 'google';
+    if (/t\.co|twitter|x\.com/i.test(r)) return 'x';
+    if (/linkedin/i.test(r)) return 'linkedin';
+    if (/whatsapp|wa\.me/i.test(r)) return 'whatsapp';
+    if (r) { try { return new URL(r).hostname.replace(/^www\./, ''); } catch (e) {} }
+    return 'directo';
   } catch (e) { return 'directo'; }
 }
 
@@ -5827,7 +5936,12 @@ function dismissNivLevelup() {
             'Quiero m\u00e1s informaci\u00f3n sobre tu programa para vender m\u00e1s ' +
             'apalancado con IA.';
   var html =
-      '<a class="niv-cta niv-cta-call" href="' + pvtUrl('programa', msg) + '" target="_blank">Quiero saber más</a>' +
+      // El boton dejaba de mirar la ruta: todos iban al mismo sitio, calificado
+      // o no. Desde $1.500/mes el lead va derecho a agendar, con su
+      // diagnostico en la URL para que la llamada no empiece de cero; bajo eso
+      // sigue a WhatsApp, donde se nutre sin quemar la llamada.
+      '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">' +
+        (pvtCalifica() ? 'Agendar mi llamada' : 'Quiero saber más') + '</a>' +
       '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
   ['nivCtas', 'nivCtas2'].forEach(function(id) {
     var el = document.getElementById(id);
