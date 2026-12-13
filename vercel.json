@@ -90,6 +90,14 @@
       "destination": "https://privatebuild-os.vercel.app/partners/:path*"
     },
     {
+      "source": "/guia-sistemas",
+      "destination": "https://privatebuild-os.vercel.app/guia-sistemas/"
+    },
+    {
+      "source": "/guia-sistemas/:path*",
+      "destination": "https://privatebuild-os.vercel.app/guia-sistemas/:path*"
+    },
+    {
       "source": "/mision-0",
       "destination": "https://privatebuild-os.vercel.app/mision-0/"
     },
