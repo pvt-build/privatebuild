@@ -6328,5 +6328,15 @@ window.addEventListener('load', function() {
   </div>
 </footer>
 
+<script>
+/* GA4: scroll al 50 % y clic al CTA, solo en la lander /diagnostico */
+(function(){
+  var enLander=function(){return /\/diagnostico\/?$/.test(location.pathname)};
+  var med=function(n,p){try{if(window.gtag)gtag('event',n,p||{});if(window.clarity)clarity('event',n)}catch(e){}};
+  var hecho=false;
+  addEventListener('scroll',function(e){var h=e.target===document?document.documentElement:e.target;if(!hecho&&enLander()&&h.scrollHeight>h.clientHeight*1.2&&h.scrollTop+h.clientHeight>=h.scrollHeight*.5){hecho=true;med('scroll_50')}},{passive:true,capture:true});
+  document.addEventListener('click',function(x){var b=enLander()&&x.target.closest('.niv-start-btn,.niv-hero-cta button,.niv-hero-cta a');if(b)med('clic_cta',{cta:(b.textContent||'').trim().slice(0,40)})},true);
+})();
+</script>
 </body>
 </html>
