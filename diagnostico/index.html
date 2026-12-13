@@ -5196,7 +5196,11 @@ function sendToMake(payload) {
 // El handle llega como lo escriba la gente: con @, sin @, o pegando la URL.
 function limpiarHandle(v) {
   return (v || '').trim()
-    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+    // El esquema va primero: si no, el corte de ruta de abajo ve la primera
+    // barra de "https://" y deja el valor en "https:". Con un @ nunca pasaba,
+    // pero quien pega la URL de su web caia justo ahi.
+    .replace(/^https?:\/\//i, '')
+    .replace(/^(www\.)?instagram\.com\//i, '')
     .replace(/[\/?#].*$/, '')
     .replace(/^@+/, '')
     .trim();
@@ -5275,7 +5279,13 @@ function submitNivLead(event) {
   if (errWa) errWa.textContent = '';
 
   var phone = pais.code + ' ' + digitos;
-  var handle = tipo === '@' ? '@' + instagram : 'www.' + instagram.replace(/^www\./i, '');
+  // Dos formas del mismo dato. La legible va al mensaje de WhatsApp, donde
+  // "@pvtrickmind" se lee mejor que una URL larga. La completa va al CRM: ahí
+  // el @ no sirve para nada, hay que poder hacerle clic y caer en el perfil.
+  var handle = tipo === '@' ? '@' + instagram : instagram.replace(/^www\./i, '');
+  var cuentaUrl = tipo === '@'
+    ? 'https://www.instagram.com/' + instagram + '/'
+    : 'https://' + instagram;
 
   // Notion exige Nombre y no hay campo de nombre: el handle lo cubre.
   window._nivLeadPhone = phone;
@@ -5291,7 +5301,8 @@ function submitNivLead(event) {
     event: 'lead_capturado',
     name: nombre,
     phone: phone,
-    instagram: handle,
+    instagram: cuentaUrl,
+    instagram_handle: handle,
     pais: pais.label,
     stage: stageKey.charAt(0).toUpperCase() + stageKey.slice(1),
     quiz_scores: nivScores,
