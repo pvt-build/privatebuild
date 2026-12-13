@@ -5627,6 +5627,14 @@ function nivScoreDe(key) {
   return 0;
 }
 
+// El texto de la respuesta a una pregunta, por su key ('ingreso', 'clientes'...).
+function nivRespDe(key) {
+  for (var i = 0; i < nivQuestions.length; i++) {
+    if (nivQuestions[i].key === key) return nivAnswers[i] || '';
+  }
+  return '';
+}
+
 function pvtRuta() {
   // 1 = $0–1.5k · 2 = $1.5–3k · 3 = $3–10k · 4 = +$10k
   // Bajo $1.500 no hay caja para el programa: ofrecerlo quema el lead.
@@ -5824,6 +5832,13 @@ function dismissNivLevelup() {
                 ', mi cuello de botella est\u00e1 en ' +
                 (window._nivBajas || '').toLowerCase() + '.'
               : '.') + '\n' +
+            // Lo que decide si sube a llamada: cuanto factura y con cuantos
+            // clientes. Ya estaba en Notion, pero el chat llegaba sin eso y
+            // habia que ir a buscar la ficha antes de poder contestar.
+            (nivRespDe('ingreso')
+              ? 'Facturo ' + nivRespDe('ingreso') + ' al mes' +
+                (nivRespDe('clientes') ? ' \u00b7 Clientes: ' + nivRespDe('clientes') : '') + '.\n'
+              : '') +
             'Quiero m\u00e1s informaci\u00f3n sobre tu programa para vender m\u00e1s ' +
             'apalancado con IA.';
   var html =
