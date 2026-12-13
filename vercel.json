@@ -54,6 +54,11 @@
       "source": "/misi%C3%B3n-0",
       "destination": "/mision-0",
       "permanent": false
+    },
+    {
+      "source": "/og/:f(sistemas|skills).jpg",
+      "destination": "/og/og-founders-vault.png",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -96,6 +101,18 @@
     {
       "source": "/guia-sistemas/:path*",
       "destination": "https://privatebuild-os.vercel.app/guia-sistemas/:path*"
+    },
+    {
+      "source": "/skills",
+      "destination": "https://privatebuild-os.vercel.app/skills/"
+    },
+    {
+      "source": "/skills/:path*",
+      "destination": "https://privatebuild-os.vercel.app/skills/:path*"
+    },
+    {
+      "source": "/og/:path*",
+      "destination": "https://privatebuild-os.vercel.app/og/:path*"
     },
     {
       "source": "/mision-0",
