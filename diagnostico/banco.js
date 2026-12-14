@@ -85,12 +85,24 @@ const nivQuestions = [
   {
     key: 'avatar',
     q: '\u00bfQu\u00e9 tan claro tienes <em>a qui\u00e9n le vendes</em>?',
-    por: '\u00daltima. De ac\u00e1 sale todo lo dem\u00e1s.',
+    por: 'De ac\u00e1 sale todo lo dem\u00e1s.',
     opts: [
       { text: 'Le vendo a quien llegue',               score: 1, areas: { avatar: 10 } },
       { text: 'Tengo una idea, pero var\u00eda',       score: 2, areas: { avatar: 34 } },
       { text: 'S\u00e9 mi nicho y lo puedo describir', score: 3, areas: { avatar: 62 } },
       { text: 'Conozco muy bien al cliente',           score: 4, areas: { avatar: 88 } }
+    ]
+  },
+  {
+    // No puntua ninguna area: mide intencion, no estado del negocio. Va
+    // ultima a proposito, cuando ya contesto las ocho y esta comprometido.
+    key: 'urgencia',
+    q: 'Si pudieras hacer un <em>\u00d73</em> en tu negocio con sistemas:',
+    por: '\u00daltima. Define a qu\u00e9 velocidad te quieres mover.',
+    opts: [
+      { text: 'Los implementar\u00eda por mi cuenta',                 score: 2, areas: {} },
+      { text: 'Me gustar\u00eda recibir gu\u00eda para hacerlo r\u00e1pido', score: 4, areas: {} },
+      { text: 'Puedo esperar y que mi competencia lo haga antes',   score: 1, areas: {} }
     ]
   }
 ];

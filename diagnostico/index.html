@@ -69,7 +69,7 @@ fbq('track','PageView');
 <script src="/medicion.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico — Private Build</title>
-<meta name="description" content="Identifica en menos de 1 minuto qué frena tu negocio para apalancarte con IA. 8 preguntas, una por área. Tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
+<meta name="description" content="Identifica en menos de 1 minuto qué frena tu negocio para apalancarte con IA. 9 preguntas en 1 minuto. Las 8 áreas de tu negocio puntuadas, tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
 <link rel="canonical" href="https://www.privatebuild.io/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
@@ -77,7 +77,7 @@ fbq('track','PageView');
 <meta property="og:site_name" content="Private Build">
 <meta property="og:url" content="https://www.privatebuild.io/">
 <meta property="og:title" content="Identifica en 1 minuto qué frena tu negocio">
-<meta property="og:description" content="8 preguntas, una por área del negocio. Tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
+<meta property="og:description" content="9 preguntas en 1 minuto. Las 8 áreas de tu negocio puntuadas, Tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
 <meta property="og:image" content="https://www.privatebuild.io/diagnostico/img/og/diagnostico-v2.png">
 <meta property="og:image:secure_url" content="https://www.privatebuild.io/diagnostico/img/og/diagnostico-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -86,7 +86,7 @@ fbq('track','PageView');
 <meta property="og:image:alt" content="Identifica en menos de 1 minuto qué frena tu negocio para apalancarte con IA.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Identifica en 1 minuto qué frena tu negocio">
-<meta name="twitter:description" content="8 preguntas, una por área del negocio. Tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
+<meta name="twitter:description" content="9 preguntas en 1 minuto. Las 8 áreas de tu negocio puntuadas, Tu nivel de optimización, tu cuello de botella y qué mover primero. Gratis.">
 <meta name="twitter:image" content="https://www.privatebuild.io/diagnostico/img/og/diagnostico-v2.png">
 <meta name="twitter:image:alt" content="Identifica en menos de 1 minuto qué frena tu negocio para apalancarte con IA.">
 <meta name="theme-color" content="#0a0a0f">
@@ -4215,6 +4215,29 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-gate-s { margin:0; font-family:var(--f-dato); font-size:10px; font-weight:300;
   letter-spacing:.11em; text-transform:uppercase; color:var(--text-muted); }
 @media (min-width:760px) { .pb-gate-t { font-size:18px; } }
+
+/* ─── 31. LA AGENDA BAJO EL BOTON ─── el que quiere escribir escribe por
+   WhatsApp; el que quiere agendar ve los horarios sin salir de la pagina.
+   Solo aparece para el que califica y solo si hay URL pegada. */
+.pb-agenda { width:100%; margin-top:22px; padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.1); }
+.pb-agenda-t { margin:0; font-family:var(--f-display); font-size:17px;
+  font-weight:700; letter-spacing:-.025em; color:var(--text-primary);
+  text-align:center; }
+.pb-agenda-t em { font-style:normal; color:var(--red-hi); }
+.pb-agenda-s { margin:5px 0 14px; font-size:13px; line-height:1.45;
+  color:var(--text-muted); text-align:center; }
+.pb-agenda-box { position:relative; width:100%; height:640px;
+  border-radius:16px; overflow:hidden; border:1px solid var(--b1);
+  background:#fff; }
+.pb-agenda-box iframe { width:100%; height:100%; border:0; display:block; }
+.pb-agenda-carga { position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center; background:#15161c;
+  font-family:var(--f-dato); font-size:11px; font-weight:300;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--text-muted); }
+.pb-agenda.lista .pb-agenda-carga { opacity:0; pointer-events:none;
+  transition:opacity .4s ease; }
+@media (max-width:420px) { .pb-agenda-box { height:580px; } }
 </style>
 </head>
 <body class="splash-active">
@@ -4253,8 +4276,8 @@ body.modo-app .splash-inner { min-height:0; }
             de 1 minuto qu&eacute; frena tu negocio
             <em class="niv-h1-em">para apalancarte con IA.</em></h1>
 
-          <p class="niv-h1-sub niv-home-reveal niv-home-d2">8 preguntas, una por
-            &aacute;rea. Resultado inmediato &middot; sin costo.</p>
+          <p class="niv-h1-sub niv-home-reveal niv-home-d2">9 preguntas en 1 minuto. Las 8 &aacute;reas
+            de tu negocio, puntuadas. Resultado inmediato &middot; sin costo.</p>
 
           <div class="pb-muestra niv-home-reveal niv-home-d2" id="pbMuestra"
                aria-label="Ejemplo de resultado del diagn&oacute;stico">
@@ -4352,7 +4375,7 @@ body.modo-app .splash-inner { min-height:0; }
                 <path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
             <p class="pb-gate-t">Tu ficha con las <em>8 &aacute;reas</em> puntuadas,
               tu cuello de botella y qu&eacute; mover primero.</p>
-            <p class="pb-gate-s">Se desbloquea al terminar las 8 preguntas.</p>
+            <p class="pb-gate-s">Se desbloquea al terminar las 9 preguntas.</p>
           </div>
         </div>
         <div class="niv-home-reveal niv-home-d4 niv-hero-cta" style="margin-top:22px">
@@ -4405,7 +4428,7 @@ body.modo-app .splash-inner { min-height:0; }
           <em>apalanc&aacute;ndote de IA.</em></p>
         <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
           <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
-          <p class="niv-microcopy">8 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
+          <p class="niv-microcopy">9 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
         </div>
       </section>
     </div>
@@ -4592,6 +4615,38 @@ const nivNichos = ['Ecommerce','App / SaaS','Agencia','Brokers','Coaching','Cons
     }
   }, { rootMargin: '120px' }).observe(yo);
 })();
+
+// ─── LA AGENDA EMBEBIDA ───────────────────────────────────────────────────
+// Se monta sola cuando el bloque entra en pantalla: medio mega de iframe no
+// se le cobra a todos los que nunca bajan hasta aca. Va con el iframe directo
+// y no con el script del proveedor, que es una dependencia mas que cae.
+function pvtMontarAgenda() {
+  var bloque = document.querySelector('.pb-agenda');
+  if (!bloque || bloque._montada) return;
+  var url = bloque.getAttribute('data-agenda');
+  if (!url) return;
+  var poner = function() {
+    if (bloque._montada) return;
+    bloque._montada = true;
+    var caja = bloque.querySelector('.pb-agenda-box');
+    if (!caja) return;
+    var f = document.createElement('iframe');
+    f.src = url;
+    f.title = 'Agenda tu llamada';
+    f.loading = 'lazy';
+    f.setAttribute('frameborder', '0');
+    f.addEventListener('load', function() { bloque.classList.add('lista'); });
+    caja.appendChild(f);
+  };
+  if ('IntersectionObserver' in window) {
+    var ob = new IntersectionObserver(function(es) {
+      if (es[0].isIntersecting) { poner(); ob.disconnect(); }
+    }, { rootMargin: '400px' });
+    ob.observe(bloque);
+  } else {
+    poner();
+  }
+}
 
 // ─── LA MUESTRA DEL HERO ─── tres perfiles de ejemplo, cada uno con su color
 // y su estado, para que se entienda que el resultado depende de quien
@@ -4982,6 +5037,49 @@ function fmtTel(digitos, grupos) {
   return out.join(' ');
 }
 
+// El navegador autocompleta con el numero entero de la tarjeta de contacto
+// ("+56 9 2969 9254"), no con la parte nacional. El formateador cortaba a los
+// nueve digitos de Chile desde el principio y se comia el codigo de pais:
+// quedaba "5 6929 6992", pasaba la validacion de largo igual y ese numero roto
+// era el que llegaba al CRM.
+function pvtNormalizarTel(raw) {
+  var d = (raw || '').replace(/\D/g, '');
+  var actual = paisActual();
+  var tope = actual.grupos.reduce(function(a, b) { return a + b; }, 0);
+  // Si cabe en el pais elegido, no hay nada que adivinar.
+  if (d.length <= tope) return { pais: actual, digitos: d };
+
+  // Sobran digitos: puede venir un codigo de pais delante. Prefijo mas largo
+  // primero, para que +56 gane sobre +5.
+  var codigos = nivCountries.map(function(c) { return c.code.slice(1); })
+                            .sort(function(a, b) { return b.length - a.length; });
+  for (var i = 0; i < codigos.length; i++) {
+    if (d.indexOf(codigos[i]) !== 0) continue;
+    var cand = null;
+    for (var j = 0; j < nivCountries.length; j++) {
+      if (nivCountries[j].code === '+' + codigos[i]) { cand = nivCountries[j]; break; }
+    }
+    if (!cand) continue;
+    var resto = d.slice(codigos[i].length);
+    var topeCand = cand.grupos.reduce(function(a, b) { return a + b; }, 0);
+    // Solo lo acepto si lo que queda calza exacto con ese pais. Si no, era un
+    // numero nacional que empezaba con esos digitos por casualidad.
+    if (resto.length === topeCand) return { pais: cand, digitos: resto };
+  }
+  return { pais: actual, digitos: d.slice(0, tope) };
+}
+
+// Pinta el campo y, si el autocompletado trajo otro pais, mueve la bandera.
+function pvtPintarTel(raw) {
+  var r = pvtNormalizarTel(raw);
+  var sel = document.getElementById('nivLeadCountry');
+  if (sel && sel.value !== r.pais.code) sel.value = r.pais.code;
+  var inp = document.getElementById('nivLeadPhone');
+  if (!inp) return;
+  inp.placeholder = r.pais.ej;
+  inp.value = fmtTel(r.digitos, r.pais.grupos);
+}
+
 // Al tocar la bandera cambia el ejemplo y se reformatea lo ya escrito.
 function capPais(enfocar) {
   var pais = paisActual();
@@ -5003,10 +5101,16 @@ function populateNivCountrySelect() {
   var inp = document.getElementById('nivLeadPhone');
   if (inp && !inp._fmt) {
     inp._fmt = true;
-    inp.addEventListener('input', function() {
-      var pais = paisActual();
-      var tope = pais.grupos.reduce(function(a, b) { return a + b; }, 0);
-      this.value = fmtTel(this.value.replace(/\D/g, '').slice(0, tope), pais.grupos);
+    // 'change' ademas de 'input': algunos navegadores solo disparan ese al
+    // autocompletar. El pase diferido cubre a Safari, que a veces rellena
+    // despues de que el evento ya paso.
+    var pintar = function() { pvtPintarTel(this.value); };
+    inp.addEventListener('input', pintar);
+    inp.addEventListener('change', pintar);
+    inp.addEventListener('blur', pintar);
+    inp.addEventListener('focus', function() {
+      var el = this;
+      setTimeout(function() { if (el.value) pvtPintarTel(el.value); }, 250);
     });
   }
 }
@@ -5323,6 +5427,7 @@ function submitNivLead(event) {
     adquisicion: pvtRespuestaDe('adquisicion'),
     precio: pvtRespuestaDe('precio'),
     claridad_avatar: pvtRespuestaDe('avatar'),
+    urgencia: pvtRespuestaDe('urgencia'),
     frecuencia_contenido: pvtRespuestaDe('frecuencia'),
     uso_ia: pvtRespuestaDe('ia'),
     briefing: pvtBriefing(_ar, pvtCuello(_ar)),
@@ -5627,6 +5732,10 @@ function buildComunidadUrl() {
 // Tres destinos, decididos por la etapa y por el ingreso que declara en la q4.
 // Mientras una URL siga diciendo PEGAR-, ese botón cae a WhatsApp y el funnel
 // igual funciona. Reemplaza el valor y listo, no hay nada más que tocar.
+// La agenda que se embebe bajo el boton. Pegar aca la URL de Calendly o
+// Cal.com y queda andando; mientras diga PEGAR- el bloque simplemente no sale.
+const PVT_AGENDA = 'https://PEGAR-URL-DE-AGENDA';
+
 const PVT_RUTAS = {
   mision0:  'https://PEGAR-URL-DE-MISION-0',   // low ticket + beneficio exclusivo
   programa: 'https://PEGAR-URL-DE-AGENDA',     // call del programa (+$2.000)
@@ -5679,6 +5788,7 @@ function pvtBriefing(areas, cuello) {
     'Le llegan por: ' + (pvtRespuestaDe('adquisicion') || '?'),
     'Cobra: ' + (pvtRespuestaDe('precio') || '?'),
     'Avatar: ' + (pvtRespuestaDe('avatar') || '?'),
+    'Quiere moverse: ' + (pvtRespuestaDe('urgencia') || '?'),
     'Contenido: ' + (pvtRespuestaDe('frecuencia') || '?'),
     'Usa IA para: ' + (pvtRespuestaDe('ia') || '?'),
     '',
@@ -5740,6 +5850,20 @@ function pvtTrack(evento, props) {
     log.push([evento, payload]);
     localStorage.setItem('pb_eventos', JSON.stringify(log.slice(-200)));
   } catch (e) {}
+}
+
+// La agenda con la ficha del lead puesta: nombre para prellenar y el resto
+// como respuestas, para que la llamada no empiece de cero.
+function pvtAgendaUrl() {
+  var q = [
+    'name=' + encodeURIComponent(window._nivLeadName || ''),
+    'a1=' + encodeURIComponent(
+      (window._nivLeadIg || '') + ' \u00b7 ' +
+      (window._nivNota == null ? '' : window._nivNota + '% \u00b7 ') +
+      'cuello: ' + (window._nivBajas || '?')),
+    'hide_gdpr_banner=1'
+  ].join('&');
+  return PVT_AGENDA + (PVT_AGENDA.indexOf('?') === -1 ? '?' : '&') + q;
 }
 
 // A donde manda el boton del resultado, y con que contexto.
@@ -5942,11 +6066,19 @@ function dismissNivLevelup() {
       // sigue a WhatsApp, donde se nutre sin quemar la llamada.
       '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">' +
         (pvtCalifica() ? 'Agendar mi llamada' : 'Quiero saber más') + '</a>' +
-      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
+      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>' +
+      (pvtCalifica() && PVT_AGENDA && PVT_AGENDA.indexOf('PEGAR-') === -1
+        ? '<div class="pb-agenda" data-agenda="' + pvtAgendaUrl() + '">' +
+            '<p class="pb-agenda-t">O agenda directo <em>tu llamada</em></p>' +
+            '<p class="pb-agenda-s">30 minutos, sin costo. Llego con tu diagn\u00f3stico le\u00eddo.</p>' +
+            '<div class="pb-agenda-box"><div class="pb-agenda-carga">Cargando horarios\u2026</div></div>' +
+          '</div>'
+        : '');
   ['nivCtas', 'nivCtas2'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.innerHTML = html;
   });
+  pvtMontarAgenda();
 
   pvtTrack('result_view', { rojo: rojo.join(',') });
   setTimeout(function() { if (typeof nivRevealInView === 'function') nivRevealInView(); }, 120);
