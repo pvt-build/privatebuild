@@ -5652,7 +5652,11 @@ function submitNivLead(event) {
     uso_ia: pvtRespuestaDe('ia'),
     briefing: pvtBriefing(_ar, pvtCuello(_ar)),
     respuestas_detalle: pvtRespuestasDetalle(),
-    respuestas: nivAnswers.join(' | ')
+    // shortcut: Make solo mapea "respuestas" al CRM, asi que el cuello, si califica
+    // y el canal viajan adelante en ese mismo texto; se quita cuando el
+    // escenario mapee cuello_de_botella, califica y briefing a sus columnas.
+    respuestas: 'CUELLO: ' + pvtCuello(_ar) + ' \u00b7 CALIFICA: ' + (pvtCalifica() ? 'Si' : 'No') +
+                ' \u00b7 CANAL: ' + pvtCanal() + ' || ' + nivAnswers.join(' | ')
   });
 
   pvtTrack('lead_submit', { ruta: pvtRuta(), pais: pais.label });
@@ -6140,6 +6144,8 @@ function pvtCanal() {
     if (/linkedin/i.test(r)) return 'linkedin';
     if (/whatsapp|wa\.me/i.test(r)) return 'whatsapp';
     if (r) { try { return new URL(r).hostname.replace(/^www\./, ''); } catch (e) {} }
+    // El navegador de Instagram a veces no manda referrer, pero se delata solo.
+    if (/Instagram/i.test(navigator.userAgent)) return 'instagram';
     return 'directo';
   } catch (e) { return 'directo'; }
 }
