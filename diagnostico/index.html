@@ -4238,6 +4238,80 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-agenda.lista .pb-agenda-carga { opacity:0; pointer-events:none;
   transition:opacity .4s ease; }
 @media (max-width:420px) { .pb-agenda-box { height:580px; } }
+
+/* ─── 32. LA CALCULADORA ─── el bloque 04 muestra un recorrido ilustrativo
+   igual para todos. Este muestra el de el: arranca en el piso del rango que
+   declaro y en su nota de hoy, y al subir el nivel sube la facturacion. El
+   techo es x7, el mismo que promete el bloque 04. */
+.pb-calc { width:100%; margin-top:26px; padding:20px 16px 18px;
+  border:1px solid var(--b1); border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  text-align:left; --p:0%; }
+.pb-calc-t { margin:0; font-family:var(--f-display); font-size:clamp(16px,4.2vw,19px);
+  font-weight:700; letter-spacing:-.025em; line-height:1.25;
+  color:var(--text-primary); text-align:center; }
+.pb-calc-t em { font-style:normal; color:var(--red-hi); }
+.pb-calc-s { margin:6px 0 18px; font-size:12.5px; line-height:1.45;
+  color:var(--text-muted); text-align:center; }
+
+/* La fila del nivel: etiqueta a la izquierda, el numero grande a la derecha. */
+.pb-calc-row { display:flex; align-items:baseline; justify-content:space-between;
+  gap:10px; margin-bottom:9px; }
+.pb-calc-lab { font-family:var(--f-dato); font-size:9.5px; font-weight:300;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
+.pb-calc-niv { font-family:var(--f-dato); font-variant-numeric:tabular-nums;
+  font-size:clamp(19px,5vw,23px); font-weight:500; color:var(--red-hi);
+  line-height:1; }
+
+/* El riel se pinta con --p, que el JS mueve junto con el valor: asi el tramo
+   recorrido queda en rojo en todos los navegadores, con o sin accent-color. */
+.pb-calc-slider { -webkit-appearance:none; appearance:none; width:100%;
+  height:30px; margin:0; background:transparent; display:block; cursor:pointer; }
+.pb-calc-slider:focus { outline:none; }
+.pb-calc-slider:focus-visible { outline:2px solid var(--red-hi); outline-offset:4px;
+  border-radius:8px; }
+.pb-calc-slider::-webkit-slider-runnable-track { height:6px; border-radius:99px;
+  background:linear-gradient(90deg,var(--red) 0 var(--p),rgba(255,255,255,.13) var(--p) 100%); }
+.pb-calc-slider::-moz-range-track { height:6px; border-radius:99px;
+  background:linear-gradient(90deg,var(--red) 0 var(--p),rgba(255,255,255,.13) var(--p) 100%); }
+/* 26px de pulgar: menos que eso no se agarra con el dedo en movil. */
+.pb-calc-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none;
+  width:26px; height:26px; margin-top:-10px; border-radius:50%;
+  background:#fff; border:3px solid var(--red);
+  box-shadow:0 2px 10px rgba(0,0,0,.45); }
+.pb-calc-slider::-moz-range-thumb { width:26px; height:26px; border-radius:50%;
+  background:#fff; border:3px solid var(--red); box-shadow:0 2px 10px rgba(0,0,0,.45); }
+.pb-calc-esc { display:flex; justify-content:space-between;
+  font-family:var(--f-dato); font-size:9.5px; font-weight:300;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted);
+  margin:-2px 0 16px; }
+
+/* Hoy, la flecha y el proyectado. A 320px los tres entran en una fila porque
+   el del medio es auto y los numeros usan clamp. */
+.pb-calc-out { display:grid; grid-template-columns:1fr auto 1.25fr;
+  align-items:center; gap:8px; padding-top:15px;
+  border-top:1px solid var(--b1); }
+.pb-calc-out b { display:block; font-family:var(--f-dato); font-size:9px;
+  font-weight:300; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--text-muted); margin-bottom:5px; }
+.pb-calc-hoy span { font-family:var(--f-dato); font-variant-numeric:tabular-nums;
+  font-size:clamp(15px,3.9vw,18px); color:var(--text-muted); }
+.pb-calc-fl { font-size:17px; line-height:1; color:var(--red-hi); opacity:.75;
+  text-align:center; }
+.pb-calc-fut { text-align:right; }
+.pb-calc-monto { display:block; font-family:var(--f-dato);
+  font-variant-numeric:tabular-nums; font-size:clamp(23px,6.6vw,30px);
+  font-weight:600; line-height:1.05; color:var(--text-primary);
+  letter-spacing:-.02em; }
+.pb-calc-mult { font-style:normal; font-family:var(--f-dato); font-size:11px;
+  color:var(--red-hi); letter-spacing:.04em; }
+.pb-calc-n { margin:14px 0 0; font-size:10.5px; line-height:1.5;
+  color:var(--text-muted); opacity:.75; text-align:center; }
+@media (min-width:760px) {
+  .pb-calc { padding:26px 28px 22px; }
+  .pb-calc-out { gap:16px; }
+}
+@media (prefers-reduced-motion:reduce) { .pb-calc-slider { transition:none; } }
 </style>
 </head>
 <body class="splash-active">
@@ -4574,8 +4648,8 @@ body.modo-app .splash-inner { min-height:0; }
 
         <footer class="niv-ficha-f">
           <p class="niv-cierre-t">Nunca habr&aacute; mejor momento para comenzar que hoy.
-            <strong>Todo lo que necesitas para apalancarte con IA y vender m&aacute;s en
-            <span class="pvt-rojo">solo 3 meses</span>.</strong></p>
+            <strong>Agenda una consultor&iacute;a sin costo para ver c&oacute;mo quedar&iacute;an
+            los sistemas en tu negocio en <span class="pvt-rojo">3 meses</span>.</strong></p>
           <div class="niv-ctas" id="nivCtas2"></div>
         </footer>
 
@@ -4645,6 +4719,104 @@ function pvtMontarAgenda() {
     ob.observe(bloque);
   } else {
     poner();
+  }
+}
+
+// ─── LA CALCULADORA DE NIVEL ──────────────────────────────────────────────
+// El bloque 04 dibuja un recorrido ilustrativo que es igual para todos. Esto
+// es lo mismo pero con sus numeros: parte del piso del rango que declaro y de
+// la nota que acaba de sacar, y al subir el nivel sube la facturacion. La
+// idea que tiene que quedar es una sola: si sube el nivel, sube el ingreso.
+
+// El piso de su banda, no el promedio: prometer de menos es barato, prometer
+// de mas rompe la conversacion en la llamada. La banda de abajo no tiene piso
+// util (seria 0), asi que arranca en 1.000.
+function pvtBaseIngreso() {
+  var s = nivScoreDe('ingreso');
+  if (s >= 4) return 10000;
+  if (s === 3) return 3000;
+  if (s === 2) return 1500;
+  return 1000;
+}
+
+// El que esta abajo tiene mas techo que el que ya esta ordenado: el salto es
+// la razon entre el nivel al que mueve y el que tiene hoy, no la diferencia.
+// Tope x7, que es lo que promete el bloque 04; la calculadora no puede
+// prometer mas que el programa.
+function pvtMultNivel(nota, nivel) {
+  var piso = Math.max(nota, 20);
+  var m = Math.pow(nivel / piso, 1.8);
+  return Math.min(Math.max(m, 1), 7);
+}
+
+function pvtPlata(n) {
+  var r = n >= 10000 ? Math.round(n / 500) * 500 : Math.round(n / 100) * 100;
+  return '$' + r.toLocaleString('en-US');
+}
+
+function pvtMontarCalc() {
+  var c = document.querySelector('.pb-calc');
+  if (!c || c._montada) return;
+  c._montada = true;
+  var base = parseFloat(c.getAttribute('data-base')) || 1000;
+  var nota = parseFloat(c.getAttribute('data-nota')) || 40;
+  var sl    = c.querySelector('.pb-calc-slider');
+  var nivEl = c.querySelector('.pb-calc-niv');
+  var monto = c.querySelector('.pb-calc-monto');
+  var mult  = c.querySelector('.pb-calc-mult');
+  if (!sl || !nivEl || !monto || !mult) return;
+
+  function pintar(v) {
+    var m = pvtMultNivel(nota, v);
+    nivEl.textContent = Math.round(v) + '%';
+    monto.textContent = pvtPlata(base * m);
+    mult.textContent = '\u00d7' + (m < 9.95 ? m.toFixed(1) : Math.round(m));
+    c.style.setProperty('--p',
+      ((v - nota) / Math.max(100 - nota, 1) * 100).toFixed(1) + '%');
+  }
+  sl.addEventListener('input', function() { pintar(parseFloat(sl.value)); });
+  // Una sola marca por sesion: lo que interesa es si la movio, no cuantas
+  // veces. El nivel final dice hasta donde se imagino.
+  sl.addEventListener('change', function() {
+    if (c._medida) return;
+    c._medida = true;
+    pvtTrack('calc_mover', { nivel: parseInt(sl.value, 10), base: base });
+  });
+  pintar(nota);
+
+  // Nadie arrastra un control que no sabe que se arrastra. Cuando el bloque
+  // entra en pantalla la barra sube sola hasta 100 y vuelve a su nota real:
+  // ensenia el gesto, muestra el techo y termina en el numero honesto.
+  var demo = function() {
+    if (c._demo) return;
+    c._demo = true;
+    var finos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (finos && finos.matches) return;
+    var t0 = null, SUBE = 1150, BAJA = 700, ESPERA = 420;
+    var paso = function(t) {
+      if (t0 === null) t0 = t;
+      var d = t - t0, v;
+      if (d < SUBE) {
+        var x = d / SUBE;
+        v = nota + (100 - nota) * (1 - Math.pow(1 - x, 3));
+      } else if (d < SUBE + ESPERA) {
+        v = 100;
+      } else if (d < SUBE + ESPERA + BAJA) {
+        var y = (d - SUBE - ESPERA) / BAJA;
+        v = 100 - (100 - nota) * (1 - Math.pow(1 - y, 3));
+      } else {
+        sl.value = String(nota); pintar(nota); return;
+      }
+      sl.value = String(Math.round(v)); pintar(v);
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+  if ('IntersectionObserver' in window) {
+    var ob2 = new IntersectionObserver(function(es) {
+      if (es[0].isIntersecting) { demo(); ob2.disconnect(); }
+    }, { threshold: 0.55 });
+    ob2.observe(c);
   }
 }
 
@@ -6072,25 +6244,58 @@ function dismissNivLevelup() {
               : '.') + '\n' +
             'Quiero m\u00e1s informaci\u00f3n sobre tu programa para vender m\u00e1s ' +
             'apalancado con IA.';
-  var html =
-      // El boton dejaba de mirar la ruta: todos iban al mismo sitio, calificado
-      // o no. Desde $1.500/mes el lead va derecho a agendar, con su
-      // diagnostico en la URL para que la llamada no empiece de cero; bajo eso
-      // sigue a WhatsApp, donde se nutre sin quemar la llamada.
+  // El boton dejaba de mirar la ruta: todos iban al mismo sitio, calificado
+  // o no. Desde $1.500/mes el lead va derecho a agendar, con su diagnostico
+  // en la URL para que la llamada no empiece de cero; bajo eso sigue a
+  // WhatsApp, donde se nutre sin quemar la llamada.
+  var boton =
       '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">' +
         (pvtCalifica() ? 'Agendar mi llamada' : 'Quiero saber más') + '</a>' +
-      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>' +
-      (pvtCalifica() && PVT_AGENDA && PVT_AGENDA.indexOf('PEGAR-') === -1
-        ? '<div class="pb-agenda" data-agenda="' + pvtAgendaUrl() + '">' +
-            '<p class="pb-agenda-t">O agenda directo <em>tu llamada</em></p>' +
-            '<p class="pb-agenda-s">30 minutos, sin costo. Llego con tu diagn\u00f3stico le\u00eddo.</p>' +
-            '<div class="pb-agenda-box"><div class="pb-agenda-carga">Cargando horarios\u2026</div></div>' +
-          '</div>'
-        : '');
-  ['nivCtas', 'nivCtas2'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.innerHTML = html;
-  });
+      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
+
+  // La calculadora la ve todo el mundo: al que no califica tambien le tiene
+  // que quedar claro que el techo se mueve con el nivel.
+  var notaCalc = window._nivNota == null ? 40 : window._nivNota;
+  var calc =
+      '<div class="pb-calc" data-base="' + pvtBaseIngreso() + '" data-nota="' + notaCalc + '">' +
+        '<p class="pb-calc-t">Si sube tu nivel, <em>sube tu facturaci\u00f3n</em></p>' +
+        '<p class="pb-calc-s">Mueve la barra y mira qu\u00e9 pasa con tu mes.</p>' +
+        '<div class="pb-calc-row">' +
+          '<span class="pb-calc-lab">Nivel de optimizaci\u00f3n</span>' +
+          '<span class="pb-calc-niv">' + notaCalc + '%</span>' +
+        '</div>' +
+        '<input type="range" class="pb-calc-slider" min="' + notaCalc + '" max="100" ' +
+          'step="1" value="' + notaCalc + '" ' +
+          'aria-label="Nivel de optimizaci\u00f3n de tu negocio">' +
+        '<div class="pb-calc-esc"><span>hoy ' + notaCalc + '%</span><span>100%</span></div>' +
+        '<div class="pb-calc-out">' +
+          '<div class="pb-calc-hoy"><b>Hoy</b><span>' + pvtPlata(pvtBaseIngreso()) + '</span></div>' +
+          '<div class="pb-calc-fl" aria-hidden="true">\u2192</div>' +
+          '<div class="pb-calc-fut"><b>Con sistemas</b>' +
+            '<span class="pb-calc-monto">' + pvtPlata(pvtBaseIngreso()) + '</span>' +
+            '<i class="pb-calc-mult">\u00d71.0</i></div>' +
+        '</div>' +
+        '<p class="pb-calc-n">Proyecci\u00f3n ilustrativa sobre el piso del rango que ' +
+          'declaraste. Tus n\u00fameros dependen de tu oferta y tu ejecuci\u00f3n.</p>' +
+      '</div>';
+
+  var agenda = (pvtCalifica() && PVT_AGENDA && PVT_AGENDA.indexOf('PEGAR-') === -1)
+      ? '<div class="pb-agenda" data-agenda="' + pvtAgendaUrl() + '">' +
+          '<p class="pb-agenda-t">Agenda una llamada para ver tu <em>plan personalizado</em></p>' +
+          '<p class="pb-agenda-s">Y c\u00f3mo quedar\u00edan los sistemas en tu negocio.</p>' +
+          '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos espacios</div>' +
+          '<div class="pb-agenda-box"><div class="pb-agenda-carga">Cargando horarios\u2026</div></div>' +
+        '</div>'
+      : '';
+
+  // A mitad del documento va solo el boton: el que ya se decidio no tiene que
+  // bajar hasta el final. La calculadora y la agenda van despues del
+  // diagnostico completo, cuando ya leyo lo que le falta.
+  var ctas = document.getElementById('nivCtas');
+  if (ctas) ctas.innerHTML = boton;
+  var ctas2 = document.getElementById('nivCtas2');
+  if (ctas2) ctas2.innerHTML = boton + calc + agenda;
+  pvtMontarCalc();
   pvtMontarAgenda();
 
   pvtTrack('result_view', { rojo: rojo.join(',') });
