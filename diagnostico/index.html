@@ -5845,6 +5845,19 @@ function pvtTrack(evento, props) {
       window.posthog.capture(evento, payload);
     }
   } catch (e) {}
+  // PostHog todavia no tiene key, asi que si el evento solo fuera para alla
+  // se perderia. GA4 y Clarity ya estan cargados: ahi va el mismo evento.
+  try { if (window.gtag) gtag('event', evento, payload); } catch (e) {}
+  try { if (window.clarity) clarity('event', evento); } catch (e) {}
+  // Una pregunta contestada es un paso del embudo. Con nombre propio sale en
+  // GA4 y en los filtros de Clarity sin tener que registrar dimensiones.
+  try {
+    if (evento === 'quiz_answer' && props && props.pregunta) {
+      var paso = 'quiz_p' + props.pregunta;
+      if (window.gtag) gtag('event', paso);
+      if (window.clarity) clarity('event', paso);
+    }
+  } catch (e) {}
   try {
     var log = JSON.parse(localStorage.getItem('pb_eventos') || '[]');
     log.push([evento, payload]);
