@@ -5462,8 +5462,13 @@ function sendToMake(payload) {
   // de los once diagnosticos completados hasta hoy, nueve eran mios. Para
   // probar el pipeline de punta a punta, /?pvt=fuera y queda contando.
   if (window.PVT_INTERNO) { console.log('[pvt] navegador interno: no se manda el lead'); return; }
+  // keepalive: el POST sale justo antes de pintar el resultado. Si la persona
+  // cierra la pestania o se va en ese segundo, sin esto el navegador cancela
+  // la peticion y el lead se pierde sin dejar rastro. Con keepalive sobrevive
+  // al unload. El tope del cuerpo es 64 KB y el payload no pasa de 2 KB.
   fetch(MAKE_WEBHOOK_URL, {
     method: 'POST',
+    keepalive: true,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).catch(function(e) { console.warn('Make webhook falló, dato queda en localStorage:', e); });
