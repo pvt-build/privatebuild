@@ -4195,7 +4195,7 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-gate-doc { padding:22px 18px; display:flex; flex-direction:column; gap:16px;
   /* Lo justo para que se adivine la forma: anillos, lineas y porcentajes.
      Con mas desenfoque deja de dar curiosidad y parece un error. */
-  filter:blur(3.5px); opacity:.62; user-select:none; }
+  opacity:.95; user-select:none; padding-bottom:150px; }
 .pb-gate-fila { display:flex; align-items:center; gap:13px; }
 .pb-gate-ico { width:42px; height:42px; border-radius:50%; flex:none;
   border:2px solid rgba(229,50,45,.5); }
@@ -4205,9 +4205,9 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-gate-pct { font-family:var(--f-display); font-size:17px; font-weight:700;
   color:var(--red-hi); flex:none; }
 .pb-gate-tapa { position:absolute; inset:0; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:9px; padding:22px 24px;
+  align-items:center; justify-content:flex-end; gap:9px; padding:22px 24px;
   text-align:center; background:linear-gradient(180deg,
-    rgba(11,12,16,.42), rgba(11,12,16,.8) 58%); }
+    rgba(11,12,16,0) 45%, rgba(11,12,16,.94) 72%); }
 .pb-gate-candado { width:38px; height:38px; border-radius:50%; display:flex;
   align-items:center; justify-content:center; border:1px solid rgba(229,50,45,.45);
   background:rgba(229,50,45,.12); }
@@ -4351,8 +4351,8 @@ body.modo-app .splash-inner { min-height:0; }
 .pb-agenda { margin-top:0; padding-top:0; border-top:0; }
 .pb-agenda-t { font-size:clamp(17px,4.4vw,22px); line-height:1.25; margin-bottom:12px; text-align:center; }
 #nivCasosRes { margin-bottom:22px; }
-/* En el resultado van seis casos: los doce de la portada alargan demasiado el camino al boton. */
-#nivCasosRes .niv-caso:nth-child(n+7) { display:none; }
+/* En el resultado van solo los clientes con print. */
+#nivCasosRes .niv-caso:not(:has(.niv-caso-wa)) { display:none; }
 .niv-ficha-f { padding:26px 18px 30px; text-align:center; }
 .niv-cta-call.niv-cta-wa, .niv-cta-call.niv-cta-wa:hover { background:#25D366 !important;
   background-image:none !important; border-color:#25D366 !important; color:#fff !important;
@@ -4362,7 +4362,9 @@ body.modo-app .splash-inner { min-height:0; }
 .niv-cifras .ia b { color:var(--red-hi); }
 @media (min-width:760px) { .niv-cifras { grid-template-columns:repeat(4,1fr); } }
 /* El print del cliente dentro de su ficha */
-.niv-caso-wa { display:grid; gap:6px; margin-top:12px; padding:12px 11px; border-radius:12px;
+.niv-caso-wa { display:none; }
+#nivCasosRes .niv-caso-wa + .niv-caso-wa, #nivCasosRes .niv-caso-q:has(+ .niv-caso-wa) { display:none; }
+#nivCasosRes .niv-caso-wa { display:grid; gap:6px; margin-top:12px; padding:12px 11px; border-radius:12px;
   background:#ECE5DD radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px) 0 0/14px 14px; }
 /* Rueda: circulos blancos; el estado va solo en el borde */
 .nr-n .nr-c { fill:#fff !important; stroke-width:2.5; }
@@ -4470,18 +4472,18 @@ body.modo-app .splash-inner { min-height:0; }
         <p class="niv-tit niv-home-reveal niv-home-d2">Mis clientes tambi&eacute;n estaban
           <em>donde est&aacute;s t&uacute;.</em></p>
         <div class="niv-casos niv-home-reveal niv-home-d3">
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/kathe.jpg" alt="" loading="lazy"></span><div><b>Kathe · GMDS Yachts</b><div class="niv-caso-t"><span>Yates</span><span>Agencia</span><span>🇺🇸 Miami</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" loading="lazy"></span><div><b>Cris y Benja · AI Visual Creators</b><div class="niv-caso-t"><span>Video con IA</span><span>Agencia</span><span>🇨🇱 Chile · 🇺🇸 EE. UU.</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" loading="lazy"></span><div><b>Pablo · Buena Mesa</b><div class="niv-caso-t"><span>Restaurantes</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" loading="lazy"></span><div><b>Nacho · Fénix</b><div class="niv-caso-t"><span>Talleres</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" loading="lazy"></span><div><b>Juan Pablo · NAD</b><div class="niv-caso-t"><span>Longevidad</span><span>E-commerce</span><span>🇦🇷 Argentina</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" loading="lazy"></span><div><b>Vicente Pickering</b><div class="niv-caso-t"><span>Hyrox</span><span>Coaching</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div></div></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Ya vendía, pero necesitaba claridad para escalar con sistemas e IA.</p><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Tenía un buen servicio, pero no sabía usar anuncios para escalar.</p><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/kathe.jpg" alt="" loading="lazy"></span><div><b>Kathe · GMDS Yachts</b><div class="niv-caso-t"><span>Yates</span><span>Agencia</span><span>🇺🇸 Miami</span></div></div></div><p class="niv-caso-q">Vendía a ticket bajo por no sostener las objeciones de su cliente.</p><div class="niv-caso-wa"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" loading="lazy"></span><div><b>Cris y Benja · AI Visual Creators</b><div class="niv-caso-t"><span>Video con IA</span><span>Agencia</span><span>🇨🇱 Chile · 🇺🇸 EE. UU.</span></div></div></div><p class="niv-caso-q">Pasaron de low ticket a high ticket con videos cinematográficos de IA.</p><div class="niv-caso-wa"><div class="wa-m"><span>cliente cerradooo</span><small>✓✓</small></div><div class="wa-m"><span>2 clientes cerrados en 1 dia</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" loading="lazy"></span><div><b>Pablo · Buena Mesa</b><div class="niv-caso-t"><span>Restaurantes</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Llevaba meses sin vender la app que construyó hace 9 meses.</p><div class="niv-caso-wa"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div></div></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/egly-casabliss.png" alt="" loading="lazy"></span><div><b>Egly · Casabliss</b><div class="niv-caso-t"><span>Hogar</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">No sabía mejorar su e-commerce, porque no entendía a sus clientes.</p></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" loading="lazy"></span><div><b>Nacho · Fénix</b><div class="niv-caso-t"><span>Talleres</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Construyó una app, pero no sabía cómo vendérsela a sus clientes.</p><div class="niv-caso-wa"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div></div></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/amazingcare.png" alt="" loading="lazy"></span><div><b>Ignacio · AmazingCare</b><div class="niv-caso-t"><span>Suplementos</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">No tenía claridad para manejar campañas, flujos y automatizaciones.</p></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" loading="lazy"></span><div><b>Juan Pablo · NAD</b><div class="niv-caso-t"><span>Longevidad</span><span>E-commerce</span><span>🇦🇷 Argentina</span></div></div></div><p class="niv-caso-q">Dependía mucho de su equipo y quería llevar su negocio a la IA.</p><div class="niv-caso-wa"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" loading="lazy"></span><div><b>Vicente Pickering</b><div class="niv-caso-t"><span>Hyrox</span><span>Coaching</span></div></div></div><p class="niv-caso-q">No tenía una oferta clara, ni sabía quién podía comprar su programa.</p><div class="niv-caso-wa"><div class="wa-m"><span>Ya cerramos 25 clientes en PainCave Program!</span><small>✓✓</small></div></div></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" loading="lazy"></span><div><b>Sandra · Ovistra</b><div class="niv-caso-t"><span>Viajes deportivos</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Vendía a pulso, con contenido improvisado, sin entender a su cliente.</p></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><p class="niv-caso-q">No sabía quién era su cliente real y su venta era improvisada.</p><div class="niv-caso-wa"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div></div></article>
       </div>
       </section>
 
@@ -4666,14 +4668,15 @@ body.modo-app .splash-inner { min-height:0; }
 
         <section class="niv-blq">
           <p class="niv-blq-t"><b>04</b><span>&iquest;C&oacute;mo comenzar? <em>Ingresa al programa.</em></span></p>
+          <p class="niv-backend-t">Todo el programa es <strong>100% usando IA</strong> en cada &aacute;rea de tu negocio.</p>
           <div class="niv-bal" id="nivBal">
             <div class="niv-bal-p" aria-hidden="true">
               <div class="niv-bal-0"></div>
               <div class="nbar neg inv" style="--h:170;--s:0.00"><span class="nbv"></span><i></i><span class="nbx"><b>Mes 1</b>Entras al programa</span></div>
-              <div class="nbar pos" style="--h:14;--s:0.16"><span class="nbv dos">Primeras<br>ventas</span><i></i><span class="nbx"><b>Mes 1</b>Claridad, contenido y ventas</span></div>
-              <div class="nbar pos" style="--h:34;--s:0.32"><span class="nbv">&times;2</span><i></i><span class="nbx"><b>Mes 2</b>Oferta y precio</span></div>
-              <div class="nbar pos" style="--h:62;--s:0.48"><span class="nbv">&times;4</span><i></i><span class="nbx"><b>Mes 3</b>Captura, success y entrega</span></div>
-              <div class="nbar top" style="--h:100;--s:0.64"><span class="nbv">&times;7</span><i></i><span class="nbx"><b>Mes 3+</b>Tu meta</span></div>
+              <div class="nbar pos" style="--h:14;--s:0.16"><span class="nbv dos">Primeras<br>ventas</span><i></i><span class="nbx"><b>Mes 1 &middot; con IA</b>Claridad, contenido y ventas</span></div>
+              <div class="nbar pos" style="--h:34;--s:0.32"><span class="nbv">&times;2</span><i></i><span class="nbx"><b>Mes 2 &middot; con IA</b>Oferta y precio</span></div>
+              <div class="nbar pos" style="--h:62;--s:0.48"><span class="nbv">&times;4</span><i></i><span class="nbx"><b>Mes 3 &middot; con IA</b>Captura, success y entrega</span></div>
+              <div class="nbar top" style="--h:100;--s:0.64"><span class="nbv">&times;7</span><i></i><span class="nbx"><b>Mes 3+</b>Las 8 &aacute;reas con IA</span></div>
             </div>
             <p class="niv-bal-n">Ejemplo ilustrativo del recorrido. Tus números dependen de
               tu oferta y tu ejecución.</p>
@@ -6380,6 +6383,10 @@ function dismissNivLevelup() {
   if (casosRes && casosSrc && !casosRes.children.length) {
     var copia = casosSrc.cloneNode(true);
     copia.className = 'niv-casos';
+    // Primero los que traen print; los que no, al final.
+    Array.prototype.slice.call(copia.children).forEach(function(c) {
+      if (!c.querySelector('.niv-caso-wa')) copia.appendChild(c);
+    });
     casosRes.appendChild(copia);
   }
   var cierre = document.querySelector('.niv-blq-cta .niv-cierre-t strong');
