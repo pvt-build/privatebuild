@@ -4350,7 +4350,24 @@ body.modo-app .splash-inner { min-height:0; }
 @media (min-width:760px) { .pb-calc { grid-template-columns:1.1fr 1fr; align-items:center; gap:36px; } }
 .pb-agenda { margin-top:0; padding-top:0; border-top:0; }
 .pb-agenda-t { font-size:clamp(17px,4.4vw,22px); line-height:1.25; margin-bottom:12px; text-align:center; }
-#nivCasosRes { margin-bottom:22px; }
+#nivCasosRes { margin-bottom:0; }
+#nivCasosRes .niv-caso { align-content:start; }
+#nivCasosRes .niv-caso-wa { align-content:start; align-self:start; }
+#nivCasosRes .wa-m { align-self:start; }
+.pb-agenda-btn { margin-top:18px; text-align:center; }
+/* Adopcion de IA en empresas: el argumento del cuando */
+.pb-ia { margin:22px auto 24px; max-width:520px; padding:16px 14px 14px; border-radius:16px;
+  border:1px solid var(--b1); background:rgba(255,255,255,.03); }
+.pb-ia figcaption { font-family:var(--f-display); font-size:15px; font-weight:700;
+  color:var(--text-primary); margin-bottom:6px; }
+.pb-ia svg { width:100%; height:auto; display:block; overflow:visible; }
+.pb-ia .b { stroke:rgba(255,255,255,.14); stroke-width:1; }
+.pb-ia .a { fill:rgba(229,50,45,.16); }
+.pb-ia .l { fill:none; stroke:var(--red-hi); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.pb-ia circle { fill:#fff; stroke:var(--red-hi); stroke-width:2.5; }
+.pb-ia .v { font-family:var(--f-display); font-size:13px; font-weight:800; fill:#fff; text-anchor:middle; }
+.pb-ia .x { font-family:var(--f-dato); font-size:10px; fill:var(--text-muted); text-anchor:middle; }
+.pb-ia p { margin:8px 0 0; font-size:13px; line-height:1.45; color:var(--text-muted); }
 /* En el resultado van solo los clientes con print. */
 #nivCasosRes .niv-caso:not(:has(.niv-caso-wa)) { display:none; }
 .niv-ficha-f { padding:26px 18px 30px; text-align:center; }
@@ -4683,24 +4700,32 @@ body.modo-app .splash-inner { min-height:0; }
           </div>
         </section>
 
-        <section class="niv-blq" id="nivAgendaBox"></section>
-
-        <section class="niv-blq niv-blq-cta">
-          <p class="niv-cierre-t">Ya tienes la claridad de d&oacute;nde est&aacute;s.
-            <strong>Ahora puedes recibir tu plan personalizado, los recursos y las
-            herramientas para escalar apalancado de IA en <span class="pvt-rojo">solo
-            3 meses</span>.</strong></p>
-          <div class="niv-ctas" id="nivCtas"></div>
-        </section>
-
         <section class="niv-blq">
           <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; <em>no quisieron quedarse atr&aacute;s:</em></span></p>
           <div id="nivCasosRes"></div>
         </section>
 
-        <footer class="niv-ficha-f">
-          <div class="niv-ctas" id="nivCtas2"></div>
-        </footer>
+        <section class="niv-blq" id="nivAgendaBox"></section>
+
+        <section class="niv-blq niv-blq-cta">
+          <p class="niv-cierre-t">Ya tienes la claridad de qu&eacute; frena tu negocio.
+            <strong>La diferencia entre quienes escalan apalancados de IA no es QU&Eacute;
+            &aacute;rea sistematizan, sino <span class="pvt-rojo">CU&Aacute;NDO</span> comienzan
+            a hacerlo.</strong></p>
+          <figure class="pb-ia">
+            <figcaption>Empresas que ya usan IA en su operaci&oacute;n</figcaption>
+            <svg viewBox="0 0 320 166" role="img" aria-label="Empresas de Estados Unidos que usan IA: 3,7% en septiembre de 2023, 9,7% en agosto de 2025, 17,7% en enero de 2026 y 22,4% en agosto de 2026">
+              <line class="b" x1="20" y1="140" x2="304" y2="140"></line>
+              <polygon class="a" points="30,140 30,123.7 200.9,97.3 238,62.1 290,41.4 290,140"></polygon>
+              <polyline class="l" points="30,123.7 200.9,97.3 238,62.1 290,41.4"></polyline>
+              <circle cx="30" cy="123.7" r="4"></circle><text class="v" x="30" y="113.7">3,7%</text><circle cx="200.9" cy="97.3" r="4"></circle><text class="v" x="200.9" y="87.3">9,7%</text><circle cx="238" cy="62.1" r="4"></circle><text class="v" x="238" y="52.1">17,7%</text><circle cx="290" cy="41.4" r="4"></circle><text class="v" x="290" y="31.4">22,4%</text><text class="x" x="30" y="158">sep 2023</text><text class="x" x="200.9" y="158">ago 2025</text><text class="x" x="290" y="158">ago 2026</text>
+            </svg>
+            <p>Se multiplic&oacute; por 6 en tres a&ntilde;os. Fuente: Censo de EE. UU. (BTOS), la serie
+              que cita el Anthropic Economic Index.</p>
+          </figure>
+          <div class="niv-ctas" id="nivCtas"></div>
+        </section>
+
 
       </article>
     </div>
@@ -6371,12 +6396,11 @@ function dismissNivLevelup() {
     if (!html && e.tagName === 'SECTION') e.style.display = 'none';
   };
   pon('nivCalcBox', calc);
-  pon('nivAgendaBox', agenda);
-  pon('nivCtas', boton);
+  pon('nivAgendaBox', conAgenda ? agenda + '<div class="niv-ctas pb-agenda-btn">' + boton + '</div>' : '');
   // Bajo el corte no se ofrece conversacion: queda solo el boton a la tienda.
-  pon('nivCtas2', conAgenda
+  pon('nivCtas', conAgenda
     ? '<a class="niv-cta niv-cta-call niv-cta-wa" href="' + buildWaUrl(pvtChatWa()) + '" target="_blank" rel="noopener">Quiero resolver dudas</a>'
-    : '');
+    : boton);
   // Los casos son los mismos de la portada: se copian, no se mantienen dos veces.
   var casosRes = document.getElementById('nivCasosRes');
   var casosSrc = document.querySelector('.pb-blq .niv-casos');
