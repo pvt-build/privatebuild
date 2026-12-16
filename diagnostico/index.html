@@ -5600,7 +5600,7 @@ function submitNivLead(event) {
     cuello_de_botella: pvtCuello(_ar),
     areas_en_rojo_n: nivEnRojo(_ar).length,
     califica: pvtCalifica() ? 'Si' : 'No',
-    accion: pvtCalifica() ? 'Agendar llamada' : 'Nutrir / Mision 0',
+    accion: pvtCalifica() ? 'Agendar llamada' : 'Tienda',
     situacion: pvtRespuestaDe('situacion'),
     ingreso: pvtRespuestaDe('ingreso'),
     clientes: pvtRespuestaDe('clientes'),
@@ -5921,7 +5921,7 @@ function buildComunidadUrl() {
 const PVT_AGENDA = 'https://calendly.com/privatebuild/patrick-discovery-meeting';
 
 const PVT_RUTAS = {
-  mision0:  'https://www.privatebuild.io/mision-0',   // low ticket + beneficio exclusivo
+  tienda:   'https://tienda.privatebuild.io/?utm_source=diagnostico&utm_medium=resultado',   // bajo el corte
   programa: 'https://calendly.com/privatebuild/patrick-discovery-meeting',     // call del programa (+$2.000)
   equity:   'https://calendly.com/privatebuild/patrick-discovery-meeting'      // conversación de equity por %
 };
@@ -5995,15 +5995,17 @@ function pvtCuello(areas) {
 
 // Califica para llamada de venta desde $1.500/mes: bajo eso no hay caja para
 // el programa y la llamada quema al lead y el tiempo.
+// El corte que separa llamada de tienda, en la escala de la pregunta de
+// ingreso: 2 = desde $1.500 USD/mes · 3 = desde $3.000 USD/mes.
+let PVT_CORTE = 2;
 function pvtCalifica() {
-  return nivScoreDe('ingreso') >= 2;
+  return nivScoreDe('ingreso') >= PVT_CORTE;
 }
-
 function pvtRuta() {
   // 1 = $0–1.5k · 2 = $1.5–3k · 3 = $3–10k · 4 = +$10k
   // Bajo $1.500 no hay caja para el programa: ofrecerlo quema el lead.
   var ingreso = nivScoreDe('ingreso');
-  if (ingreso <= 1) return 'mision0';
+  if (!pvtCalifica()) return 'tienda';
   if (ingreso >= 4) return 'equity';
   return 'programa';
 }
@@ -6262,10 +6264,10 @@ function dismissNivLevelup() {
   // o no. Desde $1.500/mes el lead va derecho a agendar, con su diagnostico
   // en la URL para que la llamada no empiece de cero; bajo eso sigue a
   // WhatsApp, donde se nutre sin quemar la llamada.
-  var boton =
-      '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">' +
-        (pvtCalifica() ? 'Agendar mi llamada' : 'Quiero saber más') + '</a>' +
-      '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos 3 cupos con bonus y descuento</div>';
+  // Bajo el corte va un solo boton a la tienda, sin datos del lead en la URL.
+  var boton = pvtCalifica()
+    ? '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">Agendar mi llamada</a>'
+    : '<a class="niv-cta niv-cta-call" href="' + pvtUrl('tienda', msg) + '" target="_blank">Ir a la tienda de sistemas</a>';
 
   // La calculadora la ve todo el mundo: al que no califica tambien le tiene
   // que quedar claro que el techo se mueve con el nivel.
@@ -6309,6 +6311,10 @@ function dismissNivLevelup() {
   if (ctas) ctas.innerHTML = boton;
   var ctas2 = document.getElementById('nivCtas2');
   if (ctas2) ctas2.innerHTML = boton + calc + agenda;
+  // Bajo el corte no hay llamada que ofrecer: el cierre lleva a la tienda.
+  var cierre = document.querySelector('.niv-ficha-f .niv-cierre-t strong');
+  if (cierre && !pvtCalifica()) cierre.innerHTML = 'Parte hoy con el <span class="pvt-rojo">sistema</span> ' +
+      'que destraba tu cuello de botella.';
   pvtMontarCalc();
   pvtMontarAgenda();
 
