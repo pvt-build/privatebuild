@@ -4316,6 +4316,60 @@ body.modo-app .splash-inner { min-height:0; }
   .pb-calc-out { gap:16px; }
 }
 @media (prefers-reduced-motion:reduce) { .pb-calc-slider { transition:none; } }
+/* Rueda con el nivel al centro (molde Mision 0) */
+.nr-disco { fill:#0d0e12; stroke:rgba(255,255,255,.2); stroke-width:2.5; }
+.nr-arc { fill:none; stroke-width:3.5; stroke-linecap:round; }
+.nr-n.mal .nr-arc { stroke:var(--red); } .nr-n.medio .nr-arc { stroke:#E3A33C; }
+.nr-n.bien .nr-arc { stroke:var(--green); }
+.nr-centro-l { font-family:var(--f-dato); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; text-anchor:middle; fill:var(--text-muted); }
+.nr-centro-g { font-family:var(--f-display); font-size:54px; font-weight:800;
+  letter-spacing:-.04em; text-anchor:middle; fill:#fff; }
+.nr-centro-s { font-family:var(--f-display); font-size:14px; font-weight:700;
+  text-anchor:middle; fill:var(--red-hi); }
+#nivNota { margin-bottom:6px; }
+.niv-nota-pie { margin-top:18px; text-align:center; }
+.niv-nota-pie .niv-nota-sub { margin:8px auto 0; max-width:520px; }
+/* Calculadora: nivel a la izquierda, anillo y monto a la derecha */
+.pb-calc { display:grid; gap:24px; margin-top:0; }
+.pb-calc .pb-calc-lab { display:block; margin:0; font-family:var(--f-display); font-size:14px;
+  font-weight:700; letter-spacing:-.01em; text-transform:none; color:var(--text-primary); }
+.pb-calc-in { width:100%; box-sizing:border-box; margin:8px 0 18px; padding:14px 16px;
+  border-radius:12px; border:1px solid var(--b1); background:rgba(255,255,255,.05);
+  color:var(--text-primary); font-family:var(--f-display); font-size:20px; font-weight:700; }
+.pb-calc-in::placeholder { color:var(--text-muted); opacity:.7; }
+.pb-calc-in:focus { outline:2px solid var(--red-hi); outline-offset:2px; }
+.pb-calc .pb-calc-niv { font-family:inherit; font-size:inherit; font-weight:inherit; }
+.pb-calc .pb-calc-n { margin:10px 0 0; font-size:13px; text-align:left; opacity:1; }
+.pb-calc-n strong { color:var(--text-primary); }
+.pb-calc-der { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.pb-calc .niv-rosca-f { stroke:var(--red); transition:none; animation:none; }
+.pb-calc .pb-calc-monto { font-family:var(--f-display); font-size:clamp(28px,8vw,40px);
+  font-weight:800; letter-spacing:-.04em; }
+.pb-calc .pb-calc-mult { font-family:var(--f-texto); font-size:13px; color:var(--text-muted); }
+@media (min-width:760px) { .pb-calc { grid-template-columns:1.1fr 1fr; align-items:center; gap:36px; } }
+.pb-agenda { margin-top:0; padding-top:0; border-top:0; }
+.pb-agenda-t { font-size:clamp(17px,4.4vw,22px); line-height:1.25; margin-bottom:12px; text-align:center; }
+#nivCasosRes { margin-bottom:22px; }
+/* En el resultado van seis casos: los doce de la portada alargan demasiado el camino al boton. */
+#nivCasosRes .niv-caso:nth-child(n+7) { display:none; }
+.niv-ficha-f { padding:26px 18px 30px; text-align:center; }
+.niv-cta-call.niv-cta-wa, .niv-cta-call.niv-cta-wa:hover { background:#25D366 !important;
+  background-image:none !important; border-color:#25D366 !important; color:#fff !important;
+  box-shadow:0 6px 30px rgba(37,211,102,.35) !important; }
+.pb-bio-ia em { font-style:normal; color:var(--red-hi); }
+.niv-cifras { grid-template-columns:repeat(2,1fr); }
+.niv-cifras .ia b { color:var(--red-hi); }
+@media (min-width:760px) { .niv-cifras { grid-template-columns:repeat(4,1fr); } }
+/* El print del cliente dentro de su ficha */
+.niv-caso-wa { display:grid; gap:6px; margin-top:12px; padding:12px 11px; border-radius:12px;
+  background:#ECE5DD radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px) 0 0/14px 14px; }
+/* Rueda: circulos blancos; el estado va solo en el borde */
+.nr-n .nr-c { fill:#fff !important; stroke-width:2.5; }
+.nr-n .nr-halo { fill:transparent !important; }
+.nr-n .nr-ico { color:#0b0c10 !important; }
+.nr-n.mal .nr-c { stroke:var(--red) !important; } .nr-n.medio .nr-c { stroke:#E3A33C !important; }
+.nr-n.bien .nr-c { stroke:var(--green) !important; }
 </style>
 </head>
 <body class="splash-active">
@@ -4416,18 +4470,18 @@ body.modo-app .splash-inner { min-height:0; }
         <p class="niv-tit niv-home-reveal niv-home-d2">Mis clientes tambi&eacute;n estaban
           <em>donde est&aacute;s t&uacute;.</em></p>
         <div class="niv-casos niv-home-reveal niv-home-d3">
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Ya vendía, pero necesitaba claridad para escalar con sistemas e IA.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Tenía un buen servicio, pero no sabía usar anuncios para escalar.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/kathe.jpg" alt="" loading="lazy"></span><div><b>Kathe · GMDS Yachts</b><div class="niv-caso-t"><span>Yates</span><span>Agencia</span><span>🇺🇸 Miami</span></div></div></div><p class="niv-caso-q">Vendía a ticket bajo por no sostener las objeciones de su cliente.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" loading="lazy"></span><div><b>Cris y Benja · AI Visual Creators</b><div class="niv-caso-t"><span>Video con IA</span><span>Agencia</span><span>🇨🇱 Chile · 🇺🇸 EE. UU.</span></div></div></div><p class="niv-caso-q">Pasaron de low ticket a high ticket con videos cinematográficos de IA.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" loading="lazy"></span><div><b>Pablo · Buena Mesa</b><div class="niv-caso-t"><span>Restaurantes</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Llevaba meses sin vender la app que construyó hace 9 meses.</p></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" loading="lazy"></span><div><b>Marjorie · Emma Clara</b><div class="niv-caso-t"><span>Moda</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><i>DM</i></span><div><b>Dra. Medicina Estética</b><div class="niv-caso-t"><span>Salud estética</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/kathe.jpg" alt="" loading="lazy"></span><div><b>Kathe · GMDS Yachts</b><div class="niv-caso-t"><span>Yates</span><span>Agencia</span><span>🇺🇸 Miami</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" loading="lazy"></span><div><b>Cris y Benja · AI Visual Creators</b><div class="niv-caso-t"><span>Video con IA</span><span>Agencia</span><span>🇨🇱 Chile · 🇺🇸 EE. UU.</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" loading="lazy"></span><div><b>Pablo · Buena Mesa</b><div class="niv-caso-t"><span>Restaurantes</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" loading="lazy"></span><div><b>Nacho · Fénix</b><div class="niv-caso-t"><span>Talleres</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" loading="lazy"></span><div><b>Juan Pablo · NAD</b><div class="niv-caso-t"><span>Longevidad</span><span>E-commerce</span><span>🇦🇷 Argentina</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" loading="lazy"></span><div><b>Vicente Pickering</b><div class="niv-caso-t"><span>Hyrox</span><span>Coaching</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div></div></article>
+        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><div class="niv-caso-wa"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div></div></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/egly-casabliss.png" alt="" loading="lazy"></span><div><b>Egly · Casabliss</b><div class="niv-caso-t"><span>Hogar</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">No sabía mejorar su e-commerce, porque no entendía a sus clientes.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" loading="lazy"></span><div><b>Nacho · Fénix</b><div class="niv-caso-t"><span>Talleres</span><span>SaaS</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Construyó una app, pero no sabía cómo vendérsela a sus clientes.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/amazingcare.png" alt="" loading="lazy"></span><div><b>Ignacio · AmazingCare</b><div class="niv-caso-t"><span>Suplementos</span><span>E-commerce</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">No tenía claridad para manejar campañas, flujos y automatizaciones.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av logo"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" loading="lazy"></span><div><b>Juan Pablo · NAD</b><div class="niv-caso-t"><span>Longevidad</span><span>E-commerce</span><span>🇦🇷 Argentina</span></div></div></div><p class="niv-caso-q">Dependía mucho de su equipo y quería llevar su negocio a la IA.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" loading="lazy"></span><div><b>Vicente Pickering</b><div class="niv-caso-t"><span>Hyrox</span><span>Coaching</span></div></div></div><p class="niv-caso-q">No tenía una oferta clara, ni sabía quién podía comprar su programa.</p></article>
         <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" loading="lazy"></span><div><b>Sandra · Ovistra</b><div class="niv-caso-t"><span>Viajes deportivos</span><span>Servicio</span><span>🇨🇱 Chile</span></div></div></div><p class="niv-caso-q">Vendía a pulso, con contenido improvisado, sin entender a su cliente.</p></article>
-        <article class="niv-caso"><div class="niv-caso-h"><span class="niv-av"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" loading="lazy"></span><div><b>Laura · STM</b><div class="niv-caso-t"><span>B2B</span><span>Servicio</span><span>🇨🇴 Colombia</span></div></div></div><p class="niv-caso-q">No sabía quién era su cliente real y su venta era improvisada.</p></article>
       </div>
       </section>
 
@@ -4489,7 +4543,9 @@ body.modo-app .splash-inner { min-height:0; }
               me costaba vender, tampoco sab&iacute;a qu&eacute; contenido hacer para llegar a
               mis clientes, y mucho menos c&oacute;mo usar la IA para apalancarme de verdad y
               no solo hacer m&aacute;s ruido.</p>
+            <p class="pb-bio pb-bio-ia niv-home-reveal niv-home-d3"><strong>Hoy le dej&eacute; el <em>80 %</em> de mi negocio a la IA.</strong></p>
             <div class="niv-cifras niv-home-reveal niv-home-d4">
+              <div class="ia"><b>80 %</b><span>de mi negocio lo opera la IA</span></div>
               <div><b>$300K USD</b><span>facturados con mi agencia</span></div>
               <div><b>+$1.5M USD</b><span>agregados a mis clientes en 3 a&ntilde;os</span></div>
               <div><b>$20K USD</b><span>con mi consultora en sus primeros 3 meses</span></div>
@@ -4579,10 +4635,8 @@ body.modo-app .splash-inner { min-height:0; }
           <span class="niv-ficha-id">Diagnóstico · 8 áreas</span>
         </header>
 
-        <section class="niv-blq" id="nivNota"></section>
-
         <section class="niv-blq">
-          <p class="niv-blq-t"><b>01</b><span>Tu negocio en <em>8 áreas</em></span></p>
+          <div id="nivNota"></div>
           <div class="niv-areas" id="nivAreasBox">
             <svg class="niv-rueda" id="nivRueda" viewBox="-96 -44 592 486" role="img"
                  aria-label="Las ocho areas de tu negocio, cada una en rojo, ambar o verde"></svg>
@@ -4592,19 +4646,14 @@ body.modo-app .splash-inner { min-height:0; }
               <span><i style="background:var(--green)"></i>Sólido</span>
             </div>
           </div>
+          <div class="niv-nota-pie" id="nivNotaT"></div>
         </section>
+
+        <section class="niv-blq" id="nivCalcBox"></section>
 
         <section class="niv-blq">
           <p class="niv-blq-t"><b>02</b><span>Lo que te está <em>frenando</em></span></p>
           <div class="niv-faltan" id="nivFaltan"></div>
-        </section>
-
-        <section class="niv-blq niv-blq-cta">
-          <p class="niv-cierre-t">Ya tienes la claridad de d&oacute;nde est&aacute;s.
-            <strong>Ahora puedes recibir tu plan personalizado, los recursos y las
-            herramientas para escalar apalancado de IA en <span class="pvt-rojo">solo
-            3 meses</span>.</strong></p>
-          <div class="niv-ctas" id="nivCtas"></div>
         </section>
 
         <section class="niv-blq">
@@ -4631,28 +4680,22 @@ body.modo-app .splash-inner { min-height:0; }
           </div>
         </section>
 
+        <section class="niv-blq" id="nivAgendaBox"></section>
+
+        <section class="niv-blq niv-blq-cta">
+          <p class="niv-cierre-t">Ya tienes la claridad de d&oacute;nde est&aacute;s.
+            <strong>Ahora puedes recibir tu plan personalizado, los recursos y las
+            herramientas para escalar apalancado de IA en <span class="pvt-rojo">solo
+            3 meses</span>.</strong></p>
+          <div class="niv-ctas" id="nivCtas"></div>
+        </section>
+
         <section class="niv-blq">
           <p class="niv-blq-t"><b>05</b><span>Otros como t&uacute; <em>no quisieron quedarse atr&aacute;s:</em></span></p>
-          <div class="niv-wins" id="nivWins" style="--n:12"><div class="niv-wstack">
-            <figure class="wa2" style="--k:0;--dx:-14px;--dy:-10px;--r:-3deg"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩💪🏻</span><small>✓✓</small></div><div class="wa-m"><span>Otra cafetería de Rancagua</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
-            <figure class="wa2" style="--k:1;--dx:12px;--dy:6px;--r:2deg"><div class="wa-m"><span>Vendimos 74 millones en cyber 😁</span><small>✓✓</small></div><figcaption><b>Marjorie</b><i>Ecomm</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@emmaclara.cl</u></figcaption></figure>
-            <figure class="wa2" style="--k:2;--dx:-8px;--dy:14px;--r:-2deg"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><div class="wa-m"><span>Con 3 leads diferentes</span><small>✓✓</small></div><div class="wa-m"><span>Que nervios</span><small>✓✓</small></div><figcaption><b>Kathe</b><i>Agencia</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@gmds.agency</u></figcaption></figure>
-            <figure class="wa2" style="--k:3;--dx:12px;--dy:-12px;--r:3deg"><div class="wa-m"><span>Tengo mi primera llamada mañana</span><small>✓✓</small></div><div class="wa-m"><span>Letsgooo 🔥</span><small>✓✓</small></div><figcaption><b>Vicente</b><i>Coach</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@vicentepickering</u></figcaption></figure>
-            <figure class="wa2" style="--k:4;--dx:-12px;--dy:10px;--r:1deg"><div class="wa-m"><span>Bro hoy sin pauta una persona entra y se gasta 600 Lucas solita</span><small>✓✓</small></div><figcaption><b>Juan Pablo</b><i>Ecomm</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@nadargentina</u></figcaption></figure>
-            <figure class="wa2" style="--k:5;--dx:6px;--dy:-4px;--r:-2deg"><div class="wa-m"><span>Vendimos 46 millones este mes</span><small>✓✓</small></div><div class="wa-m"><span>No me lo creo</span><small>✓✓</small></div><figcaption>Dra. Medicina Estética</figcaption></figure>
-            <figure class="wa2" style="--k:6;--dx:-4px;--dy:16px;--r:2deg"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><figcaption><b>Laura</b><i>B2B</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@st-m.tech</u></figcaption></figure>
-            <figure class="wa2" style="--k:7;--dx:14px;--dy:10px;--r:-3deg"><div class="wa-m"><span>me encanta que nos desgloses la info asi, quedo super claro</span><small>✓✓</small></div><figcaption><b>Benja y Cris</b><i>Video IA</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@aivisualcreators</u></figcaption></figure>
-            <figure class="wa2" style="--k:8;--dx:-10px;--dy:-14px;--r:1deg"><div class="wa-m"><span>Mañana tengo una reunión con un cliente potencial</span><small>✓✓</small></div><div class="wa-m"><span>Vamos ctm</span><small>✓✓</small></div><figcaption><b>Renato</b><i>Propiedades</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@sanmartin.propiedades</u></figcaption></figure>
-            <figure class="wa2" style="--k:9;--dx:4px;--dy:8px;--r:-1deg"><div class="wa-m"><span>Ayer después del cerro fuimos a Barrio Italia y saqué otra Meet para mañana 🤩</span><small>✓✓</small></div><figcaption><b>Pablo</b><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@buenamesa</u></figcaption></figure>
-            <figure class="wa2" style="--k:10;--dx:-14px;--dy:2px;--r:3deg"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><div class="wa-m"><span>No lo puedo creer 🙌🔥</span><small>✓✓</small></div><figcaption><b>Nacho</b><i>SaaS</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@raga.garage</u></figcaption></figure>
-            <figure class="wa2" style="--k:11;--dx:8px;--dy:-10px;--r:-1deg"><div class="wa-m"><span>¡Vendí mis primeros 3 cursos de contenido! 😭</span><small>✓✓</small></div><figcaption><b>Isidora</b><i>Coach contenido</i><svg class="wa-tick" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img"><path d="M12 2.2 14.6 4l3.1-.3 1 3 2.6 1.8-1.2 2.9 1.2 2.9L18.7 17l-1 3-3.1-.3L12 21.8 9.4 20l-3.1.3-1-3-2.6-1.8 1.2-2.9-1.2-2.9L5.3 7l1-3L9.4 4z"/><path class="wa-tick-c" d="m8.4 12.1 2.5 2.5 4.7-4.9"/></svg><u>@isidoravibess</u></figcaption></figure>
-          </div></div>
+          <div id="nivCasosRes"></div>
         </section>
 
         <footer class="niv-ficha-f">
-          <p class="niv-cierre-t">Nunca habr&aacute; mejor momento para comenzar que hoy.
-            <strong>Agenda una consultor&iacute;a sin costo para ver c&oacute;mo quedar&iacute;an
-            los sistemas en tu negocio en <span class="pvt-rojo">3 meses</span>.</strong></p>
           <div class="niv-ctas" id="nivCtas2"></div>
         </footer>
 
@@ -4761,22 +4804,35 @@ function pvtMontarCalc() {
   var c = document.querySelector('.pb-calc');
   if (!c || c._montada) return;
   c._montada = true;
-  var base = parseFloat(c.getAttribute('data-base')) || 1000;
+  var piso = parseFloat(c.getAttribute('data-base')) || 1000;
+  var base = piso;
   var nota = parseFloat(c.getAttribute('data-nota')) || 40;
   var sl    = c.querySelector('.pb-calc-slider');
   var nivEl = c.querySelector('.pb-calc-niv');
+  var pct   = c.querySelector('.pb-calc-pct');
+  var arco  = c.querySelector('.pb-calc-arco');
   var monto = c.querySelector('.pb-calc-monto');
   var mult  = c.querySelector('.pb-calc-mult');
-  if (!sl || !nivEl || !monto || !mult) return;
+  var inp   = c.querySelector('.pb-calc-in');
+  if (!sl || !nivEl || !monto || !mult || !pct || !arco || !inp) return;
 
   function pintar(v) {
     var m = pvtMultNivel(nota, v);
-    nivEl.textContent = Math.round(v) + '%';
-    monto.textContent = pvtPlata(base * m);
-    mult.textContent = '\u00d7' + (m < 9.95 ? m.toFixed(1) : Math.round(m));
+    nivEl.textContent = pct.textContent = Math.round(v) + '%';
+    arco.style.strokeDashoffset = (326.73 * (100 - v) / 100).toFixed(1);
+    monto.textContent = pvtPlata(base * m) + ' al mes';
+    mult.textContent = (inp.value ? 'Desde ' : 'Desde un ejemplo de ') + pvtPlata(base) +
+      ' \u00b7 \u00d7' + m.toFixed(1);
     c.style.setProperty('--p',
       ((v - nota) / Math.max(100 - nota, 1) * 100).toFixed(1) + '%');
   }
+  // Su numero manda; vacio, se usa el piso del rango que declaro como ejemplo.
+  inp.addEventListener('input', function() {
+    var n = parseInt(inp.value.replace(/\D/g, ''), 10) || 0;
+    inp.value = n ? n.toLocaleString('en-US') : '';
+    base = n || piso;
+    pintar(parseFloat(sl.value));
+  });
   sl.addEventListener('input', function() { pintar(parseFloat(sl.value)); });
   // Una sola marca por sesion: lo que interesa es si la movio, no cuantas
   // veces. El nivel final dice hasta donde se imagino.
@@ -5020,33 +5076,15 @@ function nivPintarRueda(areas) {
   // El radar interior: un poligono de ocho vertices, cada uno a la distancia
   // que marca su puntaje. Es lo que convierte la rueda en un diagnostico de un
   // vistazo, sin tener que leer los ocho numeros uno por uno.
-  var pts = [], ejes = '';
-  for (var i = 0; i < nivAreaOrden.length; i++) {
-    var ang = -Math.PI / 2 + i * (Math.PI / 4);
-    var HUECO = 26;
-    var r = HUECO + (RADAR - HUECO) * areas[nivAreaOrden[i]] / 100;
-    pts.push((CX + r * Math.cos(ang)).toFixed(1) + ',' + (CY + r * Math.sin(ang)).toFixed(1));
-    ejes += '<line class="nr-eje" x1="' + (CX + 26 * Math.cos(ang)).toFixed(1) +
-            '" y1="' + (CY + 26 * Math.sin(ang)).toFixed(1) + '" x2="' +
-            (CX + RADAR * Math.cos(ang)).toFixed(1) + '" y2="' +
-            (CY + RADAR * Math.sin(ang)).toFixed(1) + '"></line>';
-  }
-
-  var mallas = '';
-  [0, 0.25, 0.5, 0.75, 1].forEach(function(k) {
-    var m = [], rr = 26 + (RADAR - 26) * k;
-    for (var j = 0; j < 8; j++) {
-      var a = -Math.PI / 2 + j * (Math.PI / 4);
-      m.push((CX + rr * Math.cos(a)).toFixed(1) + ',' + (CY + rr * Math.sin(a)).toFixed(1));
-    }
-    mallas += '<polygon class="nr-malla" points="' + m.join(' ') + '"></polygon>';
-  });
-
+  var nota = nivNota(areas);
+  var peor = nivAreaOrden.slice().sort(function(a, b) { return areas[a] - areas[b]; })[0];
   var h = '<circle class="nr-aro" cx="200" cy="196" r="148"></circle>' +
           '<circle class="nr-flujo" cx="200" cy="196" r="148"></circle>' +
-          mallas + ejes +
-          '<polygon class="nr-radar" points="' + pts.join(' ') + '"></polygon>' +
-          '<text class="nr-centro" x="200" y="201">Tu negocio</text>';
+          '<circle class="nr-disco" cx="200" cy="196" r="88"></circle>' +
+          '<text class="nr-centro-l" x="200" y="160">Optimizaci\u00f3n</text>' +
+          '<text class="nr-centro-g" x="200" y="212">' + nota + '%</text>' +
+          '<text class="nr-centro-s" x="200" y="238">' + nivAreasDef[peor].nombre + ' \u00b7 ' +
+            areas[peor] + '%</text>';
 
   for (var i2 = 0; i2 < nivAreaOrden.length; i2++) {
     var k2 = nivAreaOrden[i2];
@@ -5071,6 +5109,8 @@ function nivPintarRueda(areas) {
     h += '<g class="nr-n ' + est + '">' +
            '<circle class="nr-halo" cx="' + x + '" cy="' + y + '" r="44"></circle>' +
            '<circle class="nr-c" cx="' + x + '" cy="' + y + '" r="35"></circle>' +
+           '<circle class="nr-arc" cx="' + x + '" cy="' + y + '" r="40" pathLength="100" ' +
+             'stroke-dasharray="' + v + ' 100" transform="rotate(-90 ' + x + ' ' + y + ')"></circle>' +
            '<svg class="nr-ico" x="' + (x - 15) + '" y="' + (y - 15) + '" width="30" height="30" ' +
              'viewBox="0 0 48 48">' + PB_ICONOS[d.ico] + '</svg>' +
            '<text class="nr-l" x="' + lx + '" y="' + ly + '" text-anchor="' + ancla + '">' +
@@ -5123,32 +5163,15 @@ function nivPintarNota(areas, rojo) {
   var nombres = bajas.map(function(k) { return nivAreasDef[k].nombre; });
   window._nivBajas = nombres.join(' y ');
 
-  // La rueda: un anillo con el porcentaje. El perimetro es 2*pi*52 = 326.73,
-  // asi que el trazo visible es ese numero por el porcentaje.
-  var C = 326.73, off = (C * (100 - nota) / 100).toFixed(1);
   caja.innerHTML =
     '<div class="niv-nota-top">' +
       '<span class="niv-nota-ok">Diagn\u00f3stico listo</span>' +
       '<span class="niv-nota-ref">' + rojo.length + '/8 en rojo</span>' +
-    '</div>' +
-    '<div class="niv-nota-cuerpo">' +
-      '<div class="niv-nota-izq">' +
-        '<div class="niv-rosca">' +
-          '<svg viewBox="0 0 120 120" aria-hidden="true">' +
-            '<circle class="niv-rosca-b" cx="60" cy="60" r="52"></circle>' +
-            '<circle class="niv-rosca-f" cx="60" cy="60" r="52" ' +
-              'style="stroke-dasharray:' + C + ';stroke-dashoffset:' + off + '"></circle>' +
-          '</svg>' +
-          '<span class="niv-rosca-n">' + nota + '<em>%</em></span>' +
-        '</div>' +
-        '<p class="niv-nota-lab">optimizado</p>' +
-      '</div>' +
-      '<div>' +
-        '<p class="niv-nota-t">Tu principal cuello de botella es ' +
-          '<span class="pvt-rojo">' + nivListaY(nombres) + '</span>.</p>' +
-        '<p class="niv-nota-sub">' + nivResumenPorArea[bajas[0]] + '</p>' +
-      '</div>' +
     '</div>';
+  document.getElementById('nivNotaT').innerHTML =
+    '<p class="niv-nota-t">Tu principal cuello de botella es ' +
+      '<span class="pvt-rojo">' + nivListaY(nombres) + '</span>.</p>' +
+    '<p class="niv-nota-sub">' + nivResumenPorArea[bajas[0]] + '</p>';
 }
 
 function nivResumen(areas, rojo, listar) {
@@ -6056,13 +6079,43 @@ function pvtTrack(evento, props) {
 function pvtAgendaUrl() {
   var q = [
     'name=' + encodeURIComponent(window._nivLeadName || ''),
-    'a1=' + encodeURIComponent(
-      (window._nivLeadIg || '') + ' \u00b7 ' +
+    'utm_source=diagnostico',
+    'utm_content=' + encodeURIComponent(
       (window._nivNota == null ? '' : window._nivNota + '% \u00b7 ') +
       'cuello: ' + (window._nivBajas || '?')),
     'hide_gdpr_banner=1'
   ].join('&');
   return PVT_AGENDA + (PVT_AGENDA.indexOf('?') === -1 ? '?' : '&') + q;
+}
+
+// El mensaje del boton verde: se lee como un chat que escribio el, y trae el
+// negocio completo para que la respuesta no parta preguntando lo mismo.
+function pvtChatWa() {
+  var a = window._nivAreas || {};
+  var r = function(k) { return pvtRespuestaDe(k) || '?'; };
+  var rojas = nivEnRojo(a).map(function(k) { return nivAreasDef[k].nombre; });
+  return [
+    'Hola Patrick, soy ' + (window._nivLeadName || '') +
+      (window._nivLeadIg ? ' (' + window._nivLeadIg + ')' : '') +
+      '. Hice el diagn\u00f3stico y quiero resolver unas dudas.',
+    '',
+    '*Mi negocio*',
+    '\u2022 Situaci\u00f3n: ' + r('situacion'),
+    '\u2022 Facturo al mes: ' + r('ingreso'),
+    '\u2022 Clientes: ' + r('clientes'),
+    '\u2022 Me llegan por: ' + r('adquisicion'),
+    '\u2022 C\u00f3mo cobro: ' + r('precio'),
+    '\u2022 Mi cliente ideal: ' + r('avatar'),
+    '\u2022 Contenido: ' + r('frecuencia'),
+    '\u2022 Uso IA para: ' + r('ia'),
+    '\u2022 Quiero moverme: ' + r('urgencia'),
+    '',
+    '*Mi diagn\u00f3stico*',
+    '\u2022 Nivel de optimizaci\u00f3n: ' + nivNota(a) + '%',
+    '\u2022 Cuello de botella: ' + (window._nivBajas || '?'),
+    '\u2022 En rojo (' + rojas.length + '/8): ' + (rojas.join(', ') || 'ninguna'),
+    '\u2022 ' + nivAreaOrden.map(function(k) { return nivAreasDef[k].nombre + ' ' + a[k] + '%'; }).join(' \u00b7 ')
+  ].join('\n');
 }
 
 // A donde manda el boton del resultado, y con que contexto.
@@ -6072,15 +6125,7 @@ function pvtDestino(waMsg) {
   if (!base || base.indexOf('PEGAR-') !== -1) return buildWaUrl(waMsg);
   // El que agenda llega con su ficha puesta: nombre para prellenar, y la
   // nota, el cuello y la cuenta para que la llamada parta sabiendo.
-  var a = window._nivAreas || {};
-  var q = [
-    'name=' + encodeURIComponent(window._nivLeadName || ''),
-    'cuenta=' + encodeURIComponent(window._nivLeadIg || ''),
-    'nota=' + encodeURIComponent(String(window._nivNota == null ? '' : window._nivNota)),
-    'cuello=' + encodeURIComponent(window._nivBajas || ''),
-    'ruta=' + encodeURIComponent(ruta)
-  ].join('&');
-  return base + (base.indexOf('?') === -1 ? '?' : '&') + q;
+  return base === PVT_AGENDA ? pvtAgendaUrl() : base;
 }
 
 function pvtUrl(key, waMsg) {
@@ -6272,47 +6317,72 @@ function dismissNivLevelup() {
   // La calculadora la ve todo el mundo: al que no califica tambien le tiene
   // que quedar claro que el techo se mueve con el nivel.
   var notaCalc = window._nivNota == null ? 40 : window._nivNota;
+  var C = 326.73;
   var calc =
+      '<p class="niv-blq-t"><b>01</b><span>Si subes tu nivel, <em>suben tus ventas</em></span></p>' +
       '<div class="pb-calc" data-base="' + pvtBaseIngreso() + '" data-nota="' + notaCalc + '">' +
-        '<p class="pb-calc-t">Si sube tu nivel, <em>sube tu facturaci\u00f3n</em></p>' +
-        '<p class="pb-calc-s">Mueve la barra y mira qu\u00e9 pasa con tu mes.</p>' +
-        '<div class="pb-calc-row">' +
-          '<span class="pb-calc-lab">Nivel de optimizaci\u00f3n</span>' +
-          '<span class="pb-calc-niv">' + notaCalc + '%</span>' +
+        '<div class="pb-calc-izq">' +
+          '<label class="pb-calc-lab" for="pbCalcBase">Lo que facturas hoy al mes (USD)</label>' +
+          '<input class="pb-calc-in" id="pbCalcBase" type="text" inputmode="numeric" ' +
+            'autocomplete="off" placeholder="Ejemplo: ' + pvtPlata(pvtBaseIngreso()).slice(1) + '">' +
+          '<p class="pb-calc-lab">Tu nivel de optimizaci\u00f3n \u00b7 ' +
+            '<span class="pb-calc-niv">' + notaCalc + '%</span></p>' +
+          '<input type="range" class="pb-calc-slider" min="' + notaCalc + '" max="100" ' +
+            'step="1" value="' + notaCalc + '" ' +
+            'aria-label="Nivel de optimizaci\u00f3n de tu negocio">' +
+          '<p class="pb-calc-n">Hoy est\u00e1s al <strong>' + notaCalc + '%</strong>. Con las 8 \u00e1reas ' +
+            'al 100%, un negocio como el tuyo puede rendir hasta <strong>' +
+            pvtMultNivel(notaCalc, 100).toFixed(1) + ' veces</strong> lo de hoy. ' +
+            'Proyecci\u00f3n, no promesa.</p>' +
         '</div>' +
-        '<input type="range" class="pb-calc-slider" min="' + notaCalc + '" max="100" ' +
-          'step="1" value="' + notaCalc + '" ' +
-          'aria-label="Nivel de optimizaci\u00f3n de tu negocio">' +
-        '<div class="pb-calc-esc"><span>hoy ' + notaCalc + '%</span><span>100%</span></div>' +
-        '<div class="pb-calc-out">' +
-          '<div class="pb-calc-hoy"><b>Hoy</b><span>' + pvtPlata(pvtBaseIngreso()) + '</span></div>' +
-          '<div class="pb-calc-fl" aria-hidden="true">\u2192</div>' +
-          '<div class="pb-calc-fut"><b>Con sistemas</b>' +
-            '<span class="pb-calc-monto">' + pvtPlata(pvtBaseIngreso()) + '</span>' +
-            '<i class="pb-calc-mult">\u00d71.0</i></div>' +
+        '<div class="pb-calc-der">' +
+          '<div class="niv-rosca">' +
+            '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+              '<circle class="niv-rosca-b" cx="60" cy="60" r="52"></circle>' +
+              '<circle class="niv-rosca-f pb-calc-arco" cx="60" cy="60" r="52" ' +
+                'style="stroke-dasharray:' + C + ';stroke-dashoffset:' + C + '"></circle>' +
+            '</svg>' +
+            '<span class="niv-rosca-n pb-calc-pct">' + notaCalc + '%</span>' +
+          '</div>' +
+          '<span class="pb-calc-monto"></span>' +
+          '<span class="pb-calc-mult"></span>' +
         '</div>' +
-        '<p class="pb-calc-n">Proyecci\u00f3n ilustrativa sobre el piso del rango que ' +
-          'declaraste. Tus n\u00fameros dependen de tu oferta y tu ejecuci\u00f3n.</p>' +
       '</div>';
 
-  var agenda = (pvtCalifica() && PVT_AGENDA && PVT_AGENDA.indexOf('PEGAR-') === -1)
+  var conAgenda = pvtCalifica() && PVT_AGENDA && PVT_AGENDA.indexOf('PEGAR-') === -1;
+  var agenda = conAgenda
       ? '<div class="pb-agenda" data-agenda="' + pvtAgendaUrl() + '">' +
-          '<p class="pb-agenda-t">Agenda una llamada para ver tu <em>plan personalizado</em></p>' +
-          '<p class="pb-agenda-s">Y c\u00f3mo quedar\u00edan los sistemas en tu negocio.</p>' +
+          '<p class="pb-agenda-t">Agenda una llamada para revisar tu diagn\u00f3stico, resolver ' +
+            'dudas u obtener un <em>plan personalizado</em>.</p>' +
           '<div class="niv-cupos"><span class="niv-cupos-dot"></span>\u00daltimos espacios</div>' +
           '<div class="pb-agenda-box"><div class="pb-agenda-carga">Cargando horarios\u2026</div></div>' +
         '</div>'
       : '';
 
-  // A mitad del documento va solo el boton: el que ya se decidio no tiene que
-  // bajar hasta el final. La calculadora y la agenda van despues del
-  // diagnostico completo, cuando ya leyo lo que le falta.
-  var ctas = document.getElementById('nivCtas');
-  if (ctas) ctas.innerHTML = boton;
-  var ctas2 = document.getElementById('nivCtas2');
-  if (ctas2) ctas2.innerHTML = boton + calc + agenda;
-  // Bajo el corte no hay llamada que ofrecer: el cierre lleva a la tienda.
-  var cierre = document.querySelector('.niv-ficha-f .niv-cierre-t strong');
+  // Orden: nivel -> calculadora -> lo que frena -> programa -> agenda -> boton
+  // -> casos -> dudas. El boton va bajo el calendario, no antes.
+  var pon = function(id, html) {
+    var e = document.getElementById(id);
+    if (!e) return;
+    e.innerHTML = html;
+    if (!html && e.tagName === 'SECTION') e.style.display = 'none';
+  };
+  pon('nivCalcBox', calc);
+  pon('nivAgendaBox', agenda);
+  pon('nivCtas', boton);
+  // Bajo el corte no se ofrece conversacion: queda solo el boton a la tienda.
+  pon('nivCtas2', conAgenda
+    ? '<a class="niv-cta niv-cta-call niv-cta-wa" href="' + buildWaUrl(pvtChatWa()) + '" target="_blank" rel="noopener">Quiero resolver dudas</a>'
+    : '');
+  // Los casos son los mismos de la portada: se copian, no se mantienen dos veces.
+  var casosRes = document.getElementById('nivCasosRes');
+  var casosSrc = document.querySelector('.pb-blq .niv-casos');
+  if (casosRes && casosSrc && !casosRes.children.length) {
+    var copia = casosSrc.cloneNode(true);
+    copia.className = 'niv-casos';
+    casosRes.appendChild(copia);
+  }
+  var cierre = document.querySelector('.niv-blq-cta .niv-cierre-t strong');
   if (cierre && !pvtCalifica()) cierre.innerHTML = 'Parte hoy con el <span class="pvt-rojo">sistema</span> ' +
       'que destraba tu cuello de botella.';
   pvtMontarCalc();
