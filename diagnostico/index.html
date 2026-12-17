@@ -4823,6 +4823,21 @@ function pvtMultNivel(nota, nivel) {
   return Math.min(Math.max(m, 1), 7);
 }
 
+// Techo al 100 %: nunca bajo US$10.000/mes, que es la meta del programa.
+// Las bandas altas siguen con su multiplo si les da mas.
+var PVT_TECHO_MIN = 10000;
+
+// Clientes al mes que declaro, al punto medio de su opcion; 0 = "Ninguno".
+// Con eso el ingreso se lee como clientes x ticket y el techo, como mas clientes.
+function pvtClientesHoy() {
+  var r = pvtRespuestaDe('clientes');
+  if (/^1 a 3/.test(r)) return 2;
+  if (/^3 a 6/.test(r)) return 4;
+  if (/de 6/.test(r)) return 8;
+  if (/de 10/.test(r)) return 12;
+  return 0;
+}
+
 function pvtPlata(n) {
   var r = n >= 10000 ? Math.round(n / 500) * 500 : Math.round(n / 100) * 100;
   return '$' + r.toLocaleString('en-US');
@@ -4842,15 +4857,26 @@ function pvtMontarCalc() {
   var monto = c.querySelector('.pb-calc-monto');
   var mult  = c.querySelector('.pb-calc-mult');
   var inp   = c.querySelector('.pb-calc-in');
+  var techoEl = c.querySelector('.pb-calc-techo');
+  var cli = pvtClientesHoy();
   if (!sl || !nivEl || !monto || !mult || !pct || !arco || !inp) return;
 
   function pintar(v) {
-    var m = pvtMultNivel(nota, v);
+    // Misma curva de antes, estirada para que al 100 % llegue al techo.
+    var mMax = pvtMultNivel(nota, 100);
+    var techo = Math.max(PVT_TECHO_MIN, base * mMax);
+    var t = mMax > 1 ? (pvtMultNivel(nota, v) - 1) / (mMax - 1)
+                     : (v - nota) / Math.max(100 - nota, 1);
+    var hoy = base + (techo - base) * Math.min(Math.max(t, 0), 1);
     nivEl.textContent = pct.textContent = Math.round(v) + '%';
     arco.style.strokeDashoffset = (326.73 * (100 - v) / 100).toFixed(1);
-    monto.textContent = pvtPlata(base * m) + ' al mes';
+    monto.textContent = pvtPlata(hoy) + ' al mes';
+    var ticket = cli ? base / cli : 0;
     mult.textContent = (inp.value ? 'Desde ' : 'Desde un ejemplo de ') + pvtPlata(base) +
-      ' \u00b7 \u00d7' + m.toFixed(1);
+      (ticket ? ' \u00b7 ' + cli + ' clientes de ' + pvtPlata(ticket) +
+                ' \u2192 ' + Math.ceil(hoy / ticket) + ' clientes'
+              : ' \u00b7 sin clientes hoy: techo supuesto de ' + pvtPlata(techo));
+    if (techoEl) techoEl.textContent = pvtPlata(techo) + ' al mes';
     c.style.setProperty('--p',
       ((v - nota) / Math.max(100 - nota, 1) * 100).toFixed(1) + '%');
   }
@@ -6359,9 +6385,8 @@ function dismissNivLevelup() {
             'step="1" value="' + notaCalc + '" ' +
             'aria-label="Nivel de optimizaci\u00f3n de tu negocio">' +
           '<p class="pb-calc-n">Hoy est\u00e1s al <strong>' + notaCalc + '%</strong>. Con las 8 \u00e1reas ' +
-            'al 100%, un negocio como el tuyo puede rendir hasta <strong>' +
-            pvtMultNivel(notaCalc, 100).toFixed(1) + ' veces</strong> lo de hoy. ' +
-            'Proyecci\u00f3n, no promesa.</p>' +
+            'al 100%, un negocio como el tuyo puede llegar a <strong class="pb-calc-techo"></strong>, ' +
+            'con m\u00e1s clientes a tu ticket de hoy. Proyecci\u00f3n, no promesa.</p>' +
         '</div>' +
         '<div class="pb-calc-der">' +
           '<div class="niv-rosca">' +
