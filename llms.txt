@@ -13,16 +13,16 @@ tomada. No se implementa por él, se construye con él.
 La tesis: casi ningún founder estancado necesita un insumo más (un vendedor,
 más presupuesto, más disciplina). Necesita sistema.
 
-## Las 8 piezas
+## Las 8 áreas
 
 1. Foundations — el backend del negocio y la IA leyendo sus datos
-2. ICP / Avatar — quién compra de verdad, no quién el founder cree
-3. Offer — market fit, capas y precio
-4. Adquisición — contenido, funnel y cold
+2. Oferta — market fit, capas y precio
+3. Avatar — quién compra de verdad, no quién el founder cree
+4. Contenido — adquisición: contenido, funnel y cold
 5. Captura — setting y CRM sin que se caiga nadie
-6. Closing — objeciones y análisis de llamadas
-7. Delivery — dónde empieza y termina el servicio
-8. Sistema y loop — el backend que devuelve lo que pasa en cada venta
+6. Ventas — cierre, objeciones y análisis de llamadas
+7. Entrega — dónde empieza y termina el servicio
+8. Success — el loop que devuelve lo que pasa con cada cliente
 
 ## Para quién es
 
@@ -37,10 +37,29 @@ bases, y quien todavía no vende.
 
 ## Páginas
 
-- /: qué es Private Build y por qué
-- /diagnostico: diagnóstico gratuito de 5 preguntas que ubica al founder en
-  una de cuatro etapas (Skiller, Operator, Builder, Founder) y le devuelve sus
-  cuellos de botella y su siguiente paso
+- https://www.privatebuild.io/: diagnóstico gratuito de 9 preguntas (1 minuto)
+  que puntúa las 8 áreas del negocio y entrega el nivel de optimización, el
+  cuello de botella y qué mover primero
+- https://www.privatebuild.io/mision-0: Misión 0, programa de 30 días con los
+  sistemas, recursos y prompts de Private Build para aplicarlos en el negocio
+  con Claude o ChatGPT; incluye llamada 1:1 el día 1 y el día 30 y garantía de
+  30 días
+- https://www.privatebuild.io/empresa: qué es Private Build y por qué
+- https://www.privatebuild.io/recursos: Founder's Vault, biblioteca de guías y
+  recursos
+- https://tienda.privatebuild.io: tienda de sistemas por área (packs de
+  agentes, skills y recursos para Claude o ChatGPT)
+
+## Quién está detrás
+
+Patrick, fundador de Private Build. Instagram: @pvtrickmind
+(https://www.instagram.com/pvtrickmind).
+
+## No confundir
+
+Private Build es una consultora de sistemas con IA para founders de
+Latinoamérica. No es una empresa constructora ni un término de programación
+(como "private build" de software).
 
 ## Contacto
 
