@@ -2677,6 +2677,32 @@ body::before {
 .niv-nota-sub { font-size:14.5px; line-height:1.5; color:var(--text-secondary);
   margin:10px 0 0; max-width:44ch; }
 .niv-nota-sub strong { color:var(--green); font-weight:600; }
+/* El resultado tenia la estetica pero decia poco: el lead leia su cuello de
+   botella y no sabia que hacer con eso. Estas tres piezas cierran el circulo
+   -- ya sabes que corregir, aca tienes la guia, y aca se habla con alguien. */
+.niv-nota-claro { font-size:14.5px; line-height:1.55; color:var(--text-primary);
+  margin:14px 0 0; max-width:46ch; }
+.niv-nota-claro b { color:var(--green); font-weight:700; }
+.niv-guia { display:block; margin:16px 0 0; padding:15px 17px; border-radius:14px;
+  text-decoration:none; border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  transition:border-color .2s, transform .2s; }
+.niv-guia:hover { border-color:var(--gold); transform:translateY(-1px); }
+.niv-guia-k { display:block; font-family:var(--f-dato); font-size:10px;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+.niv-guia-t { display:block; margin:7px 0 0; font-size:15px; line-height:1.4;
+  font-weight:600; color:var(--text-primary); }
+.niv-guia-t b { color:var(--red-hi); font-weight:700; }
+.niv-guia-f { display:block; margin:9px 0 0; font-size:13px; font-weight:600;
+  color:var(--text-secondary); }
+.niv-nota-ctas { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0 0; }
+.niv-nota-ctas a { flex:1 1 180px; text-align:center; padding:13px 14px;
+  border-radius:12px; font-size:14px; font-weight:700; text-decoration:none;
+  letter-spacing:-.01em; transition:transform .2s, filter .2s; }
+.niv-nota-ctas a:hover { transform:translateY(-1px); filter:brightness(1.08); }
+.niv-nota-ctas .nc-1 { background:var(--red); color:#fff; }
+.niv-nota-ctas .nc-2 { background:rgba(255,255,255,.06); color:var(--text-primary);
+  border:1px solid rgba(255,255,255,.16); }
 @media (min-width:760px) {
   .niv-nota { padding:34px 30px; }
   .niv-nota-cuerpo { grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:38px;
@@ -5237,10 +5263,35 @@ function nivPintarNota(areas, rojo) {
       '<span class="niv-nota-ok">Diagn\u00f3stico listo</span>' +
       '<span class="niv-nota-ref">' + rojo.length + '/8 en rojo</span>' +
     '</div>';
+  var area = nivAreasDef[bajas[0]].nombre;
+  var califica = (typeof pvtCalifica === 'function') && pvtCalifica();
+  // La guia se entrega aca, en el resultado, no por correo ni despues: es el
+  // momento en que el lead sabe que le falta y quiere saber con que lo arregla.
+  var guia = '<a class="niv-guia" href="' + PVT_GUIA_URL + '" target="_blank" ' +
+      'rel="noopener" onclick="pvtTrack(\'guia_click\', { area: \'' + bajas[0] + '\' })">' +
+        '<span class="niv-guia-k">Tu gu\u00eda de sistemas</span>' +
+        '<span class="niv-guia-t">Qu\u00e9 sistemas te sirven para arreglar ' +
+          '<b>' + area + '</b>, y cu\u00e1les todav\u00eda no.</span>' +
+        '<span class="niv-guia-f">Abrir la gu\u00eda \u2192</span>' +
+      '</a>';
+  var ctas = '<div class="niv-nota-ctas">' +
+      (califica
+        ? '<a class="nc-1" href="#nivAgendaBox" onclick="pvtTrack(\'cta_agenda_top\')">' +
+            'Agendar mi llamada</a>'
+        : '') +
+      '<a class="' + (califica ? 'nc-2' : 'nc-1') + '" target="_blank" rel="noopener" ' +
+        'href="' + buildWaUrl(pvtChatWa()) + '" ' +
+        'onclick="pvtTrack(\'cta_wa_top\')">Resolver dudas por WhatsApp</a>' +
+    '</div>';
+
   document.getElementById('nivNotaT').innerHTML =
     '<p class="niv-nota-t">Tu principal cuello de botella es ' +
       '<span class="pvt-rojo">' + nivListaY(nombres) + '</span>.</p>' +
-    '<p class="niv-nota-sub">' + nivResumenPorArea[bajas[0]] + '</p>';
+    '<p class="niv-nota-sub">' + nivResumenPorArea[bajas[0]] + '</p>' +
+    '<p class="niv-nota-claro">Hace un minuto no sab\u00edas por d\u00f3nde empezar. ' +
+      'Ahora s\u00ed: <b>lo primero que hay que corregir es ' + area + '</b>, ' +
+      'y se corrige antes de tocar cualquier otra cosa.</p>' +
+    guia + ctas;
 }
 
 function nivResumen(areas, rojo, listar) {
@@ -6082,6 +6133,8 @@ function buildWaUrl(baseMsg) {
 
 // El funnel ya no empuja a una call sin filtrar: entra a la comunidad, y desde ahí
 // Patrick califica con los datos del quiz en mano.
+// La guia de sistemas: lo que se promete al empezar el diagnostico.
+const PVT_GUIA_URL = 'https://www.privatebuild.io/guia-sistemas?src=diagnostico';
 const COMUNIDAD_URL = 'https://chat.whatsapp.com/GgsNoRUVHbfDQ0GySqrmaq';
 function buildComunidadUrl() {
   return COMUNIDAD_URL;

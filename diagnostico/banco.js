@@ -3,15 +3,19 @@
    se deduce de otras respuestas. */
 const nivQuestions = [
   {
-    key: 'ia', multi: true,
-    q: '\u00bfPara qu\u00e9 usas <em>IA</em> hoy?',
-    por: 'Puedes marcar varias.',
+    // Seleccion unica (19·12): antes era multiple y sumaba areas de cada caja
+    // marcada. Al quedarse con una sola respuesta los puntajes se subieron para
+    // que la nota siga en el mismo rango que antes.
+    key: 'ia',
+    q: '\u00bfCu\u00e1l es el <em>mejor uso</em> que le das a la IA en tu negocio?',
+    por: 'El que m\u00e1s arriba llegue. Si todav\u00eda no la usas, tambi\u00e9n sirve saberlo.',
     opts: [
-      { text: 'Para aprender e investigar',               score: 1, areas: { success: 6 } },
-      { text: 'Genero presentaciones y propuestas',       score: 2, areas: { oferta: 12, ventas: 10 } },
-      { text: 'Estoy editando y generando contenido',     score: 2, areas: { contenido: 18 } },
-      { text: 'Tengo sistemas para mi negocio/servicios', score: 3, areas: { entrega: 26, success: 16 } },
-      { text: 'Tengo agentes y automatizaciones',         score: 4, areas: { entrega: 34, success: 24, captura: 12 } }
+      { text: 'Todav\u00eda no la uso',                    score: 1, areas: { success: 2 } },
+      { text: 'Para aprender e investigar',               score: 1, areas: { success: 8 } },
+      { text: 'Genero presentaciones y propuestas',       score: 2, areas: { oferta: 16, ventas: 12 } },
+      { text: 'Edito y genero contenido',                 score: 2, areas: { contenido: 24 } },
+      { text: 'Tengo sistemas para mi negocio/servicios', score: 3, areas: { entrega: 32, success: 20, oferta: 8 } },
+      { text: 'Tengo agentes y automatizaciones',         score: 4, areas: { entrega: 42, success: 30, captura: 16 } }
     ]
   },
   {
@@ -19,10 +23,10 @@ const nivQuestions = [
     q: '\u00bfQu\u00e9 <em>situaci\u00f3n</em> te identifica?',
     por: 'Define desde d\u00f3nde partimos.',
     opts: [
-      { text: 'Empleado',                    score: 1, areas: { foundations: 8 } },
-      { text: 'Freelance',                   score: 2, areas: { foundations: 24 } },
-      { text: 'Emprendimiento con clientes', score: 3, areas: { foundations: 40, success: 10 } },
-      { text: 'Empresa formalizada',         score: 4, areas: { foundations: 52, success: 18 } }
+      { text: 'Empleado pero vendiendo lo m\u00edo', score: 1, areas: { foundations: 8 } },
+      { text: 'Freelance para otros',           score: 2, areas: { foundations: 24 } },
+      { text: 'Emprendimiento con clientes',    score: 3, areas: { foundations: 40, success: 10 } },
+      { text: 'Empresa formalizada',            score: 4, areas: { foundations: 52, success: 18 } }
     ]
   },
   {
@@ -54,7 +58,7 @@ const nivQuestions = [
     por: 'La constancia pesa m\u00e1s que la calidad del video suelto.',
     opts: [
       { text: 'No subo contenido',   score: 1, areas: { contenido: 5 } },
-      { text: '1 video a la semana', score: 2, areas: { contenido: 32 } },
+      { text: '1 video o post por semana', score: 2, areas: { contenido: 32 } },
       { text: '2 a 4 por semana',    score: 3, areas: { contenido: 56 } },
       { text: '4 a 8 por semana',    score: 4, areas: { contenido: 72 } }
     ]
@@ -68,7 +72,10 @@ const nivQuestions = [
       { text: 'Prospecci\u00f3n',      score: 2, areas: { captura: 30, ventas: 18 } },
       { text: 'Contenido viral',       score: 2, areas: { captura: 26, contenido: 12 } },
       { text: 'Contenido para vender', score: 3, areas: { captura: 52, contenido: 16, ventas: 14 } },
-      { text: 'Anuncios',              score: 4, areas: { captura: 72, ventas: 12 } }
+      { text: 'Anuncios',              score: 4, areas: { captura: 72, ventas: 12 } },
+      { text: 'Marketplaces o portales', score: 2, areas: { captura: 24, ventas: 10 } },
+      // Quien no sabe de donde llegan sus clientes tiene el cuello justo ahi.
+      { text: 'No lo s\u00e9',           score: 1, areas: { captura: 4 } }
     ]
   },
   {
