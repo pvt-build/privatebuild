@@ -5325,36 +5325,59 @@ const nivCalcTargets = {
 let nivStep = 0;
 let nivScores = [];
 
-// Paises donde vemos mayor oportunidad de consultoria. Espana faltaba y por eso
-// los leads espanoles caian con la bandera de Chile puesta: 695675971 son nueve
-// digitos, el mismo largo que un movil chileno, asi que pasaba la validacion y
-// llegaba al CRM como "+56 695675971", un numero que no existe en WhatsApp.
+// Los paises que de verdad entran al sitio, segun Vercel Analytics (30 dias):
+// CL 144 · US 88 · ES 50 · AR 48 · MX 25 · CO 15 · VE 8 · EC 7 · DE 6 · BR 5 · PE 5
+// · DO 4 · FR 4 · IE 4 · NL 4 · SE 4 · CA 3 · CR 3 · CU 2 · DK 2, y una cola de uno.
+// Espana es el tercero y no estaba en la lista: por eso sus leads llegaban con
+// bandera de Chile y el numero cortado. La cola larga cae en "Otro pais", que
+// acepta el numero completo con su codigo en vez de inventarle un formato.
 //   movil: como empieza un celular de ese pais. Solo donde la regla es clara.
 //   tz:    zonas horarias para adivinar la bandera de entrada (prefijo basta).
+//   grupo: donde va en el desplegable.
 const nivCountries = [
-  { code:'+56',  flag:'\u{1F1E8}\u{1F1F1}', label:'Chile',      grupos:[1,4,4], ej:'9 1234 5678',   min:9,  movil:/^9/,     tz:['America/Santiago','America/Punta_Arenas','Pacific/Easter'] },
-  { code:'+34',  flag:'\u{1F1EA}\u{1F1F8}', label:'Espa\u00f1a', grupos:[3,3,3], ej:'612 345 678',   min:9,  movil:/^[67]/,  tz:['Europe/Madrid','Atlantic/Canary','Africa/Ceuta'] },
-  { code:'+57',  flag:'\u{1F1E8}\u{1F1F4}', label:'Colombia',   grupos:[3,3,4], ej:'300 123 4567',  min:10, movil:/^3/,     tz:['America/Bogota'] },
-  { code:'+52',  flag:'\u{1F1F2}\u{1F1FD}', label:'M\u00e9xico', grupos:[2,4,4], ej:'55 1234 5678',  min:10, tz:['America/Mexico_City','America/Monterrey','America/Tijuana','America/Cancun','America/Merida','America/Chihuahua','America/Hermosillo','America/Mazatlan'] },
-  { code:'+54',  flag:'\u{1F1E6}\u{1F1F7}', label:'Argentina',  grupos:[2,4,4], ej:'11 1234 5678',  min:10, tz:['America/Argentina'] },
-  { code:'+51',  flag:'\u{1F1F5}\u{1F1EA}', label:'Per\u00fa',   grupos:[3,3,3], ej:'912 345 678',   min:9,  movil:/^9/,     tz:['America/Lima'] },
-  { code:'+593', flag:'\u{1F1EA}\u{1F1E8}', label:'Ecuador',    grupos:[2,3,4], ej:'99 123 4567',   min:9,  movil:/^9/,     tz:['America/Guayaquil'] },
-  { code:'+598', flag:'\u{1F1FA}\u{1F1FE}', label:'Uruguay',    grupos:[2,3,3], ej:'99 123 456',    min:8,  movil:/^9/,     tz:['America/Montevideo'] },
-  { code:'+591', flag:'\u{1F1E7}\u{1F1F4}', label:'Bolivia',    grupos:[8],     ej:'71234567',      min:8,  movil:/^[67]/,  tz:['America/La_Paz'] },
-  { code:'+595', flag:'\u{1F1F5}\u{1F1FE}', label:'Paraguay',   grupos:[3,3,3], ej:'981 123 456',   min:9,  movil:/^9/,     tz:['America/Asuncion'] },
-  { code:'+58',  flag:'\u{1F1FB}\u{1F1EA}', label:'Venezuela',  grupos:[3,3,4], ej:'412 123 4567',  min:10, movil:/^4/,     tz:['America/Caracas'] },
-  { code:'+506', flag:'\u{1F1E8}\u{1F1F7}', label:'Costa Rica', grupos:[4,4],   ej:'8312 3456',     min:8,  movil:/^[678]/, tz:['America/Costa_Rica'] },
-  { code:'+507', flag:'\u{1F1F5}\u{1F1E6}', label:'Panam\u00e1', grupos:[4,4],   ej:'6123 4567',     min:8,  movil:/^6/,     tz:['America/Panama'] },
-  { code:'+502', flag:'\u{1F1EC}\u{1F1F9}', label:'Guatemala',  grupos:[4,4],   ej:'5123 4567',     min:8,  movil:/^[3-5]/, tz:['America/Guatemala'] },
-  { code:'+55',  flag:'\u{1F1E7}\u{1F1F7}', label:'Brasil',     grupos:[2,5,4], ej:'11 91234 5678', min:10, tz:['America/Sao_Paulo','America/Bahia','America/Fortaleza','America/Recife','America/Manaus','America/Belem','America/Campo_Grande','America/Cuiaba','America/Porto_Velho'] },
-  { code:'+1',   flag:'\u{1F1FA}\u{1F1F8}', label:'EE.UU.',     grupos:[3,3,4], ej:'555 123 4567',  min:10, tz:['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Phoenix','America/Anchorage','Pacific/Honolulu','America/Detroit'] }
+  { code:'+56',  flag:'\u{1F1E8}\u{1F1F1}', label:'Chile',       grupo:'Frecuentes', grupos:[1,4,4], ej:'9 1234 5678',   min:9,  movil:/^9/,     tz:['America/Santiago','America/Punta_Arenas','Pacific/Easter'] },
+  { code:'+34',  flag:'\u{1F1EA}\u{1F1F8}', label:'Espa\u00f1a', grupo:'Frecuentes', grupos:[3,3,3], ej:'612 345 678',   min:9,  movil:/^[67]/,  tz:['Europe/Madrid','Atlantic/Canary','Africa/Ceuta'] },
+  { code:'+54',  flag:'\u{1F1E6}\u{1F1F7}', label:'Argentina',   grupo:'Frecuentes', grupos:[2,4,4], ej:'11 1234 5678',  min:10, tz:['America/Argentina'] },
+  { code:'+52',  flag:'\u{1F1F2}\u{1F1FD}', label:'M\u00e9xico', grupo:'Frecuentes', grupos:[2,4,4], ej:'55 1234 5678',  min:10, tz:['America/Mexico_City','America/Monterrey','America/Tijuana','America/Cancun','America/Merida','America/Chihuahua','America/Hermosillo','America/Mazatlan'] },
+  { code:'+57',  flag:'\u{1F1E8}\u{1F1F4}', label:'Colombia',    grupo:'Frecuentes', grupos:[3,3,4], ej:'300 123 4567',  min:10, movil:/^3/,     tz:['America/Bogota'] },
+  { code:'+1',   flag:'\u{1F1FA}\u{1F1F8}', label:'EE.UU. y Canad\u00e1', grupo:'Frecuentes', grupos:[3,3,4], ej:'555 123 4567', min:10, tz:['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Phoenix','America/Anchorage','Pacific/Honolulu','America/Detroit','America/Toronto','America/Vancouver','America/Edmonton','America/Winnipeg','America/Halifax','America/Santo_Domingo','America/Puerto_Rico'] },
+
+  { code:'+51',  flag:'\u{1F1F5}\u{1F1EA}', label:'Per\u00fa',   grupo:'Am\u00e9rica', grupos:[3,3,3], ej:'912 345 678',   min:9,  movil:/^9/,     tz:['America/Lima'] },
+  { code:'+58',  flag:'\u{1F1FB}\u{1F1EA}', label:'Venezuela',   grupo:'Am\u00e9rica', grupos:[3,3,4], ej:'412 123 4567',  min:10, movil:/^4/,     tz:['America/Caracas'] },
+  { code:'+593', flag:'\u{1F1EA}\u{1F1E8}', label:'Ecuador',     grupo:'Am\u00e9rica', grupos:[2,3,4], ej:'99 123 4567',   min:9,  movil:/^9/,     tz:['America/Guayaquil'] },
+  { code:'+598', flag:'\u{1F1FA}\u{1F1FE}', label:'Uruguay',     grupo:'Am\u00e9rica', grupos:[2,3,3], ej:'99 123 456',    min:8,  movil:/^9/,     tz:['America/Montevideo'] },
+  { code:'+591', flag:'\u{1F1E7}\u{1F1F4}', label:'Bolivia',     grupo:'Am\u00e9rica', grupos:[8],     ej:'71234567',      min:8,  movil:/^[67]/,  tz:['America/La_Paz'] },
+  { code:'+595', flag:'\u{1F1F5}\u{1F1FE}', label:'Paraguay',    grupo:'Am\u00e9rica', grupos:[3,3,3], ej:'981 123 456',   min:9,  movil:/^9/,     tz:['America/Asuncion'] },
+  { code:'+55',  flag:'\u{1F1E7}\u{1F1F7}', label:'Brasil',      grupo:'Am\u00e9rica', grupos:[2,5,4], ej:'11 91234 5678', min:10, tz:['America/Sao_Paulo','America/Bahia','America/Fortaleza','America/Recife','America/Manaus','America/Belem','America/Campo_Grande','America/Cuiaba','America/Porto_Velho'] },
+  { code:'+506', flag:'\u{1F1E8}\u{1F1F7}', label:'Costa Rica',  grupo:'Am\u00e9rica', grupos:[4,4],   ej:'8312 3456',     min:8,  movil:/^[678]/, tz:['America/Costa_Rica'] },
+  { code:'+507', flag:'\u{1F1F5}\u{1F1E6}', label:'Panam\u00e1', grupo:'Am\u00e9rica', grupos:[4,4],   ej:'6123 4567',     min:8,  movil:/^6/,     tz:['America/Panama'] },
+  { code:'+502', flag:'\u{1F1EC}\u{1F1F9}', label:'Guatemala',   grupo:'Am\u00e9rica', grupos:[4,4],   ej:'5123 4567',     min:8,  movil:/^[3-5]/, tz:['America/Guatemala'] },
+  { code:'+503', flag:'\u{1F1F8}\u{1F1FB}', label:'El Salvador', grupo:'Am\u00e9rica', grupos:[4,4],   ej:'7123 4567',     min:8,  movil:/^[67]/,  tz:['America/El_Salvador'] },
+  { code:'+53',  flag:'\u{1F1E8}\u{1F1FA}', label:'Cuba',        grupo:'Am\u00e9rica', grupos:[1,3,4], ej:'5 123 4567',    min:8,  movil:/^5/,     tz:['America/Havana'] },
+
+  { code:'+49',  flag:'\u{1F1E9}\u{1F1EA}', label:'Alemania',    grupo:'Europa', grupos:[4,8],   ej:'1512 3456789',  min:10, movil:/^1/,     tz:['Europe/Berlin','Europe/Busingen'] },
+  { code:'+33',  flag:'\u{1F1EB}\u{1F1F7}', label:'Francia',     grupo:'Europa', grupos:[1,2,2,2,2], ej:'6 12 34 56 78', min:9, movil:/^[67]/, tz:['Europe/Paris'] },
+  { code:'+39',  flag:'\u{1F1EE}\u{1F1F9}', label:'Italia',      grupo:'Europa', grupos:[3,3,4],  ej:'312 345 6789', min:9,  movil:/^3/,     tz:['Europe/Rome'] },
+  { code:'+351', flag:'\u{1F1F5}\u{1F1F9}', label:'Portugal',    grupo:'Europa', grupos:[3,3,3],  ej:'912 345 678',  min:9,  movil:/^9/,     tz:['Europe/Lisbon','Atlantic/Madeira','Atlantic/Azores'] },
+  { code:'+31',  flag:'\u{1F1F3}\u{1F1F1}', label:'Pa\u00edses Bajos', grupo:'Europa', grupos:[1,4,4], ej:'6 1234 5678', min:9, movil:/^6/, tz:['Europe/Amsterdam'] },
+  { code:'+353', flag:'\u{1F1EE}\u{1F1EA}', label:'Irlanda',     grupo:'Europa', grupos:[2,3,4],  ej:'85 123 4567',  min:9,  movil:/^8/,     tz:['Europe/Dublin'] },
+  { code:'+46',  flag:'\u{1F1F8}\u{1F1EA}', label:'Suecia',      grupo:'Europa', grupos:[2,3,4],  ej:'70 123 4567',  min:9,  movil:/^7/,     tz:['Europe/Stockholm'] },
+  { code:'+45',  flag:'\u{1F1E9}\u{1F1F0}', label:'Dinamarca',   grupo:'Europa', grupos:[2,2,2,2], ej:'20 12 34 56', min:8,  tz:['Europe/Copenhagen'] },
+
+  // La cola larga: 33 paises distintos en 30 dias. En vez de listarlos todos,
+  // esta opcion acepta el numero entero con su codigo y no le toca el formato.
+  { code:'+',    flag:'\u{1F310}', label:'Otro pa\u00eds', grupo:'Otro', grupos:[15],
+    ej:'c\u00f3digo + n\u00famero', min:8, libre:true, tz:[] }
 ];
 
 // Codigo ISO -> bandera, para el segundo intento: el idioma del navegador.
 const nivIsoPais = {
-  CL:'+56', ES:'+34', CO:'+57', MX:'+52', AR:'+54', PE:'+51', EC:'+593',
-  UY:'+598', BO:'+591', PY:'+595', VE:'+58', CR:'+506', PA:'+507',
-  GT:'+502', BR:'+55', US:'+1', CA:'+1'
+  CL:'+56', ES:'+34', AR:'+54', MX:'+52', CO:'+57', PE:'+51', VE:'+58',
+  EC:'+593', UY:'+598', BO:'+591', PY:'+595', BR:'+55', CR:'+506',
+  PA:'+507', GT:'+502', SV:'+503', CU:'+53',
+  US:'+1', CA:'+1', DO:'+1', PR:'+1',
+  DE:'+49', FR:'+33', IT:'+39', PT:'+351', NL:'+31', IE:'+353',
+  SE:'+46', DK:'+45'
 };
 
 // Con que bandera arranca el campo. Antes era Chile siempre y por eso el error
@@ -5385,7 +5408,7 @@ function pvtPaisPorEntorno() {
 // Si el numero no calza con la bandera puesta, dice de que pais parece ser.
 // No bloquea por si acaso: solo avisa, y submitNivLead pide una confirmacion.
 function pvtPaisQueParece(digitos, pais) {
-  if (!digitos || !pais) return null;
+  if (!digitos || !pais || pais.libre) return null;
   var tope = pais.grupos.reduce(function(a, b) { return a + b; }, 0);
   if (digitos.length !== tope) return null;
   if (!pais.movil || pais.movil.test(digitos)) return null;
@@ -5396,7 +5419,10 @@ function pvtPaisQueParece(digitos, pais) {
     var t = c.grupos.reduce(function(a, b) { return a + b; }, 0);
     if (t === digitos.length && c.movil.test(digitos)) otros.push(c);
   }
-  return otros.length === 1 ? otros[0] : pais;
+  // Con un solo candidato se puede nombrar el pais. Con varios (un numero de
+  // nueve digitos que empieza con 6 calza en Espana, Francia y Paises Bajos)
+  // igual hay que avisar, pero sin inventar cual es.
+  return otros.length === 1 ? otros[0] : { code: '?', label: null };
 }
 
 function paisActual() {
@@ -5427,6 +5453,7 @@ function fmtTel(digitos, grupos) {
 function pvtNormalizarTel(raw) {
   var d = (raw || '').replace(/\D/g, '');
   var actual = paisActual();
+  if (actual.libre) return { pais: actual, digitos: d.slice(0, 15) };
   var tope = actual.grupos.reduce(function(a, b) { return a + b; }, 0);
   // Si cabe en el pais elegido, no hay nada que adivinar.
   if (d.length <= tope) return { pais: actual, digitos: d };
@@ -5463,9 +5490,10 @@ function pvtPintarTel(raw) {
   var err = document.getElementById('nivErrWa');
   if (!err) return;
   var ojo = pvtPaisQueParece(r.digitos, r.pais);
-  if (ojo && ojo.code !== r.pais.code) {
-    err.textContent = 'Ese n\u00famero parece de ' + ojo.label +
-      '. Cambia la bandera si es as\u00ed.';
+  if (ojo) {
+    err.textContent = ojo.label
+      ? 'Ese n\u00famero parece de ' + ojo.label + '. Cambia la bandera si es as\u00ed.'
+      : 'Ese n\u00famero no parece de ' + r.pais.label + '. Revisa la bandera.';
   } else if (/parece de/.test(err.textContent)) {
     err.textContent = '';
   }
@@ -5485,9 +5513,17 @@ function capPais(enfocar) {
 function populateNivCountrySelect() {
   var sel = document.getElementById('nivLeadCountry');
   if (!sel || sel.options.length) return;
-  sel.innerHTML = nivCountries.map(function(c) {
-    return '<option value="' + c.code + '">' + c.flag + ' ' + c.code + '</option>';
-  }).join('');
+  var html = '', grupoAbierto = '';
+  nivCountries.forEach(function(c) {
+    if (c.grupo !== grupoAbierto) {
+      if (grupoAbierto) html += '</optgroup>';
+      html += '<optgroup label="' + c.grupo + '">';
+      grupoAbierto = c.grupo;
+    }
+    html += '<option value="' + c.code + '">' + c.flag + ' ' +
+            (c.libre ? c.label : c.code) + '</option>';
+  });
+  sel.innerHTML = html + '</optgroup>';
   sel.value = pvtPaisPorEntorno();
   capPais(false);
   var inp = document.getElementById('nivLeadPhone');
@@ -5772,23 +5808,27 @@ function submitNivLead(event) {
   var digitos = document.getElementById('nivLeadPhone').value.replace(/\D/g, '');
   var errWa = document.getElementById('nivErrWa');
   if (digitos.length < pais.min) {
-    if (errWa) errWa.textContent = 'Faltan d\u00edgitos para un n\u00famero de ' + pais.label;
+    if (errWa) errWa.textContent = pais.libre
+      ? 'Escribe tu n\u00famero completo, con el c\u00f3digo de tu pa\u00eds'
+      : 'Faltan d\u00edgitos para un n\u00famero de ' + pais.label;
     return;
   }
   // Un numero con la bandera equivocada llega al CRM y no existe en WhatsApp:
   // el lead se pierde sin dejar rastro. Aviso una vez; si insiste, lo dejo pasar.
   var ojo = pvtPaisQueParece(digitos, pais);
-  if (ojo && ojo.code !== pais.code && window._nivPaisAvisado !== digitos) {
+  if (ojo && window._nivPaisAvisado !== digitos) {
     window._nivPaisAvisado = digitos;
-    if (errWa) errWa.textContent = 'Ese n\u00famero parece de ' + ojo.label +
-      ', no de ' + pais.label + '. Cambia la bandera, o toca de nuevo para enviarlo as\u00ed.';
+    if (errWa) errWa.textContent = (ojo.label
+      ? 'Ese n\u00famero parece de ' + ojo.label + ', no de ' + pais.label + '.'
+      : 'Ese n\u00famero no parece de ' + pais.label + '.') +
+      ' Cambia la bandera, o toca de nuevo para enviarlo as\u00ed.';
     return;
   }
   if (!instagram) { capIr('cuenta'); return; }
   if (nombre.length < 2) { capIr('wa'); return; }
   if (errWa) errWa.textContent = '';
 
-  var phone = pais.code + ' ' + digitos;
+  var phone = pais.libre ? '+' + digitos : pais.code + ' ' + digitos;
   // Dos formas del mismo dato. La legible va al mensaje de WhatsApp, donde
   // "@pvtrickmind" se lee mejor que una URL larga. La completa va al CRM: ahí
   // el @ no sirve para nada, hay que poder hacerle clic y caer en el perfil.
