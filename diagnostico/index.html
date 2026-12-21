@@ -843,6 +843,14 @@ body.result-mode {
   cursor:pointer;
 }
 .niv-country-select option { background:#0d0f14; color:#fff; }
+.niv-pais-titulo { font-size:13px; font-weight:600; color:var(--text-secondary,rgba(255,255,255,.7)); margin:6px 0 8px; }
+.niv-pais-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+.niv-pais-btn { min-height:44px; padding:8px 6px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.14);
+  color:var(--text-primary); font-family:'Inter Tight',sans-serif; font-size:13px; font-weight:600; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.15; text-align:center; }
+.niv-pais-btn.activo { border-color:var(--gold); background:rgba(255,255,255,0.08); }
+.niv-phone-row.frecuente .niv-country-select { display:none; }
+.niv-phone-row.frecuente .niv-lead-input { flex:1 1 100%; width:100%; max-width:none; }
 .niv-country-select:focus {
   border-color:var(--gold);
 }
@@ -4189,7 +4197,14 @@ body.modo-app .splash-inner { min-height:0; }
   letter-spacing:.17em; color:var(--text-muted); }
 .pb-muestra-est { font-family:var(--f-display); font-size:15px; font-weight:600;
   letter-spacing:-.02em; margin:3px 0 2px !important; transition:color .5s ease; }
-.pb-muestra-sub { font-size:10.5px; line-height:1.35; color:var(--text-disabled); }
+.pb-rostros { display:flex; flex-direction:column; align-items:center; gap:8px; margin:18px 0 4px; }
+.pb-rostros-f { display:flex; justify-content:center; }
+.pb-rostros-f img { width:34px; height:34px; border-radius:50%; object-fit:cover; background:#fff;
+  border:2px solid #0B0C10; margin-left:-10px; }
+.pb-rostros-f img:first-child { margin-left:0; }
+.pb-rostros p { margin:0; font-size:14px; color:var(--text-secondary, #c9cbd1); }
+.pb-rostros b { color:#fff; font-weight:700; }
+.pb-muestra-sub { font-size:12.5px; line-height:1.35; color:#c9cbd1; min-height:2.7em; }
 .pb-muestra.mal   .pm-p { stroke:var(--red); }
 .pb-muestra.medio .pm-p { stroke:#E3A33C; }
 .pb-muestra.bien  .pm-p { stroke:var(--green); }
@@ -4200,7 +4215,7 @@ body.modo-app .splash-inner { min-height:0; }
   .pb-muestra { gap:11px; padding:11px 13px 11px 11px; }
   .pb-muestra-anillo { width:64px; height:64px; }
   .pb-muestra-n b { font-size:22px; }
-  .pb-muestra-sub { font-size:9.5px; }
+  .pb-muestra-sub { font-size:12px; }
 }
 
 /* ─── 29. LAS 4 LLAVES, EN CAJAS ─── un 01/02/03/04 en mono a 11px no es una
@@ -4483,8 +4498,7 @@ body.modo-app .splash-inner { min-height:0; }
             <div class="pb-muestra-t">
               <p class="pb-muestra-lab">TU NIVEL DE OPTIMIZACI&Oacute;N</p>
               <p class="pb-muestra-est" id="pbMuestraEst">&nbsp;</p>
-              <p class="pb-muestra-sub">Foundations &middot; Oferta &middot; Avatar &middot;
-                Contenido &middot; Captura &middot; Ventas &middot; Entrega &middot; Success</p>
+              <p class="pb-muestra-sub" id="pbMuestraSub">&nbsp;</p>
             </div>
           </div>
 
@@ -4492,6 +4506,10 @@ body.modo-app .splash-inner { min-height:0; }
             <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
             <div class="niv-sinfriccion">
               <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
+            </div>
+            <div class="pb-rostros" aria-label="M&aacute;s de 200 negocios auditados">
+              <div class="pb-rostros-f"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/kathe.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/egly-casabliss.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/amazingcare.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" width="34" height="34" decoding="async"></div>
+              <p><b>+200 negocios</b> auditados</p>
             </div>
             <p class="pb-proof">El diagn&oacute;stico que
               usaron mis clientes para hacer hasta un <b>&times;7</b> en sus negocios
@@ -4671,7 +4689,9 @@ body.modo-app .splash-inner { min-height:0; }
                  placeholder="Tu nombre" autocomplete="name" autocapitalize="words"
                  enterkeyhint="next">
           <div class="niv-cap-error" id="nivErrNombre"></div>
-          <div class="niv-phone-row">
+          <div class="niv-pais-titulo">&iquest;Desde qu&eacute; pa&iacute;s me escribes?</div>
+          <div class="niv-pais-grid" id="nivPaisGrid" role="group" aria-label="Tu pa&iacute;s"></div>
+          <div class="niv-phone-row frecuente" id="nivPhoneRow">
             <select class="niv-country-select" id="nivLeadCountry" onchange="capPais(true)"></select>
             <label for="nivLeadPhone" class="niv-oculto">Tu WhatsApp</label>
             <input class="niv-lead-input" id="nivLeadPhone" name="tel" type="tel"
@@ -4988,11 +5008,20 @@ function pvtMontarCalc() {
   var est  = document.getElementById('pbMuestraEst');
   if (!caja || !arco || !num || !est) return;
 
+  // Recorre las 8 áreas sin parar: cada una con su nivel, el resultado y la
+  // bajada que lo explica. Un setTimeout cada 3,4 s (no requestAnimationFrame)
+  // y se detiene con la pestaña oculta: el costo queda en lo mismo que antes.
   var EJEMPLOS = [
-    { n: 34, estado: 'mal',   txt: 'Te frena Contenido' },
-    { n: 61, estado: 'medio', txt: 'Te frena Captura' },
-    { n: 88, estado: 'bien',  txt: 'Te frena Success' }
+    { n: 34, estado: 'mal',   txt: 'Te frena Contenido',   sub: 'Publicas sin sistema y el algoritmo no te encuentra.' },
+    { n: 47, estado: 'medio', txt: 'Te frena Captura',     sub: 'Te ven, pero casi nadie te deja sus datos.' },
+    { n: 28, estado: 'mal',   txt: 'Te frena Avatar',      sub: 'Le hablas a todos y nadie siente que es para él.' },
+    { n: 61, estado: 'medio', txt: 'Te frena Ventas',      sub: 'Te escriben y se enfrían antes de la llamada.' },
+    { n: 42, estado: 'mal',   txt: 'Te frena Foundations', sub: 'Todo pasa por ti: no queda tiempo para crecer.' },
+    { n: 55, estado: 'medio', txt: 'Te frena Oferta',      sub: 'Cada cliente nuevo te cuesta más horas.' },
+    { n: 72, estado: 'bien',  txt: 'Te frena Entrega',     sub: 'Cumples, pero cada cliente depende de ti.' },
+    { n: 88, estado: 'bien',  txt: 'Te frena Success',     sub: 'Tu próximo salto: que tus clientes te recomienden.' }
   ];
+  var sub = document.getElementById('pbMuestraSub');
   var C = 326.73;
   var quieto = window.matchMedia &&
                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5001,6 +5030,7 @@ function pvtMontarCalc() {
     caja.classList.remove('mal', 'medio', 'bien');
     caja.classList.add(e.estado);
     est.textContent = e.txt;
+    if (sub) sub.textContent = e.sub;
     arco.style.strokeDashoffset = (C * (100 - e.n) / 100).toFixed(1);
     if (!animar) { num.textContent = e.n; return; }
     var desde = parseInt(num.textContent, 10) || 0;
@@ -5014,12 +5044,13 @@ function pvtMontarCalc() {
     }, 45);
   }
 
-  if (quieto) { mostrar(EJEMPLOS[2], false); return; }
+  if (quieto) { mostrar(EJEMPLOS[0], false); return; }
 
-  mostrar(EJEMPLOS[0], true);
-  setTimeout(function() { mostrar(EJEMPLOS[1], true); }, 3200);
-  setTimeout(function() { mostrar(EJEMPLOS[2], true); }, 6400);
-  // Y ahi se queda. Nada sigue corriendo despues del segundo 7.5.
+  var i = 0;
+  (function paso() {
+    if (!document.hidden) { mostrar(EJEMPLOS[i % EJEMPLOS.length], true); i++; }
+    setTimeout(paso, 3400);
+  })();
 })();
 
 // Los rubros, como rejilla quieta en el hero.
@@ -5267,7 +5298,16 @@ function nivPintarNota(areas, rojo) {
   var califica = (typeof pvtCalifica === 'function') && pvtCalifica();
   // La guia se entrega aca, en el resultado, no por correo ni despues: es el
   // momento en que el lead sabe que le falta y quiere saber con que lo arregla.
-  var guia = '<a class="niv-guia" href="' + PVT_GUIA_URL + '" target="_blank" ' +
+  // Dos guías junto al resultado: la del área que lo frena y la de sistemas.
+  var SLUG_GUIA = { foundations:'foundations', oferta:'offer', avatar:'avatar', contenido:'marketing',
+                    captura:'captura', ventas:'ventas', entrega:'entrega', success:'success' };
+  var guia = '<a class="niv-guia" href="https://www.privatebuild.io/sistemas/' + (SLUG_GUIA[bajas[0]] || 'foundations') +
+      '?src=diagnostico" target="_blank" rel="noopener" onclick="pvtTrack(\'guia_area_click\', { area: \'' + bajas[0] + '\' })">' +
+        '<span class="niv-guia-k">La gu\u00eda de tu cuello de botella</span>' +
+        '<span class="niv-guia-t">C\u00f3mo se ordena <b>' + area + '</b>, paso a paso.</span>' +
+        '<span class="niv-guia-f">Abrir la gu\u00eda de ' + area + ' \u2192</span>' +
+      '</a>' +
+      '<a class="niv-guia" href="' + PVT_GUIA_URL + '" target="_blank" ' +
       'rel="noopener" onclick="pvtTrack(\'guia_click\', { area: \'' + bajas[0] + '\' })">' +
         '<span class="niv-guia-k">Tu gu\u00eda de sistemas</span>' +
         '<span class="niv-guia-t">Qu\u00e9 sistemas te sirven para arreglar ' +
@@ -5482,7 +5522,7 @@ function pvtNormalizarTel(raw) {
 function pvtPintarTel(raw) {
   var r = pvtNormalizarTel(raw);
   var sel = document.getElementById('nivLeadCountry');
-  if (sel && sel.value !== r.pais.code) sel.value = r.pais.code;
+  if (sel && sel.value !== r.pais.code) { sel.value = r.pais.code; pvtMarcarPais(r.pais); }
   var inp = document.getElementById('nivLeadPhone');
   if (!inp) return;
   inp.placeholder = r.pais.ej;
@@ -5502,6 +5542,7 @@ function pvtPintarTel(raw) {
 // Al tocar la bandera cambia el ejemplo y se reformatea lo ya escrito.
 function capPais(enfocar) {
   var pais = paisActual();
+  pvtMarcarPais(pais);
   var inp = document.getElementById('nivLeadPhone');
   if (!inp) return;
   inp.placeholder = pais.ej;
@@ -5510,7 +5551,52 @@ function capPais(enfocar) {
   if (enfocar) inp.focus();
 }
 
+// Botones grandes para los paises que mas entran. El <select> sigue siendo la
+// fuente de verdad: los botones solo le fijan el valor.
+function pvtMarcarPais(pais) {
+  var grid = document.getElementById('nivPaisGrid');
+  var row = document.getElementById('nivPhoneRow');
+  if (!grid) return;
+  var frecuente = pais.grupo === 'Frecuentes';
+  var btns = grid.querySelectorAll('.niv-pais-btn');
+  for (var i = 0; i < btns.length; i++) {
+    var b = btns[i], on = frecuente ? b.getAttribute('data-code') === pais.code : b.getAttribute('data-code') === 'otro';
+    b.classList.toggle('activo', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (row) row.classList.toggle('frecuente', frecuente);
+}
+
+function pvtElegirPais(code) {
+  var sel = document.getElementById('nivLeadCountry');
+  if (!sel) return;
+  if (code === 'otro') {
+    var row = document.getElementById('nivPhoneRow');
+    if (paisActual().grupo === 'Frecuentes') sel.value = '+';
+    capPais(false);
+    if (row) row.classList.remove('frecuente');
+    sel.focus();
+    return;
+  }
+  sel.value = code;
+  capPais(true);
+}
+
+function pintarPaisGrid() {
+  var grid = document.getElementById('nivPaisGrid');
+  if (!grid || grid.children.length) return;
+  var html = '';
+  nivCountries.forEach(function(c) {
+    if (c.grupo !== 'Frecuentes') return;
+    html += '<button type="button" class="niv-pais-btn" data-code="' + c.code +
+            '" onclick="pvtElegirPais(\'' + c.code + '\')">' + c.flag + ' ' + c.label + '</button>';
+  });
+  html += '<button type="button" class="niv-pais-btn" data-code="otro" onclick="pvtElegirPais(\'otro\')">Otro pa\u00eds \u{1F310}</button>';
+  grid.innerHTML = html;
+}
+
 function populateNivCountrySelect() {
+  pintarPaisGrid();
   var sel = document.getElementById('nivLeadCountry');
   if (!sel || sel.options.length) return;
   var html = '', grupoAbierto = '';
@@ -5552,8 +5638,22 @@ function pvtInicio() {
   try { if (typeof fbq === 'function') fbq('trackCustom', 'DiagnosticoInicio'); } catch (e) {}
 }
 
-function startNivelador() {
+// Avance guardado: si el navegador recarga la página (volver de WhatsApp o de
+// Instagram, o recargar en /preguntas), el diagnóstico sigue donde iba.
+function pvtGuardarDx() {
+  try { localStorage.setItem('pvt_dx', JSON.stringify({ t: Date.now(), s: nivStep, sc: nivScores, a: nivAnswers, p: nivAreaPicks })); } catch (e) {}
+}
+function pvtLeerDx() {
+  try {
+    var d = JSON.parse(localStorage.getItem('pvt_dx') || 'null');
+    if (d && d.s > 0 && Date.now() - d.t < 6 * 3600e3 && d.a && d.a.length === d.s) return d;
+  } catch (e) {}
+  return null;
+}
+
+function startNivelador(previo) {
   nivStep = 0; nivScores = []; nivAnswers = []; nivAreaPicks = []; nivMultiSel = [];
+  if (previo && previo.s) { nivStep = previo.s; nivScores = previo.sc; nivAnswers = previo.a; nivAreaPicks = previo.p; }
   document.getElementById('nivIntro').style.display = 'none';
   document.querySelector('.splash-title-wrap').style.display = 'none';
   document.getElementById('nivQuiz').classList.add('active');
@@ -5570,12 +5670,13 @@ function startNivelador() {
     if (inner) inner.scrollTop = 0;
   });
   history.replaceState({ pvt: 'preguntas' }, '', '/diagnostico/preguntas');
+  try { if (window.clarity) clarity('upgrade', 'ciclo_diagnostico'); } catch (e) {}
   pvtTrack('pagina_preguntas');
   document.getElementById('nivBack').style.display = 'none';
   populateNivCountrySelect();
-  pvtTrack('quiz_start');
-  pvtInicio();
-  renderNivQuestion();
+  if (previo && previo.s) { pvtTrack('quiz_retoma', { pregunta: nivStep + 1 }); }
+  else { pvtTrack('quiz_start'); pvtInicio(); }
+  if (nivStep >= nivQuestions.length) showNivResult(); else renderNivQuestion();
 }
 
 function renderNivQuestion() {
@@ -5646,6 +5747,7 @@ function nivAnswerMulti() {
   nivAreaPicks.push(areas);
   pvtTrack('quiz_answer', { pregunta: nivStep + 1, valor: maxScore, marcadas: elegidas.length });
   nivStep++;
+  pvtGuardarDx();
   if (nivStep < nivQuestions.length) renderNivQuestion(); else showNivResult();
 }
 
@@ -5674,6 +5776,7 @@ function nivAnswer(score, optIdx) {
   nivAreaPicks.push(o.areas || {});
   pvtTrack('quiz_answer', { pregunta: nivStep + 1, valor: score });
   nivStep++;
+  pvtGuardarDx();
   if (nivStep < nivQuestions.length) {
     renderNivQuestion();
   } else {
@@ -5813,15 +5916,13 @@ function submitNivLead(event) {
       : 'Faltan d\u00edgitos para un n\u00famero de ' + pais.label;
     return;
   }
-  // Un numero con la bandera equivocada llega al CRM y no existe en WhatsApp:
-  // el lead se pierde sin dejar rastro. Aviso una vez; si insiste, lo dejo pasar.
+  // Un numero que no es celular de ese pais (ej. un fijo de Santiago, +56 2...)
+  // llega al CRM y no tiene WhatsApp: el lead se pierde. Se bloquea siempre.
   var ojo = pvtPaisQueParece(digitos, pais);
-  if (ojo && window._nivPaisAvisado !== digitos) {
-    window._nivPaisAvisado = digitos;
-    if (errWa) errWa.textContent = (ojo.label
-      ? 'Ese n\u00famero parece de ' + ojo.label + ', no de ' + pais.label + '.'
-      : 'Ese n\u00famero no parece de ' + pais.label + '.') +
-      ' Cambia la bandera, o toca de nuevo para enviarlo as\u00ed.';
+  if (ojo) {
+    if (errWa) errWa.textContent = ojo.label
+      ? 'Ese n\u00famero parece de ' + ojo.label + '. Cambia tu pa\u00eds arriba.'
+      : 'Los celulares de ' + pais.label + ' empiezan con ' + pais.ej.charAt(0) + '. Revisa tu n\u00famero.';
     return;
   }
   if (!instagram) { capIr('cuenta'); return; }
@@ -5882,10 +5983,13 @@ function submitNivLead(event) {
     // y el canal viajan adelante en ese mismo texto; se quita cuando el
     // escenario mapee cuello_de_botella, califica y briefing a sus columnas.
     respuestas: 'CUELLO: ' + pvtCuello(_ar) + ' \u00b7 CALIFICA: ' + (pvtCalifica() ? 'Si' : 'No') +
-                ' \u00b7 CANAL: ' + pvtCanal() + ' || ' + nivAnswers.join(' | ')
+                ' \u00b7 CANAL: ' + pvtCanal() + ' || ' +
+                // Cada respuesta con su pregunta: solo la respuesta no se entiende en el CRM.
+                pvtRespuestasDetalle().split('\n').map(function(l, i) { return 'P' + (i + 1) + ' ' + l; }).join(' | ')
   });
 
   pvtTrack('lead_submit', { ruta: pvtRuta(), pais: pais.label });
+  try { localStorage.removeItem('pvt_dx'); } catch (e) {}
 
   // Ya capturamos el lead — ahora sí mostramos el análisis y la etapa
   document.getElementById('nivCapture').classList.remove('active');
@@ -6303,6 +6407,16 @@ function pvtTrack(evento, props) {
   // se perderia. GA4 y Clarity ya estan cargados: ahi va el mismo evento.
   try { if (window.gtag) gtag('event', evento, payload); } catch (e) {}
   try { if (window.clarity) clarity('event', evento); } catch (e) {}
+  // Tags para filtrar en Clarity hasta donde llego cada visita.
+  try {
+    if (window.clarity) {
+      var pasos = { diagnostico_view:'1_portada', quiz_start:'2_preguntas', captura_paso:'3_datos',
+                    lead_submit:'4_lead', pagina_resultado:'5_resultado', result_view:'5_resultado' };
+      if (pasos[evento]) clarity('set', 'paso', pasos[evento]);
+      if (evento === 'lead_submit') clarity('set', 'ciclo', 'completo');
+      if (evento === 'quiz_answer' && props && props.pregunta) clarity('set', 'pregunta_max', String(props.pregunta));
+    }
+  } catch (e) {}
   // Una pregunta contestada es un paso del embudo. Con nombre propio sale en
   // GA4 y en los filtros de Clarity sin tener que registrar dimensiones.
   try {
@@ -6460,6 +6574,7 @@ function dismissNivLevelup() {
   document.body.classList.remove('modo-app');
   document.getElementById('nivResult').classList.add('active');
   try { history.pushState({ pvt: 'resultado' }, '', '/diagnostico/resultado'); } catch (e) {}
+  try { if (window.clarity) clarity('upgrade', 'ciclo_diagnostico'); } catch (e) {}
   pvtTrack('pagina_resultado', { nota: window._nivNota || null });
 
   var areas = nivCalcAreas();
@@ -7012,8 +7127,16 @@ function nivGoBack() {
   nivScores.pop();
   nivAnswers.pop();
   nivAreaPicks.pop();
+  pvtGuardarDx();
   renderNivQuestion();
 }
+
+// Retoma el diagnóstico a medias al cargar (antes se veía la portada de nuevo
+// y el lead sentía que «se reinició todo»).
+(function() {
+  var d = pvtLeerDx();
+  if (d) startNivelador(d);
+})();
 
 // ─── FLOATING PARTICLES ────────────────────
 (function() {
