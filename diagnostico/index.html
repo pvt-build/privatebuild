@@ -61,7 +61,7 @@ if (window.PVT_INTERNO) {
 fbq('init','4548083048790961');
 fbq('track','PageView');
 /* UTM: se guardan al llegar (primer toque de la sesion) para mandarlos con Lead */
-(function(){try{var q=new URLSearchParams(location.search),u={},h=false;['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v){u[k]=v;h=true}});if(h)sessionStorage.setItem('pvt_utm',JSON.stringify(u));}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),u={},h=false;['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v){u[k]=v;h=true}});if(h)sessionStorage.setItem('pvt_utm',JSON.stringify(u));}catch(e){}})();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4548083048790961&ev=PageView&noscript=1"></noscript>
 <!-- /Meta Pixel -->
@@ -5990,6 +5990,9 @@ function submitNivLead(event) {
     quiz_scores: nivScores,
     ruta: pvtRuta(),
     canal: pvtCanal(),
+    // La URL se pierde al pasar a /preguntas: los utm se leen de la sesión.
+    utm_source: pvtUtm('utm_source'), utm_campaign: pvtUtm('utm_campaign'), utm_content: pvtUtm('utm_content'),
+    pieza_origen: ['utm_source', 'utm_campaign', 'utm_content'].map(pvtUtm).filter(Boolean).join(' / '),
     foundations: _ar.foundations, oferta: _ar.oferta, avatar: _ar.avatar,
     contenido: _ar.contenido, captura: _ar.captura, ventas: _ar.ventas,
     entrega: _ar.entrega, success: _ar.success,
@@ -6523,6 +6526,10 @@ function pvtUrl(key, waMsg) {
   var u = PVT_RUTAS[key];
   if (!u || u.indexOf('PEGAR-') !== -1) return buildWaUrl(waMsg);
   return u;
+}
+
+function pvtUtm(k) {
+  try { return JSON.parse(sessionStorage.getItem('pvt_utm') || '{}')[k] || ''; } catch (e) { return ''; }
 }
 
 // De dónde llegó: ?from=ig / ?from=yt / ?from=private
