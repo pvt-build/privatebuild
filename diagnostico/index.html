@@ -6152,6 +6152,13 @@ function pvtMetaLead() {
 function proceedToLevelUp() {
   pvtMetaLead();
   pvtTrack('result_view', { ruta: pvtRuta() });
+  // Bajo el corte no hay diagnostico (22·12·2026): ya quedo capturado (Make con
+  // keepalive + Lead de Meta con banda mision0) y pasa directo a Mision 0.
+  if (!pvtCalifica()) {
+    pvtTrack('redirect_mision0', {});
+    setTimeout(function() { window.location.href = PVT_RUTAS.mision0; }, 700);
+    return;
+  }
   var overlay = document.getElementById('nivLevelup');
   var rankEl = document.getElementById('nivLevelupRank');
   var rangeEl = document.getElementById('nivLevelupRange');
