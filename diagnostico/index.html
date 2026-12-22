@@ -4854,6 +4854,15 @@ const nivNichos = ['Ecommerce','App / SaaS','Agencia','Brokers','Coaching','Cons
 // Se monta sola cuando el bloque entra en pantalla: medio mega de iframe no
 // se le cobra a todos los que nunca bajan hasta aca. Va con el iframe directo
 // y no con el script del proveedor, que es una dependencia mas que cae.
+// Lo que pasa dentro de Calendly: abre horarios, elige hora, agenda.
+window.addEventListener('message', function(e) {
+  if (!/(^|\.)calendly\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+  var ev = e.data && e.data.event;
+  var map = { 'calendly.event_type_viewed': 'agenda_horarios',
+              'calendly.date_and_time_selected': 'agenda_hora',
+              'calendly.event_scheduled': 'agenda_agendo' };
+  if (map[ev]) pvtTrack(map[ev]);
+});
 function pvtMontarAgenda() {
   var bloque = document.querySelector('.pb-agenda');
   if (!bloque || bloque._montada) return;
@@ -4865,7 +4874,9 @@ function pvtMontarAgenda() {
     var caja = bloque.querySelector('.pb-agenda-box');
     if (!caja) return;
     var f = document.createElement('iframe');
-    f.src = url;
+    // Sin embed_domain Calendly no avisa a la pagina lo que pasa adentro.
+    f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname);
+    pvtTrack('agenda_vista');
     f.title = 'Agenda tu llamada';
     f.loading = 'lazy';
     f.setAttribute('frameborder', '0');
@@ -6446,7 +6457,8 @@ function pvtTrack(evento, props) {
   try {
     if (window.clarity) {
       var pasos = { diagnostico_view:'1_portada', quiz_start:'2_preguntas', captura_paso:'3_datos',
-                    lead_submit:'4_lead', pagina_resultado:'5_resultado', result_view:'5_resultado' };
+                    lead_submit:'4_lead', pagina_resultado:'5_resultado', result_view:'5_resultado',
+                    agenda_vista:'6_ve_agenda', agenda_hora:'7_elige_hora', agenda_agendo:'8_agendo' };
       if (pasos[evento]) clarity('set', 'paso', pasos[evento]);
       if (evento === 'lead_submit') clarity('set', 'ciclo', 'completo');
       if (evento === 'quiz_answer' && props && props.pregunta) clarity('set', 'pregunta_max', String(props.pregunta));
