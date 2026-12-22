@@ -4445,6 +4445,19 @@ body.modo-app .splash-inner { min-height:0; }
 .nr-n .nr-ico { color:#0b0c10 !important; }
 .nr-n.mal .nr-c { stroke:var(--red) !important; } .nr-n.medio .nr-c { stroke:#E3A33C !important; }
 .nr-n.bien .nr-c { stroke:var(--green) !important; }
+.pb-wins-blq{padding-top:8px;padding-bottom:8px}
+.pb-wins-t{text-align:center;font-size:14px;color:var(--text-muted,#9aa3b5);margin:0 0 12px;font-weight:600}
+.pb-wins{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pb-wins-track{display:flex;gap:14px;width:max-content;animation:pbWins 40s linear infinite}
+.pb-win{display:flex;flex-direction:column;gap:6px;width:230px;flex:none}.pb-win .wa-m{max-width:100%}
+.pb-win em{font-style:normal;font-size:13px;color:var(--text-muted,#9aa3b5)}
+@keyframes pbWins{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.pb-wins-track{animation:none}.pb-wins{overflow-x:auto}}
+.pb-faq{text-align:left;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.pb-faq-i{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03)}
+.pb-faq-i summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.pb-faq-i summary::after{content:'+';color:#E5322D;font-size:20px;line-height:1}.pb-faq-i[open] summary::after{content:'–'}
+.pb-faq-i summary::-webkit-details-marker{display:none}.pb-faq-i p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--text-secondary,#c9cbd1)}
 </style>
 </head>
 <body class="splash-active">
@@ -4479,8 +4492,8 @@ body.modo-app .splash-inner { min-height:0; }
       </div>
           <span class="pb-chip"><svg class="pb-chip-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.7 5 2.8 7.9 8 9.6-5.2 1.7-7.3 4.6-8 9.6-.7-5-2.8-7.9-8-9.6C8.2 10.9 10.3 8 11 3z"/><path d="M19.5 1.5c.3 1.7.9 2.6 2.6 3.2-1.7.6-2.3 1.5-2.6 3.2-.3-1.7-.9-2.6-2.6-3.2 1.7-.6 2.3-1.5 2.6-3.2z"/></svg>DIAGN&Oacute;STICO GRATIS</span>
 
-          <h1 class="niv-h1 niv-home-reveal niv-home-d2">Identifica en menos
-            de 1 minuto qu&eacute; frena tu negocio
+          <h1 class="niv-h1 niv-home-reveal niv-home-d2">Identifica en
+            1 minuto qu&eacute; frena tu negocio
             <em class="niv-h1-em">para apalancarte con IA.</em></h1>
 
           <p class="niv-h1-sub niv-home-reveal niv-home-d2">9 preguntas en 1 minuto. Las 8 &aacute;reas
@@ -4505,7 +4518,7 @@ body.modo-app .splash-inner { min-height:0; }
           <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
             <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
             <div class="niv-sinfriccion">
-              <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto</span>
+              <span>&#x25CF; Sin costo</span><span>&#x25CF; Sin tarjetas</span><span>&#x25CF; 1 minuto, la mayor&iacute;a termina en 2</span>
             </div>
             <div class="pb-rostros" aria-label="M&aacute;s de 200 negocios auditados">
               <div class="pb-rostros-f"><img src="/diagnostico/img/casos/marjorie-emma-clara.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/kathe.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/ai-visual-creators.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/vicente-pickering.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/sandra-ovistra.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/laura-stm.jpg" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/pablo-buena-mesa.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/egly-casabliss.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/nacho-fenix.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/amazingcare.png" alt="" width="34" height="34" decoding="async"><img src="/diagnostico/img/casos/juan-pablo-nad.png" alt="" width="34" height="34" decoding="async"></div>
@@ -4520,6 +4533,12 @@ body.modo-app .splash-inner { min-height:0; }
 
         <!-- La cinta de herramientas cierra el hero, igual que en Mision 0. -->
         <div class="pb-cinta" id="pbCinta" aria-label="Herramientas"></div>
+      </section>
+
+      <!-- ══ WINS ══ lo que escriben los clientes, en sus palabras -->
+      <section class="pb-blq pb-wins-blq" aria-label="Mensajes de clientes">
+        <p class="pb-wins-t">Lo que me escriben mis clientes</p>
+        <div class="pb-wins"><div class="pb-wins-track"><div class="pb-win"><div class="wa-m"><span>2 clientes cerrados en 1 dia</span><small>✓✓</small></div><em>Cris y Benja · AI Visual Creators</em></div><div class="pb-win"><div class="wa-m"><span>Ya cerramos 25 clientes en PainCave Program!</span><small>✓✓</small></div><em>Vicente · Hyrox</em></div><div class="pb-win"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><em>Nacho · Fénix</em></div><div class="pb-win"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><em>Kathe · GMDS Yachts</em></div><div class="pb-win"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩</span><small>✓✓</small></div><em>Pablo · Buena Mesa</em></div><div class="pb-win"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><em>Laura · STM</em></div><div class="pb-win"><div class="wa-m"><span>2 clientes cerrados en 1 dia</span><small>✓✓</small></div><em>Cris y Benja · AI Visual Creators</em></div><div class="pb-win"><div class="wa-m"><span>Ya cerramos 25 clientes en PainCave Program!</span><small>✓✓</small></div><em>Vicente · Hyrox</em></div><div class="pb-win"><div class="wa-m"><span>Cerré mi primera DEMO hermano</span><small>✓✓</small></div><em>Nacho · Fénix</em></div><div class="pb-win"><div class="wa-m"><span>Tengo 3 meetings esta semana</span><small>✓✓</small></div><em>Kathe · GMDS Yachts</em></div><div class="pb-win"><div class="wa-m"><span>Saleeee reu con Decisor para proxima semana 🤩</span><small>✓✓</small></div><em>Pablo · Buena Mesa</em></div><div class="pb-win"><div class="wa-m"><span>Mañana tenemos una reunión con el que manda en el grupo comercial</span><small>✓✓</small></div><em>Laura · STM</em></div></div></div>
       </section>
 
       <!-- ══ EL ESPEJO ══ el corte claro: el dolor dicho con sus palabras -->
@@ -4632,6 +4651,12 @@ body.modo-app .splash-inner { min-height:0; }
         </div>
       </section>
 
+      <!-- ══ PREGUNTAS ══ -->
+      <section class="pb-blq">
+        <p class="niv-tit niv-home-reveal niv-home-d2">Preguntas <em>frecuentes.</em></p>
+        <div class="pb-faq"><details class="pb-faq-i"><summary>¿Es una venta disfrazada?</summary><p>No. Ves tu resultado apenas terminas. Si tu negocio está listo para dar el salto, te ofrezco revisarlo conmigo en una llamada; si no, te dejo la guía de tu área y la comunidad, gratis.</p></details><details class="pb-faq-i"><summary>¿Cuánto me toma?</summary><p>1 minuto. La mayoría lo termina en 2. Son 9 preguntas de una sola opción.</p></details><details class="pb-faq-i"><summary>¿Qué recibo al terminar?</summary><p>Las 8 áreas de tu negocio puntuadas, tu nivel de optimización, tu cuello de botella y qué mover primero.</p></details><details class="pb-faq-i"><summary>¿Necesito saber de IA?</summary><p>No. El diagnóstico mira tu negocio, no tus herramientas. La IA entra después, donde más te rinde.</p></details><details class="pb-faq-i"><summary>¿Qué hacen con mis datos?</summary><p>Los uso solo para enviarte tu resultado y escribirte por WhatsApp. No los comparto con nadie.</p></details></div>
+      </section>
+
       <!-- ══ CIERRE ══ -->
       <section class="pb-blq pb-cierre-blq">
         <p class="niv-tit niv-home-reveal niv-home-d2">Identifica d&oacute;nde est&aacute;s
@@ -4639,7 +4664,7 @@ body.modo-app .splash-inner { min-height:0; }
           <em>apalanc&aacute;ndote de IA.</em></p>
         <div class="niv-home-reveal niv-home-d3 niv-hero-cta">
           <button class="niv-start-btn" onclick="startNivelador()">COMENZAR DIAGN&Oacute;STICO</button>
-          <p class="niv-microcopy">9 preguntas &middot; 1 minuto &middot; resultado inmediato</p>
+          <p class="niv-microcopy">9 preguntas &middot; 1 minuto &middot; resultado inmediato &middot; sin costo</p>
         </div>
       </section>
     </div>
