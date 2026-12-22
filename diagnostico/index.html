@@ -6155,8 +6155,17 @@ function proceedToLevelUp() {
   // Bajo el corte no hay diagnostico (22·12·2026): ya quedo capturado (Make con
   // keepalive + Lead de Meta con banda mision0) y pasa directo a Mision 0.
   if (!pvtCalifica()) {
-    pvtTrack('redirect_mision0', {});
-    setTimeout(function() { window.location.href = PVT_RUTAS.mision0; }, 700);
+    pvtTrack('pantalla_mision0', {});
+    var cap = document.getElementById('nivCapture');
+    cap.innerHTML =
+      '<p class="niv-tit" style="text-align:center">Tu negocio est\u00e1 en una <em>etapa temprana.</em></p>' +
+      '<div class="niv-porque">En este punto, un diagn\u00f3stico por \u00e1reas no es lo que te mueve. ' +
+      'Lo que te mueve es vender con un sistema. Por eso los founders en tu etapa parten por ' +
+      'Misi\u00f3n 0: un desaf\u00edo con una meta concreta y los pasos para llegar a ella.</div>' +
+      '<div class="niv-ctas"><a class="niv-cta niv-cta-call" href="' + PVT_RUTAS.mision0 + '" ' +
+      'onclick="pvtTrack(\'cta_mision0\')">Ver Misi\u00f3n 0</a></div>';
+    cap.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   var overlay = document.getElementById('nivLevelup');
