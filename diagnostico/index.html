@@ -4868,10 +4868,11 @@ function pvtMontarAgenda() {
 // util (seria 0), asi que arranca en 1.000.
 function pvtBaseIngreso() {
   var s = nivScoreDe('ingreso');
-  if (s >= 4) return 10000;
-  if (s === 3) return 3000;
-  if (s === 2) return 1500;
-  return 1000;
+  if (s >= 5) return 10000;
+  if (s === 4) return 5000;
+  if (s === 3) return 2000;
+  if (s === 2) return 1000;
+  return 500;
 }
 
 // El que esta abajo tiene mas techo que el que ya esta ordenado: el salto es
@@ -5916,6 +5917,11 @@ function submitNivLead(event) {
       : 'Faltan d\u00edgitos para un n\u00famero de ' + pais.label;
     return;
   }
+  // Numeros de relleno (99999999, 12345678) llegaban al CRM y no existen.
+  if (/(\d)\1{5,}/.test(digitos) || /(?:0123456|1234567|2345678|3456789|9876543|8765432)/.test(digitos)) {
+    if (errWa) errWa.textContent = 'Ese n\u00famero no parece real. Te enviamos el diagn\u00f3stico por WhatsApp: rev\u00edsalo.';
+    return;
+  }
   // Un numero que no es celular de ese pais (ej. un fijo de Santiago, +56 2...)
   // llega al CRM y no tiene WhatsApp: el lead se pierde. Se bloquea siempre.
   var ojo = pvtPaisQueParece(digitos, pais);
@@ -5967,7 +5973,8 @@ function submitNivLead(event) {
     cuello_de_botella: pvtCuello(_ar),
     areas_en_rojo_n: nivEnRojo(_ar).length,
     califica: pvtCalifica() ? 'Si' : 'No',
-    accion: pvtCalifica() ? 'Agendar llamada' : 'Tienda',
+    accion: pvtCalifica() ? 'Agendar llamada' : 'Comunidad',
+    edad: pvtRespuestaDe('edad'),
     situacion: pvtRespuestaDe('situacion'),
     ingreso: pvtRespuestaDe('ingreso'),
     clientes: pvtRespuestaDe('clientes'),
@@ -6080,7 +6087,7 @@ function carrMover(d) {
 // ─── META PIXEL · Lead + DiagnosticoCompletado ─────
 // Se dispara una sola vez por envio, en la primera pantalla posterior al
 // submit del lead (la de resultado). banda_ingreso sale de la pregunta de
-// ingresos ya respondida: bajo 1.500 (primera banda) = mision0; el resto = programa.
+// ingresos ya respondida: bajo el corte ($2.000) = mision0; el resto = programa.
 function pvtMetaLead() {
   if (window._pvtMetaLeadSent) return;
   window._pvtMetaLeadSent = true;
@@ -6090,7 +6097,7 @@ function pvtMetaLead() {
     if (typeof fbq !== 'function') return;
     var utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('pvt_utm') || '{}'); } catch (e) {}
-    var banda = nivScoreDe('ingreso') <= 1 ? 'mision0' : 'programa';
+    var banda = pvtCalifica() ? 'programa' : 'mision0';
     var p = { content_name: 'diagnostico', banda_ingreso: banda };
     for (var k in utm) p[k] = utm[k];
     fbq('track', 'Lead', p);
@@ -6365,20 +6372,20 @@ function pvtCuello(areas) {
   return k ? nivAreasDef[k].nombre : '';
 }
 
-// Califica para llamada de venta desde $1.500/mes: bajo eso no hay caja para
-// el programa y la llamada quema al lead y el tiempo.
-// El corte que separa llamada de tienda, en la escala de la pregunta de
-// ingreso: 2 = desde $1.500 USD/mes · 3 = desde $3.000 USD/mes.
-let PVT_CORTE = 2;
+// Califica para llamada de venta desde $2.000/mes (22·12·2026): bajo eso no
+// hay caja para el programa y la llamada quema al lead y el tiempo. El resto
+// va a la comunidad, sin calendario.
+let PVT_CORTE = 3; // banda $2,000+ (bandas: 1 <1k · 2 1-2k · 3 2-5k · 4 5-10k · 5 +10k)
 function pvtCalifica() {
-  return nivScoreDe('ingreso') >= PVT_CORTE;
+  // Avatar menor de 45: el de 45 o mas no va a llamada aunque facture.
+  return nivScoreDe('ingreso') >= PVT_CORTE && nivScoreDe('edad') < 4;
 }
 function pvtRuta() {
-  // 1 = $0–1.5k · 2 = $1.5–3k · 3 = $3–10k · 4 = +$10k
-  // Bajo $1.500 no hay caja para el programa: ofrecerlo quema el lead.
+  // 1 = $0–1k · 2 = $1–2k · 3 = $2–5k · 4 = $5–10k · 5 = +$10k
+  // Bajo $2.000 no hay caja para el programa: ofrecerlo quema el lead.
   var ingreso = nivScoreDe('ingreso');
   if (!pvtCalifica()) return 'tienda';
-  if (ingreso >= 4) return 'equity';
+  if (ingreso >= 5) return 'equity';
   return 'programa';
 }
 
@@ -6666,13 +6673,13 @@ function dismissNivLevelup() {
             'Quiero m\u00e1s informaci\u00f3n sobre tu programa para vender m\u00e1s ' +
             'apalancado con IA.';
   // El boton dejaba de mirar la ruta: todos iban al mismo sitio, calificado
-  // o no. Desde $1.500/mes el lead va derecho a agendar, con su diagnostico
+  // o no. Desde $2.000/mes el lead va derecho a agendar, con su diagnostico
   // en la URL para que la llamada no empiece de cero; bajo eso sigue a
   // WhatsApp, donde se nutre sin quemar la llamada.
-  // Bajo el corte va un solo boton a la tienda, sin datos del lead en la URL.
+  // Bajo el corte va un solo boton a la comunidad, sin datos del lead en la URL.
   var boton = pvtCalifica()
     ? '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">Agendar mi llamada</a>'
-    : '<a class="niv-cta niv-cta-call" href="' + pvtUrl('tienda', msg) + '" target="_blank">Ir a la tienda de sistemas</a>';
+    : '<a class="niv-cta niv-cta-call" href="' + COMUNIDAD_URL + '" target="_blank" rel="noopener" onclick="pvtTrack(\'cta_comunidad\')">Entrar a la comunidad gratis</a>';
 
   // La calculadora la ve todo el mundo: al que no califica tambien le tiene
   // que quedar claro que el techo se mueve con el nivel.
@@ -6728,7 +6735,7 @@ function dismissNivLevelup() {
   };
   pon('nivCalcBox', calc);
   pon('nivAgendaBox', conAgenda ? agenda + '<div class="niv-ctas pb-agenda-btn">' + boton + '</div>' : '');
-  // Bajo el corte no se ofrece conversacion: queda solo el boton a la tienda.
+  // Bajo el corte no se ofrece conversacion: queda solo el boton a la comunidad.
   pon('nivCtas', conAgenda
     ? '<a class="niv-cta niv-cta-call niv-cta-wa" href="' + buildWaUrl(pvtChatWa()) + '" target="_blank" rel="noopener">Quiero resolver dudas</a>'
     : boton);

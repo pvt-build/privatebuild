@@ -34,10 +34,11 @@ const nivQuestions = [
     q: '\u00bfCu\u00e1l es tu rango de <em>ingresos</em> mensual?',
     por: 'Con esto calculamos tu ruta. No para venderte nada.',
     opts: [
-      { text: '$0 \u2013 $1,500 USD',      score: 1, areas: { foundations: 6,  oferta: 5 } },
-      { text: '$1,500 \u2013 $3,000 USD',  score: 2, areas: { foundations: 18, oferta: 14, ventas: 10 } },
-      { text: '$3,000 \u2013 $10,000 USD', score: 3, areas: { foundations: 34, oferta: 24, ventas: 22 } },
-      { text: 'M\u00e1s de $10,000 USD',   score: 4, areas: { foundations: 44, oferta: 32, ventas: 32 } }
+      { text: '$0 \u2013 $1,000 USD',      score: 1, areas: { foundations: 4,  oferta: 4 } },
+      { text: '$1,000 \u2013 $2,000 USD',  score: 2, areas: { foundations: 12, oferta: 10, ventas: 6 } },
+      { text: '$2,000 \u2013 $5,000 USD',  score: 3, areas: { foundations: 24, oferta: 18, ventas: 16 } },
+      { text: '$5,000 \u2013 $10,000 USD', score: 4, areas: { foundations: 36, oferta: 26, ventas: 26 } },
+      { text: 'M\u00e1s de $10,000 USD',   score: 5, areas: { foundations: 44, oferta: 32, ventas: 32 } }
     ]
   },
   {
@@ -110,6 +111,19 @@ const nivQuestions = [
       { text: 'Los implementar\u00eda por mi cuenta',                 score: 2, areas: {} },
       { text: 'Me gustar\u00eda recibir gu\u00eda para hacerlo r\u00e1pido', score: 4, areas: {} },
       { text: 'Puedo esperar y que mi competencia lo haga antes',   score: 1, areas: {} }
+    ]
+  },
+  {
+    // No puntua areas: filtra el avatar (menor de 45). Va al final para no
+    // frenar el arranque del quiz.
+    key: 'edad',
+    q: '\u00bfQu\u00e9 <em>edad</em> tienes?',
+    por: 'Para mostrarte casos de founders en tu misma etapa.',
+    opts: [
+      { text: 'Menos de 25',   score: 1, areas: {} },
+      { text: '25 a 34',       score: 2, areas: {} },
+      { text: '35 a 44',       score: 3, areas: {} },
+      { text: '45 o m\u00e1s', score: 4, areas: {} }
     ]
   }
 ];
