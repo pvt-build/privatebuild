@@ -4252,6 +4252,12 @@ body.modo-app .splash-inner { min-height:0; }
 
 /* ─── 30. EL BLOQUEO ─── se ve la forma del resultado, no el contenido. No es
    un truco: detras hay exactamente eso, la ficha con las ocho areas. */
+.niv-clar { text-align:center; }
+.niv-clar-t { margin:0 0 14px; font-family:var(--f-display); font-size:18px; font-weight:700; letter-spacing:-.02em; color:var(--text-primary); }
+.niv-clar-n { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; max-width:340px; margin:0 auto; }
+.niv-clar-n button { height:52px; border-radius:12px; border:1px solid var(--b1); background:rgba(255,255,255,.05); color:var(--text-primary); font:700 18px/1 var(--f-display); cursor:pointer; }
+.niv-clar-n button.sel { background:var(--red); border-color:var(--red); color:#fff; }
+.niv-clar-p { display:flex; justify-content:space-between; max-width:340px; margin:9px auto 0; font-size:13px; line-height:1.4; color:var(--text-muted); }
 .pb-gate { position:relative; width:100%; max-width:520px; margin:0 auto;
   border:1px solid var(--b1); border-radius:18px; overflow:hidden;
   background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
@@ -4766,6 +4772,15 @@ body.modo-app .splash-inner { min-height:0; }
         <section class="niv-blq">
           <p class="niv-blq-t"><b>02</b><span>Lo que te está <em>frenando</em></span></p>
           <div class="niv-faltan" id="nivFaltan"></div>
+        </section>
+
+        <!-- Claridad declarada: se cruza con agenda_agendo para ver si a mas claridad, mas agendas -->
+        <section class="niv-blq niv-clar" id="nivClaridad">
+          <p class="niv-clar-t">&iquest;Cu&aacute;nta claridad te dio este resultado?</p>
+          <div class="niv-clar-n" role="group" aria-label="Claridad del 1 al 5">
+            <button type="button" onclick="nivClaridad(1)">1</button><button type="button" onclick="nivClaridad(2)">2</button><button type="button" onclick="nivClaridad(3)">3</button><button type="button" onclick="nivClaridad(4)">4</button><button type="button" onclick="nivClaridad(5)">5</button>
+          </div>
+          <p class="niv-clar-p" id="nivClaridadP" aria-live="polite"><span>Nada</span><span>Total</span></p>
         </section>
 
         <section class="niv-blq">
@@ -6654,6 +6669,14 @@ function toggleAccordion(btn) {
   }
 }
 
+
+function nivClaridad(n) {
+  document.querySelectorAll('.niv-clar-n button').forEach(function(b, i) { b.disabled = true; b.classList.toggle('sel', i < n); });
+  document.getElementById('nivClaridadP').textContent = 'Gracias. Sigue bajando para ver por d\u00f3nde partir.';
+  pvtTrack('claridad', { valor: n, nota: window._nivNota || null });
+  pvtTrack('claridad_' + n);
+  try { if (window.clarity) clarity('set', 'claridad', String(n)); } catch (e) {}
+}
 
 function dismissNivLevelup() {
   // Esta función era la que pintaba la etapa. Ya no hay etapa: pinta el
