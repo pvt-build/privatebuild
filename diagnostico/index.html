@@ -5713,7 +5713,8 @@ function startNivelador(previo) {
     window.scrollTo(0, 0);
     if (inner) inner.scrollTop = 0;
   });
-  history.replaceState({ pvt: 'preguntas' }, '', '/diagnostico/preguntas');
+  // se conserva el ?utm: Clarity y GA4 cargan después y leen el origen de la URL
+  history.replaceState({ pvt: 'preguntas' }, '', '/diagnostico/preguntas' + location.search);
   try { if (window.clarity) clarity('upgrade', 'ciclo_diagnostico'); } catch (e) {}
   pvtTrack('pagina_preguntas');
   document.getElementById('nivBack').style.display = 'none';
@@ -7245,6 +7246,8 @@ function nivGoBack() {
 (function() {
   var d = pvtLeerDx();
   if (d) startNivelador(d);
+  // Un enlace a /preguntas (guía de sistemas) parte en la pregunta 1: antes mostraba la portada y 0 de 11 empezó.
+  else if (/\/diagnostico\/preguntas\/?$/.test(location.pathname)) startNivelador();
 })();
 
 // ─── FLOATING PARTICLES ────────────────────
