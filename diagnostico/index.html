@@ -17,6 +17,12 @@
     if (window._pbAtrib.src || window._pbAtrib.mc) sessionStorage.setItem('pb_atrib', JSON.stringify(window._pbAtrib));
     else window._pbAtrib = JSON.parse(sessionStorage.getItem('pb_atrib')) || window._pbAtrib;
   } catch (e) {}
+  // ID anónimo del lead: une el envío del diagnóstico con la sesión de Clarity.
+  try {
+    var id = localStorage.getItem('pb_lead_id');
+    if (!id) { id = 'ld_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('pb_lead_id', id); }
+    window._pbAtrib.lead_id = id;
+  } catch (e) {}
 })();
 </script>
 <script>
@@ -52,6 +58,7 @@ if (window.PVT_INTERNO) {
   gtag('config', 'G-P744RZTNHQ', {content_group:'diagnostico'});
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsli7lo5wq");
   if (window._pbAtrib.src) clarity('set', 'src', window._pbAtrib.src);
+  if (window._pbAtrib.lead_id) clarity('identify', window._pbAtrib.lead_id);
 }
 </script>
 
@@ -5862,6 +5869,7 @@ function sendToMake(payload) {
   payload.source = 'nivelador-funnel';
   if (window._pbAtrib.src) payload.src = window._pbAtrib.src;
   if (window._pbAtrib.mc) payload.mc = window._pbAtrib.mc;
+  if (window._pbAtrib.lead_id) payload.lead_id = window._pbAtrib.lead_id;
   // Respaldo local por si el webhook falla o no está configurado todavía
   try {
     var log = JSON.parse(localStorage.getItem('pb_funnel_log') || '[]');
