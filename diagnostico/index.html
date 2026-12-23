@@ -6182,7 +6182,8 @@ function proceedToLevelUp() {
   pvtTrack('result_view', { ruta: pvtRuta() });
   // Bajo el corte no hay diagnostico (22·12·2026): ya quedo capturado (Make con
   // keepalive + Lead de Meta con banda mision0) y pasa directo a Mision 0.
-  if (!pvtCalifica()) {
+  // Solo por ingreso: al de 45 o mas que ya factura no se le dice «etapa temprana».
+  if (!pvtCalifica() && nivScoreDe('ingreso') < PVT_CORTE) {
     pvtTrack('pantalla_mision0', {});
     var cap = document.getElementById('nivCapture');
     cap.innerHTML =
