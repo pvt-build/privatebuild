@@ -5821,7 +5821,7 @@ function showNivResult() {
   document.getElementById('nivQuiz').classList.remove('active');
   document.getElementById('nivCapture').classList.add('active');
   populateNivCountrySelect();
-  capIr('cuenta');
+  capIr(pvtFormVar() === 'corto' ? 'wa' : 'cuenta');
 }
 
 // ─── CAPTURA DE LEADS → Make.com → Notion CRM ──
@@ -5872,6 +5872,19 @@ function limpiarHandle(v) {
     .trim();
 }
 
+// Prueba A/B del formulario (22·12·2026): 'corto' pide solo nombre y WhatsApp;
+// la cuenta queda opcional. Se compara lead_submit / captura_paso por variante.
+function pvtFormVar() {
+  var v = null;
+  try { v = localStorage.getItem('pvt_form'); } catch (e) {}
+  if (v !== 'corto' && v !== 'actual') {
+    v = Math.random() < 0.5 ? 'corto' : 'actual';
+    try { localStorage.setItem('pvt_form', v); } catch (e) {}
+  }
+  try { if (window.clarity) clarity('set', 'form', v); } catch (e) {}
+  return v;
+}
+
 function capIr(cual) {
   var pasos = document.querySelectorAll('.niv-cap-step');
   for (var i = 0; i < pasos.length; i++) {
@@ -5880,7 +5893,7 @@ function capIr(cual) {
   var foco = cual === 'cuenta' ? 'nivLeadInstagram' : 'nivLeadName';
   var el = document.getElementById(foco);
   if (el) setTimeout(function() { el.focus(); }, 60);
-  pvtTrack('captura_paso', { paso: cual });
+  pvtTrack('captura_paso', { paso: cual, form: pvtFormVar() });
 }
 
 
@@ -5913,7 +5926,7 @@ function capSubmit(event) {
   if (cual === 'cuenta') {
     var e2 = document.getElementById('nivErrIg');
     if (!limpiarHandle(document.getElementById('nivLeadInstagram').value)) {
-      if (e2) e2.textContent = 'Escribe tu cuenta o tu web'; return;
+      if (e2) e2.textContent = 'Escribe tu cuenta o tu web'; pvtTrack('captura_error', { campo: 'cuenta' }); return;
     }
     if (e2) e2.textContent = '';
     capIr('wa'); return;
@@ -5922,7 +5935,7 @@ function capSubmit(event) {
   // de enviar, empezando por el nombre, que es el que Notion exige.
   var n = document.getElementById('nivLeadName').value.trim();
   var e1 = document.getElementById('nivErrNombre');
-  if (n.length < 2) { if (e1) e1.textContent = 'Escribe tu nombre'; return; }
+  if (n.length < 2) { if (e1) e1.textContent = 'Escribe tu nombre'; pvtTrack('captura_error', { campo: 'nombre' }); return; }
   if (e1) e1.textContent = '';
   submitNivLead(event);
 }
@@ -5940,11 +5953,13 @@ function submitNivLead(event) {
     if (errWa) errWa.textContent = pais.libre
       ? 'Escribe tu n\u00famero completo, con el c\u00f3digo de tu pa\u00eds'
       : 'Faltan d\u00edgitos para un n\u00famero de ' + pais.label;
+    pvtTrack('captura_error', { campo: 'tel_corto', pais: pais.label });
     return;
   }
   // Numeros de relleno (99999999, 12345678) llegaban al CRM y no existen.
   if (/(\d)\1{5,}/.test(digitos) || /(?:0123456|1234567|2345678|3456789|9876543|8765432)/.test(digitos)) {
     if (errWa) errWa.textContent = 'Ese n\u00famero no parece real. Te enviamos el diagn\u00f3stico por WhatsApp: rev\u00edsalo.';
+    pvtTrack('captura_error', { campo: 'tel_relleno', pais: pais.label });
     return;
   }
   // Un numero que no es celular de ese pais (ej. un fijo de Santiago, +56 2...)
@@ -5954,9 +5969,10 @@ function submitNivLead(event) {
     if (errWa) errWa.textContent = ojo.label
       ? 'Ese n\u00famero parece de ' + ojo.label + '. Cambia tu pa\u00eds arriba.'
       : 'Los celulares de ' + pais.label + ' empiezan con ' + pais.ej.charAt(0) + '. Revisa tu n\u00famero.';
+    pvtTrack('captura_error', { campo: ojo.label ? 'tel_otro_pais' : 'tel_no_celular', pais: pais.label });
     return;
   }
-  if (!instagram) { capIr('cuenta'); return; }
+  if (!instagram && pvtFormVar() !== 'corto') { capIr('cuenta'); return; }
   if (nombre.length < 2) { capIr('wa'); return; }
   if (errWa) errWa.textContent = '';
 
@@ -5964,8 +5980,8 @@ function submitNivLead(event) {
   // Dos formas del mismo dato. La legible va al mensaje de WhatsApp, donde
   // "@pvtrickmind" se lee mejor que una URL larga. La completa va al CRM: ahí
   // el @ no sirve para nada, hay que poder hacerle clic y caer en el perfil.
-  var handle = tipo === '@' ? '@' + instagram : instagram.replace(/^www\./i, '');
-  var cuentaUrl = tipo === '@'
+  var handle = !instagram ? '' : tipo === '@' ? '@' + instagram : instagram.replace(/^www\./i, '');
+  var cuentaUrl = !instagram ? '' : tipo === '@'
     ? 'https://www.instagram.com/' + instagram + '/'
     : 'https://' + instagram;
 
@@ -5985,6 +6001,7 @@ function submitNivLead(event) {
     phone: phone,
     instagram: cuentaUrl,
     instagram_handle: handle,
+    form_variante: pvtFormVar(),
     pais: pais.label,
     stage: stageKey.charAt(0).toUpperCase() + stageKey.slice(1),
     quiz_scores: nivScores,
@@ -6023,7 +6040,7 @@ function submitNivLead(event) {
                 pvtRespuestasDetalle().split('\n').map(function(l, i) { return 'P' + (i + 1) + ' ' + l; }).join(' | ')
   });
 
-  pvtTrack('lead_submit', { ruta: pvtRuta(), pais: pais.label });
+  pvtTrack('lead_submit', { ruta: pvtRuta(), pais: pais.label, form: pvtFormVar() });
   try { localStorage.removeItem('pvt_dx'); } catch (e) {}
 
   // Ya capturamos el lead — ahora sí mostramos el análisis y la etapa
