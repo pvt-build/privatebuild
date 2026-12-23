@@ -5999,8 +5999,8 @@ function submitNivLead(event) {
     event: 'lead_capturado',
     name: nombre,
     phone: phone,
-    instagram: cuentaUrl,
-    instagram_handle: handle,
+    instagram: cuentaUrl || undefined, // vacía: la clave no viaja (JSON la omite)
+    instagram_handle: handle || undefined,
     form_variante: pvtFormVar(),
     pais: pais.label,
     stage: stageKey.charAt(0).toUpperCase() + stageKey.slice(1),
