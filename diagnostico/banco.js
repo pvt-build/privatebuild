@@ -34,6 +34,8 @@ const nivQuestions = [
     q: '\u00bfCu\u00e1l es tu rango de <em>ingresos</em> mensual?',
     por: 'Con esto calculamos tu ruta. No para venderte nada.',
     opts: [
+      // Sin facturacion no es diagnostico (22·12·2026): corta el quiz, no es lead.
+      { text: 'Todav\u00eda no facturo', score: 0, sinFacturacion: true, areas: {} },
       { text: '$0 \u2013 $1,000 USD',      score: 1, areas: { foundations: 4,  oferta: 4 } },
       { text: '$1,000 \u2013 $2,000 USD',  score: 2, areas: { foundations: 12, oferta: 10, ventas: 6 } },
       { text: '$2,000 \u2013 $5,000 USD',  score: 3, areas: { foundations: 24, oferta: 18, ventas: 16 } },

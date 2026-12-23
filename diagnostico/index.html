@@ -4654,7 +4654,7 @@ body.modo-app .splash-inner { min-height:0; }
       <!-- ══ PREGUNTAS ══ -->
       <section class="pb-blq">
         <p class="niv-tit niv-home-reveal niv-home-d2">Preguntas <em>frecuentes.</em></p>
-        <div class="pb-faq"><details class="pb-faq-i"><summary>¿Es una venta disfrazada?</summary><p>No. Ves tu resultado apenas terminas. Si tu negocio está listo para dar el salto, te ofrezco revisarlo conmigo en una llamada; si no, te dejo la guía de tu área y la comunidad, gratis.</p></details><details class="pb-faq-i"><summary>¿Cuánto me toma?</summary><p>1 minuto. La mayoría lo termina en 2. Son 9 preguntas de una sola opción.</p></details><details class="pb-faq-i"><summary>¿Qué recibo al terminar?</summary><p>Las 8 áreas de tu negocio puntuadas, tu nivel de optimización, tu cuello de botella y qué mover primero.</p></details><details class="pb-faq-i"><summary>¿Necesito saber de IA?</summary><p>No. El diagnóstico mira tu negocio, no tus herramientas. La IA entra después, donde más te rinde.</p></details><details class="pb-faq-i"><summary>¿Qué hacen con mis datos?</summary><p>Los uso solo para enviarte tu resultado y escribirte por WhatsApp. No los comparto con nadie.</p></details></div>
+        <div class="pb-faq"><details class="pb-faq-i"><summary>¿Es una venta disfrazada?</summary><p>No. Ves tu resultado apenas terminas. Si tu negocio está listo para dar el salto, te ofrezco revisarlo conmigo en una llamada; si recién está partiendo, te muestro Misión 0, el punto de partida.</p></details><details class="pb-faq-i"><summary>¿Cuánto me toma?</summary><p>1 minuto. La mayoría lo termina en 2. Son 9 preguntas de una sola opción.</p></details><details class="pb-faq-i"><summary>¿Qué recibo al terminar?</summary><p>Las 8 áreas de tu negocio puntuadas, tu nivel de optimización, tu cuello de botella y qué mover primero.</p></details><details class="pb-faq-i"><summary>¿Necesito saber de IA?</summary><p>No. El diagnóstico mira tu negocio, no tus herramientas. La IA entra después, donde más te rinde.</p></details><details class="pb-faq-i"><summary>¿Qué hacen con mis datos?</summary><p>Los uso solo para enviarte tu resultado y escribirte por WhatsApp. No los comparto con nadie.</p></details></div>
       </section>
 
       <!-- ══ CIERRE ══ -->
@@ -5797,6 +5797,7 @@ function nivMarcar(btn, score, optIdx) {
 
 function nivAnswer(score, optIdx) {
   var o = nivQuestions[nivStep].opts[optIdx];
+  if (o.sinFacturacion) return pvtSinFacturacion();
   nivScores.push(score);
   nivAnswers.push(o.text);
   nivAreaPicks.push(o.areas || {});
@@ -5808,6 +5809,21 @@ function nivAnswer(score, optIdx) {
   } else {
     showNivResult();
   }
+}
+
+// Quien todavia no factura no es diagnostico (22·12·2026, «peso muerto»): no
+// sigue el quiz, no deja datos, no va a Make ni cuenta como lead. Cierre amable.
+function pvtSinFacturacion() {
+  pvtTrack('sin_facturacion', {});
+  try { localStorage.removeItem('pvt_dx'); } catch (e) {}
+  var q = document.getElementById('nivQuiz');
+  if (!q) return;
+  q.innerHTML =
+    '<p class="niv-tit" style="text-align:center">Este diagn\u00f3stico es para <em>negocios que ya facturan.</em></p>' +
+    '<div class="niv-porque">Mide c\u00f3mo escalar lo que ya vende. Cuando tengas tus primeras ventas, vuelve y lo hacemos juntos. ' +
+    'Mientras, la comunidad es gratis y ah\u00ed comparto lo que funciona.</div>' +
+    '<div class="niv-ctas"><a class="niv-cta niv-cta-call" href="' + COMUNIDAD_URL + '" target="_blank" rel="noopener" ' +
+    'onclick="pvtTrack(\'cta_comunidad\')">Entrar a la comunidad gratis</a></div>';
 }
 
 // ─── showNivResult: goes straight to level-up overlay ──
@@ -6018,7 +6034,7 @@ function submitNivLead(event) {
     cuello_de_botella: pvtCuello(_ar),
     areas_en_rojo_n: nivEnRojo(_ar).length,
     califica: pvtCalifica() ? 'Si' : 'No',
-    accion: pvtCalifica() ? 'Agendar llamada' : 'Comunidad',
+    accion: pvtCalifica() ? 'Agendar llamada' : 'Misi\u00f3n 0',
     edad: pvtRespuestaDe('edad'),
     situacion: pvtRespuestaDe('situacion'),
     ingreso: pvtRespuestaDe('ingreso'),
@@ -6153,6 +6169,22 @@ function pvtMetaLead() {
 function proceedToLevelUp() {
   pvtMetaLead();
   pvtTrack('result_view', { ruta: pvtRuta() });
+  // Bajo el corte no hay diagnostico (22·12·2026): ya quedo capturado (Make con
+  // keepalive + Lead de Meta con banda mision0) y pasa directo a Mision 0.
+  if (!pvtCalifica()) {
+    pvtTrack('pantalla_mision0', {});
+    var cap = document.getElementById('nivCapture');
+    cap.innerHTML =
+      '<p class="niv-tit" style="text-align:center">Tu negocio est\u00e1 en una <em>etapa temprana.</em></p>' +
+      '<div class="niv-porque">En este punto, un diagn\u00f3stico por \u00e1reas no es lo que te mueve. ' +
+      'Lo que te mueve es vender con un sistema. Por eso los founders en tu etapa parten por ' +
+      'Misi\u00f3n 0: un desaf\u00edo con una meta concreta y los pasos para llegar a ella.</div>' +
+      '<div class="niv-ctas"><a class="niv-cta niv-cta-call" href="' + PVT_RUTAS.mision0 + '" ' +
+      'onclick="pvtTrack(\'cta_mision0\')">Ver Misi\u00f3n 0</a></div>';
+    cap.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
   var overlay = document.getElementById('nivLevelup');
   var rankEl = document.getElementById('nivLevelupRank');
   var rangeEl = document.getElementById('nivLevelupRange');
@@ -6345,7 +6377,7 @@ function buildComunidadUrl() {
 const PVT_AGENDA = 'https://calendly.com/privatebuild/patrick-discovery-meeting';
 
 const PVT_RUTAS = {
-  tienda:   'https://tienda.privatebuild.io/?utm_source=diagnostico&utm_medium=resultado',   // bajo el corte
+  mision0:  'https://www.privatebuild.io/mision-0?utm_source=diagnostico&utm_medium=resultado',   // bajo el corte (22·12·2026)
   programa: 'https://calendly.com/privatebuild/patrick-discovery-meeting',     // call del programa (+$2.000)
   equity:   'https://calendly.com/privatebuild/patrick-discovery-meeting'      // conversación de equity por %
 };
@@ -6419,7 +6451,7 @@ function pvtCuello(areas) {
 
 // Califica para llamada de venta desde $2.000/mes (22·12·2026): bajo eso no
 // hay caja para el programa y la llamada quema al lead y el tiempo. El resto
-// va a la comunidad, sin calendario.
+// recibe la oferta de Misión 0 en el resultado, sin calendario (22·12·2026).
 let PVT_CORTE = 3; // banda $2,000+ (bandas: 1 <1k · 2 1-2k · 3 2-5k · 4 5-10k · 5 +10k)
 function pvtCalifica() {
   // Avatar menor de 45: el de 45 o mas no va a llamada aunque facture.
@@ -6429,7 +6461,7 @@ function pvtRuta() {
   // 1 = $0–1k · 2 = $1–2k · 3 = $2–5k · 4 = $5–10k · 5 = +$10k
   // Bajo $2.000 no hay caja para el programa: ofrecerlo quema el lead.
   var ingreso = nivScoreDe('ingreso');
-  if (!pvtCalifica()) return 'tienda';
+  if (!pvtCalifica()) return 'mision0';
   if (ingreso >= 5) return 'equity';
   return 'programa';
 }
@@ -6728,7 +6760,7 @@ function dismissNivLevelup() {
   // Bajo el corte va un solo boton a la comunidad, sin datos del lead en la URL.
   var boton = pvtCalifica()
     ? '<a class="niv-cta niv-cta-call" href="' + pvtDestino(msg) + '" target="_blank">Agendar mi llamada</a>'
-    : '<a class="niv-cta niv-cta-call" href="' + COMUNIDAD_URL + '" target="_blank" rel="noopener" onclick="pvtTrack(\'cta_comunidad\')">Entrar a la comunidad gratis</a>';
+    : '<a class="niv-cta niv-cta-call" href="' + PVT_RUTAS.mision0 + '" target="_blank" rel="noopener" onclick="pvtTrack(\'cta_mision0\')">Empezar con Misi\u00f3n 0</a>';
 
   // La calculadora la ve todo el mundo: al que no califica tambien le tiene
   // que quedar claro que el techo se mueve con el nivel.
@@ -6784,7 +6816,7 @@ function dismissNivLevelup() {
   };
   pon('nivCalcBox', calc);
   pon('nivAgendaBox', conAgenda ? agenda + '<div class="niv-ctas pb-agenda-btn">' + boton + '</div>' : '');
-  // Bajo el corte no se ofrece conversacion: queda solo el boton a la comunidad.
+  // Bajo el corte no se ofrece conversacion: queda solo la oferta de Misión 0.
   pon('nivCtas', conAgenda
     ? '<a class="niv-cta niv-cta-call niv-cta-wa" href="' + buildWaUrl(pvtChatWa()) + '" target="_blank" rel="noopener">Quiero resolver dudas</a>'
     : boton);
