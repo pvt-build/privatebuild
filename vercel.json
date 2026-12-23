@@ -41,6 +41,11 @@
   ],
   "redirects": [
     {
+      "source": "/oportunidades",
+      "destination": "https://calendly.com/privatebuild/patrick-discovery-meeting",
+      "permanent": false
+    },
+    {
       "source": "/quiz",
       "destination": "/",
       "permanent": false
