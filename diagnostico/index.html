@@ -5845,19 +5845,22 @@ function nivAnswer(score, optIdx) {
   }
 }
 
-// Quien todavia no factura no es diagnostico (22·12·2026, «peso muerto»): no
-// sigue el quiz, no deja datos, no va a Make ni cuenta como lead. Cierre amable.
+// Quien todavia no factura no es diagnostico: no sigue el quiz, no deja datos,
+// no va a Make ni cuenta como lead. Desde el 25·12·2026 sale a Mision 0 (antes, a
+// la comunidad). Clarity no guarda props: por eso el toque tiene evento propio, y
+// el src sigue a la persona hasta el pago en Mision 0.
 function pvtSinFacturacion() {
   pvtTrack('sin_facturacion', {});
   try { localStorage.removeItem('pvt_dx'); } catch (e) {}
   var q = document.getElementById('nivQuiz');
   if (!q) return;
   q.innerHTML =
-    '<p class="niv-tit" style="text-align:center">Este diagn\u00f3stico es para <em>negocios que ya facturan.</em></p>' +
-    '<div class="niv-porque">Mide c\u00f3mo escalar lo que ya vende. Cuando tengas tus primeras ventas, vuelve y lo hacemos juntos. ' +
-    'Mientras, la comunidad es gratis y ah\u00ed comparto lo que funciona.</div>' +
-    '<div class="niv-ctas"><a class="niv-cta niv-cta-call" href="' + COMUNIDAD_URL + '" target="_blank" rel="noopener" ' +
-    'onclick="pvtTrack(\'cta_comunidad\')">Entrar a la comunidad gratis</a></div>';
+    '<p class="niv-tit" style="text-align:center">Tu paso hoy es <em>empezar a vender.</em></p>' +
+    '<div class="niv-porque">Este diagn\u00f3stico mide negocios que ya facturan. Antes va Misi\u00f3n 0: ' +
+    '30 d\u00edas para armar tu sistema y salir a vender, con dos llamadas conmigo.</div>' +
+    '<div class="niv-ctas"><a class="niv-cta niv-cta-call" href="' + PVT_RUTAS.sinVentas + '" ' +
+    'onclick="pvtTrack(\'cta_mision0_sin_ventas\')">Ver Misi\u00f3n 0</a></div>';
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ─── showNivResult: goes straight to level-up overlay ──
@@ -6413,7 +6416,8 @@ function buildComunidadUrl() {
 const PVT_AGENDA = 'https://calendly.com/privatebuild/patrick-discovery-meeting';
 
 const PVT_RUTAS = {
-  mision0:  'https://www.privatebuild.io/mision-0?utm_source=diagnostico&utm_medium=resultado',   // bajo el corte (22·12·2026)
+  sinVentas:'https://www.privatebuild.io/mision-0?utm_source=diagnostico&utm_medium=sin_ventas&src=dx-sinventas',   // todavia no factura (25·12·2026)
+  mision0:  'https://www.privatebuild.io/mision-0?utm_source=diagnostico&utm_medium=resultado&src=dx-inicial',   // bajo el corte (22·12·2026)
   programa: 'https://calendly.com/privatebuild/patrick-discovery-meeting',     // call del programa (+$2.000)
   equity:   'https://calendly.com/privatebuild/patrick-discovery-meeting'      // conversación de equity por %
 };
